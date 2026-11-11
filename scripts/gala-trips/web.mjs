@@ -329,6 +329,12 @@ export async function writeWebReady() {
     const v9 = w.files.find((x) => x.kind === 'film' && x.format === '9x16');
     rows.push(`| ${t.name} | ready (${w.generated}) | ${loops} | ${v9 ? `${(v9.bytes / 1048576).toFixed(1)} MB, ${v9.duration} s` : 'not yet'} |`);
   }
+  // The all-trips trailer (trailer.mjs): its row appears once _trailer/approved.json records Jeff's approval.
+  const approved = join(TRIPS_DIR, '_trailer', 'approved.json'), tfilm = join(TRIPS_DIR, '_trailer', 'web', 'gala-trips-trailer-16x9-web.mp4');
+  if ((await exists(approved)) && (await exists(tfilm))) {
+    const a = JSON.parse(await readFile(approved, 'utf8'));
+    rows.push(`| Trailer (all eight trips) | ready (${a.approved}) | no loops; _trailer/web/: film, .vtt, poster, edit.json | 16:9 only: ${((await size(tfilm)) / 1048576).toFixed(1)} MB, ${dur(tfilm).toFixed(1)} s |`);
+  }
   await writeFile(join(TRIPS_DIR, 'WEB-READY.md'), `# Web files for the Gala page's trips section
 
 Built by \`npm run trips:web -- <trip>\` (\`scripts/gala-trips/web.mjs\`) from the music-led masters. Each trip's files
