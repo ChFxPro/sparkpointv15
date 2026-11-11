@@ -13,7 +13,8 @@
   .wash { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 55%, rgba(11,19,34,.35), rgba(11,19,34,.82) 78%); }
   .frame { position: absolute; inset: 12px; border: 1px solid rgba(217,181,106,.5); outline: 1px solid rgba(217,181,106,.28); outline-offset: 4px; pointer-events: none; }
   .center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-  .lk { font-size: 30px; }
+  /* Rendered at 2x, so the byline's floor can sit lower than on screen and keep the lockup's proportions. */
+  .lk { font-size: 34px; --by2-min: 6.5px; }
   .play { margin-top: 18px; width: 64px; height: 64px; border-radius: 50%; border: 1.5px solid #d9b56a; background: rgba(11,19,34,.55);
     display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 5px rgba(217,181,106,.14); }
   .play i { display: block; width: 0; height: 0; margin-left: 6px; border-left: 20px solid #f1d9a0; border-top: 12px solid transparent; border-bottom: 12px solid transparent; }

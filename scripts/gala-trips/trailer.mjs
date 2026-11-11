@@ -96,9 +96,11 @@ console.log(`trailer: ${p.duration.toFixed(1)} s, ${p.shots.filter((s) => !s.car
 for (const s of edit.shots) console.log(`  ${s.start.toFixed(2).padStart(6)}–${s.end.toFixed(2).padStart(6)}  ${s.what}`);
 for (const l of edit.vo) console.log(`  VO ${String(l.n).padStart(2)} ${l.start.toFixed(2)}–${l.end.toFixed(2)}  ${l.text}`);
 if (dry) process.exit(0);
+const posterOnly = process.argv.includes('--poster-only');
 
 // Picture.
 const silent = join(OUT, 'gala-trips-trailer-16x9-silent.mp4');
+if (!posterOnly) {
 const browser = await launch();
 try {
   await renderVideo(browser, 'reel.html', { width: 1920, height: 1080, global: 'REEL', data: {
@@ -132,11 +134,13 @@ await ffmpeg(['-i', master, '-vf', 'scale=1280:720:flags=lanczos', '-c:v', 'libx
   '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', web]);
 const vtt = web.replace(/\.mp4$/, '.vtt');
 await writeFile(vtt, 'WEBVTT\n\n' + edit.vo.map((l, i) => `${i + 1}\n${ts(l.start)} --> ${ts(Math.min(l.end + 0.25, (edit.vo[i + 1]?.start ?? Infinity) - 0.05, D))}\n${l.text}\n`).join('\n'));
+}
 
 // The email poster: a frame from the trailer under the lockup, a brass play button and "Watch the trailer".
-const still = join(WORK, 'poster-frame.jpg');
-const at = edit.shots.find((s) => s.what === T.posterShot);
-await ffmpeg(['-ss', String((at ? (at.start + at.end) / 2 : 12).toFixed(2)), '-i', silent, '-frames:v', '1', '-q:v', '2', still]);
+// The poster's photo comes from the shot's own clean frames (no corner label or caption).
+const pick = p.shots.find((s) => s.shows === T.posterShot) ?? p.shots.find((s) => s.frames);
+const { fileURLToPath } = await import('node:url');
+const still = fileURLToPath(pick.frames.pattern.replace('%05d', String(Math.max(1, Math.round(pick.frames.count * 0.4))).padStart(5, '0')));
 const b2 = await launch();
 try {
   const page = await b2.newPage();
@@ -148,6 +152,6 @@ try {
   await ffmpeg(['-i', big, '-vf', 'scale=1200:676:flags=area', '-q:v', '3', poster.replace('600x338', '1200x676')]);
 } finally { await b2.close(); }
 
-const files = [master, web, vtt, join(OUT, 'gala-trips-trailer-poster-600x338.jpg'), join(OUT, 'gala-trips-trailer-poster-1200x676.jpg')];
+const files = [join(OUT, 'gala-trips-trailer-16x9.mp4'), join(OUT, 'gala-trips-trailer-16x9-web.mp4'), join(OUT, 'gala-trips-trailer-16x9-web.vtt'), join(OUT, 'gala-trips-trailer-poster-600x338.jpg'), join(OUT, 'gala-trips-trailer-poster-1200x676.jpg')];
 for (const f of files) console.log(`  ${f.split('/').pop()}  ${((await size(f)) / 1048576).toFixed(1)} MB`);
 await rm(join(WORK, 'render'), { recursive: true, force: true });
