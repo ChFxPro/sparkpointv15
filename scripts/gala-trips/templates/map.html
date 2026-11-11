@@ -87,7 +87,30 @@ function fit(points, rect, minSpan) {
   const sx = (rx0 + rx1) / 2 - W / 2, sy = (ry0 + ry1) / 2 - H / 2;
   return { lon: cx - sx / (COS * k), lat: cy + sy / k, k };
 }
+// Keeps the view within 85°S-85°N where it can. A tall frame zoomed out to fit
+// home and the first stop across its width would otherwise show empty sea past
+// the poles; it zooms in toward the pole limit only as far as both places (and
+// their labels) still fit across the width. When even that isn't enough, the
+// view is centred on the equator so the overshoot splits evenly, and the
+// graticule stops at ±90° so what's left reads as plain sea.
+const POLE = 85;
+let kWideMax = Infinity; // set once the stops are known (below)
+const polar = (c) => {
+  const k = Math.max(c.k, Math.min(H / (2 * POLE), kWideMax));
+  const half = H / 2 / k;
+  return { lon: c.lon, lat: half <= POLE ? clamp(c.lat, -POLE + half, POLE - half) : 0, k };
+};
 const mix = (a, b, p) => ({ lon: a.lon + (b.lon - a.lon) * p, lat: a.lat + (b.lat - a.lat) * p, k: Math.exp(Math.log(a.k) + (Math.log(b.k) - Math.log(a.k)) * p) });
+
+// Like mix, but `at` glides in a straight line on screen between where the two
+// framings put it. With zoom blended on a log scale and the pan linearly, a plain
+// mix swings home out past both framings mid-zoom and clips its label.
+function anchored(a, b, p, at) {
+  const c = mix(a, b, p);
+  const sx = (f) => (at[0] - f.lon) * COS * f.k, sy = (f) => (at[1] - f.lat) * f.k;
+  const x = sx(a) + (sx(b) - sx(a)) * p, y = sy(a) + (sy(b) - sy(a)) * p;
+  return { lon: at[0] - x / (COS * c.k), lat: at[1] - y / c.k, k: c.k };
+}
 
 // Great-circle points between two [lon, lat] places.
 function greatCircle(a, b, n = 160) {
@@ -108,9 +131,12 @@ const byId = Object.fromEntries(stops.map((s) => [s.id, s]));
 const region = [...stops.map((s) => s.at), ...(M.context || []).map((c) => c.at)];
 const LAYOUT_RECT = M.bare ? [.14, .14, .86, .86] : { '16x9': [.42, .16, .92, .84], '9x16': [.1, .4, .9, .86], '1x1': [.1, .4, .9, .88] }[M.layout];
 if (M.bare) document.getElementById('title').style.display = 'none';
-const camStart = fit([M.home.at], [.2, .2, .8, .8], 16);
-const camWide = fit([M.home.at, stops[0].at], [.2, .2, .86, .8], 10);
-const camRegion = fit(region, LAYOUT_RECT, M.minSpan || 2.4);
+kWideMax = (W * .62) / ((Math.abs(stops[0].at[0] - M.home.at[0]) || 1) * COS);
+// The pole limit is applied to the three camera keyframes, not per frame, so every
+// frame is a blend of two framings that each keep home and the stops in view.
+const camStart = polar(fit([M.home.at], [.2, .2, .8, .8], 16));
+const camWide = polar(fit([M.home.at, stops[0].at], [.2, .2, .86, .8], 10));
+const camRegion = polar(fit(region, LAYOUT_RECT, M.minSpan || 2.4));
 const outbound = greatCircle(M.home.at, stops[0].at);
 
 // Timeline (seconds). The still is the last frame.
@@ -134,14 +160,16 @@ function drawDots(t) {
   const [vl0, vb0] = unproj(-W * .1, H * 1.1), [vl1, vt1] = unproj(W * 1.1, -H * .1);
   for (const ring of polys) {
     const b = ring.bbox || (ring.bbox = ring.reduce((a, [x, y]) => [Math.min(a[0], x), Math.min(a[1], y), Math.max(a[2], x), Math.max(a[3], y)], [Infinity, Infinity, -Infinity, -Infinity]));
-    if (b[2] < vl0 || b[0] > vl1 || b[3] < vb0 || b[1] > vt1) continue;
-    let prev = null;
-    for (let i = 0; i < ring.length; i++) {
-      const [x, y] = proj(ring[i]);
-      if (i === 0) mctx.moveTo(x, y); else mctx.lineTo(x, y);
-      prev = [x, y];
+    if (b[3] < vb0 || b[1] > vt1) continue;
+    // Rings are unwrapped across 180° (land.mjs), so draw the copy a turn either side when it's in view.
+    for (const off of [-360, 0, 360]) {
+      if (b[2] + off < vl0 || b[0] + off > vl1) continue;
+      for (let i = 0; i < ring.length; i++) {
+        const [x, y] = proj([ring[i][0] + off, ring[i][1]]);
+        if (i === 0) mctx.moveTo(x, y); else mctx.lineTo(x, y);
+      }
+      mctx.closePath();
     }
-    mctx.closePath();
   }
   mctx.fill('evenodd');
   const data = mctx.getImageData(0, 0, mask.width, mask.height).data;
@@ -151,12 +179,14 @@ function drawDots(t) {
   };
   // Dots sit on a fixed geographic grid that halves as the camera zooms in, so
   // they stay put and new ones fade in between them rather than shimmering.
-  const target = 10.5 * U;
+  // Spacing and size set so the finest level stays >= 8 px apart at 1080p (>= 5.3 px in the 720p web film): closer, and rows beat against the pixel grid (moiré).
+  const target = 16 * U;
   const d = Math.log2((8 * cam.k) / target);
   const L0 = Math.floor(d), frac = d - L0;
   const [lonA, latB] = unproj(0, H), [lonB, latA] = unproj(W, 0);
-  const r = 1.7 * U;
-  for (const [level, alpha] of [[L0, 1], [L0 + 1, frac]]) {
+  const r = 2.3 * U;
+  // The finer level fades in late (frac²), so the dense grid shows only briefly.
+  for (const [level, alpha] of [[L0, 1], [L0 + 1, frac * frac]]) {
     if (alpha < .02) continue;
     const s = 8 / Math.pow(2, level), sx = s / COS;
     ctx.fillStyle = `rgba(241, 217, 160, ${0.42 * alpha})`;
@@ -177,8 +207,10 @@ function graticule() {
   ctx.strokeStyle = 'rgba(217,181,106,.07)'; ctx.lineWidth = 1;
   const [lonA, latB] = unproj(0, H), [lonB, latA] = unproj(W, 0);
   ctx.beginPath();
-  for (let lon = Math.ceil(lonA / step) * step; lon <= lonB; lon += step) { const [x] = proj([lon, 0]); ctx.moveTo(x, 0); ctx.lineTo(x, H); }
-  for (let lat = Math.ceil(latB / step) * step; lat <= latA; lat += step) { const [, y] = proj([0, lat]); ctx.moveTo(0, y); ctx.lineTo(W, y); }
+  // Stops at the poles: past ±90° there is nothing to measure.
+  const yN = Math.max(0, proj([0, 90])[1]), yS = Math.min(H, proj([0, -90])[1]);
+  for (let lon = Math.ceil(lonA / step) * step; lon <= lonB; lon += step) { const [x] = proj([lon, 0]); ctx.moveTo(x, yN); ctx.lineTo(x, yS); }
+  for (let lat = Math.max(-90, Math.ceil(latB / step) * step); lat <= Math.min(90, latA); lat += step) { const [, y] = proj([0, lat]); ctx.moveTo(0, y); ctx.lineTo(W, y); }
   ctx.stroke();
 }
 
@@ -285,7 +317,7 @@ function drawContext(a) {
 window.frame = (t) => {
   // Camera: close on home, out to show the crossing, then in to the trip.
   if (t < T.zoomOut) cam = camStart;
-  else if (t < T.zoomWide) cam = mix(camStart, camWide, ease(seg(t, T.zoomOut, T.zoomWide)));
+  else if (t < T.zoomWide) cam = anchored(camStart, camWide, ease(seg(t, T.zoomOut, T.zoomWide)), M.home.at);
   else cam = mix(camWide, camRegion, ease(seg(t, T.zoomWide, T.zoomRegion)));
 
   ctx.setTransform(1, 0, 0, 1, 0, 0);
