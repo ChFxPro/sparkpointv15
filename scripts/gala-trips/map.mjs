@@ -6,9 +6,9 @@ import { writeLand } from './land.mjs';
 import { BUILD, open, renderVideo, still, video } from './render.mjs';
 
 export const SIZES = { '16x9': [1920, 1080], '9x16': [1080, 1920], '1x1': [1080, 1080] };
-// Supersampling for the map (GALA_MAP_SS, e.g. 3): drawn at ss× and shrunk with an area
-// filter, which steadies the dot grid as the camera moves. 1 = off.
-export const MAP_SS = Math.max(1, Number(process.env.GALA_MAP_SS || 1));
+// Supersampling for the map: drawn at ss× and shrunk with an area filter, which steadies
+// the dot grid as the camera moves. 2× is Jeff's choice (2026-11-11); GALA_MAP_SS=1 turns it off.
+export const MAP_SS = Math.max(1, Number(process.env.GALA_MAP_SS || 2));
 const ssOpen = (o) => (MAP_SS > 1 ? { ...o, scale: MAP_SS, data: { ...o.data, ss: MAP_SS } } : o);
 const ssSize = (w, h) => (MAP_SS > 1 ? [w, h] : undefined);
 

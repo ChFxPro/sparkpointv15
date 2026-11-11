@@ -218,7 +218,9 @@ function layVoiced(bm, groups, t0, t1, fills, air) {
   const inner = bm.downbeats.filter((g) => g > t0 + 0.5 && g < t1 - 0.5);
   // Window boundaries chosen together (dynamic programming over the grid).
   function place(gs, lo, grid, soft = 0) {
-    const ok = (g, len) => len >= lo(g) - 0.05 && len <= Math.max(lo(g), hi(g)) + 0.05;
+    // A window may run past its shots' longest holds by one stretched still when stand-in stills exist.
+    const pad = fills.length ? STILL_STRETCH : 0;
+    const ok = (g, len) => len >= lo(g) - 0.05 && len <= Math.max(lo(g), hi(g)) + pad + 0.05;
     const natural = gs.map((g) => Math.max(lo(g), g.shots.reduce((a, s) => a + L.target(s, (t0 + t1) / 2), 0)));
     const k = (t1 - t0) / natural.reduce((a, b) => a + b, 0);
     const ideal = natural.map((v, i) => Math.max(lo(gs[i]), v * k));
@@ -290,14 +292,27 @@ function layVoiced(bm, groups, t0, t1, fills, air) {
     let set = g.shots, laid = layFootage(bm, set, a, b, pool);
     for (let tries = 0; laid.report.short.length && tries < g.shots.length; tries++) {
       const foot = laid.shots.filter((x) => !x.fill);
-      // Shortest uncaptioned shot first; a captioned one only when nothing else will fit.
-      const bySize = [...foot].sort((x, y) => (x.end - x.start) - (y.end - y.start));
+      // Lowest priority first (no caption, not a social pick), then the shortest; a captioned
+      // shot only when nothing else will fit.
+      const pri = (x) => (x.caption ? 2 : x.social ? 1 : 0);
+      const bySize = [...foot].sort((x, y) => pri(x) - pri(y) || (x.end - x.start) - (y.end - y.start));
       const victim = bySize.find((x) => !x.caption) ?? bySize[0];
       if (!victim || foot.length < 2) break;
       set = set.filter((x) => x.shows !== victim.shows);
       const again = layFootage(bm, set, a, b, pool);
       again.report.dropped.push(...laid.report.dropped, `${victim.shows} (too little room for its minimum hold)`);
       laid = again;
+    }
+    // Still squeezed: the best single shot that fits the window on its own.
+    if (laid.report.short.length) {
+      const rank = (x) => (x.caption ? 2 : x.social ? 1 : 0);
+      const alone = g.shots.map((x) => layFootage(bm, [x], a, b, pool)).filter((r) => !r.report.short.length)
+        .sort((r1, r2) => rank(r2.shots.find((x) => !x.fill) ?? {}) - rank(r1.shots.find((x) => !x.fill) ?? {}))[0];
+      if (alone) {
+        const kept = new Set(alone.shots.map((x) => x.shows));
+        alone.report.dropped.push(...g.shots.filter((x) => !kept.has(x.shows)).map((x) => `${x.shows} (too little room for its minimum hold)`));
+        laid = alone;
+      }
     }
     const used = new Set(laid.shots.filter((x) => x.fill).map(sourceKey));
     pool = pool.filter((f) => !used.has(sourceKey(f)));

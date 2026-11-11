@@ -253,19 +253,44 @@ export async function buildWeb(trip, { metaOnly = false } = {}) {
     } }, webClose, { duration: len, scratch: join(work, 'render') });
   } finally { await browser.close(); }
   const film = join(out, `${trip.id}-film-16x9-web.mp4`);
-  // GALA_WEB_MAP_BOOST=1: the map's dense dot field beats and shimmers at 2.5 Mbps
-  // (MAP-ISSUES.md), so its frames get MAP_BOOST× the bitrate (an x264 zone) and
-  // the film's average rises to match, keeping the rest at its usual quality.
+  // The map section is encoded on its own at constant quality (CRF 17, a keyframe
+  // every 2 s), because its dense dot field beats and shimmers at the film's usual
+  // 2.5 Mbps (MAP-ISSUES.md; approved by Jeff 2026-11-11). Before and after it, the
+  // film is encoded exactly as before. The three parts are joined without
+  // re-encoding, then the sound goes on. GALA_WEB_MAP_CRF=0 turns it off.
   const e16 = JSON.parse(await readFile(v('edit-16x9.json'), 'utf8'));
-  const boost = process.env.GALA_WEB_MAP_BOOST === '1' && e16.map;
-  const MAP_BOOST = 3.5, BASE = 2500;
-  const D16 = e16.duration, M16 = boost ? e16.map.end - e16.map.start : 0;
-  const rate = boost ? Math.round((BASE * (D16 - M16) + BASE * MAP_BOOST * M16) / D16) : BASE;
-  const zone = boost ? ['-x264-params', `zones=${Math.floor(e16.map.start * 30)},${Math.ceil(e16.map.end * 30)},b=${(BASE * MAP_BOOST / rate).toFixed(2)}`] : [];
-  await ffmpeg(['-i', v(`${trip.id}-promo-16x9.mp4`), '-i', webClose, '-filter_complex',
-    `[0:v]trim=0:${close.start},setpts=PTS-STARTPTS[a];[1:v]setpts=PTS-STARTPTS[b];[a][b]concat=n=2:v=1:a=0,scale=1280:720:flags=lanczos,format=yuv420p[v]`,
-    '-map', '[v]', '-map', '0:a', '-c:v', 'libx264', '-preset', 'slow', '-b:v', `${rate}k`, '-maxrate', boost ? '9500k' : '3000k', '-bufsize', boost ? '19000k' : '5000k', ...zone,
-    '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', film]);
+  const mapCrf = process.env.GALA_WEB_MAP_CRF !== '0' && e16.map;
+  const composed = `[0:v]trim=0:${close.start},setpts=PTS-STARTPTS[a];[1:v]setpts=PTS-STARTPTS[b];[a][b]concat=n=2:v=1:a=0,scale=1280:720:flags=lanczos,format=yuv420p[v]`;
+  const usual = ['-c:v', 'libx264', '-preset', 'slow', '-b:v', '2500k', '-maxrate', '3000k', '-bufsize', '5000k'];
+  if (!mapCrf) {
+    await ffmpeg(['-i', v(`${trip.id}-promo-16x9.mp4`), '-i', webClose, '-filter_complex', composed,
+      '-map', '[v]', '-map', '0:a', ...usual, '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', film]);
+  } else {
+    const parts = join(work, 'film-parts');
+    await mkdir(parts, { recursive: true });
+    const master = join(parts, 'master.mp4');
+    await ffmpeg(['-i', v(`${trip.id}-promo-16x9.mp4`), '-i', webClose, '-filter_complex', composed, '-map', '[v]', '-an', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '8', master]);
+    // Cut on frame boundaries at 30 fps.
+    const f = (t) => (Math.round(t * 30) / 30).toFixed(4);
+    const a = f(e16.map.start), b = f(e16.map.end), end = f(dur(master));
+    const enc = [
+      [0, a, usual],
+      [a, b, ['-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-maxrate', '9500k', '-bufsize', '19000k', '-x264-params', 'keyint=60:min-keyint=60:scenecut=0:qcomp=0.8:ipratio=1.1:pbratio=1.05']],
+      [b, end, usual],
+    ];
+    const list = [];
+    for (const [k, [t0, t1, opts]] of enc.entries()) {
+      const out = join(parts, `part${k}.mp4`);
+      await ffmpeg(['-i', master, '-ss', String(t0), '-to', String(t1), '-an', ...opts, '-pix_fmt', 'yuv420p', '-video_track_timescale', '30000', out]);
+      list.push(`file '${out}'`);
+    }
+    await writeFile(join(parts, 'list.txt'), list.join('\n'));
+    const joined = join(parts, 'joined.mp4');
+    await ffmpeg(['-f', 'concat', '-safe', '0', '-i', join(parts, 'list.txt'), '-c', 'copy', joined]);
+    await ffmpeg(['-i', joined, '-i', v(`${trip.id}-promo-16x9.mp4`), '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', film]);
+    const got = dur(film), want = dur(master);
+    if (Math.abs(got - want) > 0.1) throw new Error(`${film}: joined film is ${got.toFixed(2)} s, expected ${want.toFixed(2)} s`);
+  }
   if ((await size(film)) > FILM_MAX) throw new Error(`${film} is over 40 MB`);
   await add(film, { kind: 'film', format: '16x9', width: 1280, height: 720, duration: +dur(film).toFixed(2), codec: 'h264+aac', audio: true, ...((await voiced(v, '16x9')) ? { voiceover: true } : {}) });
   // A short descriptive caption track of the on-screen text (the film has music, no speech).

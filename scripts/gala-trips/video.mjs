@@ -223,8 +223,9 @@ export async function buildVideo(browser, trip, pack, { price = null, when, cuts
       close: { card: 'close', shade: 'night' },
     };
     const vo = await voiceFor(trip, pack, kind);
-    // The 30 s cuts use the social shots, plus the shots a ★ line is written for.
-    const voiced = new Set(vo ? vo.groups.filter((g) => g.line).flatMap((g) => g.shows) : []);
+    // The 30 s cuts use the social shots, plus the shots of any ★ line that has no social shot of its own.
+    const social = new Set(prepared.shots.filter((s) => s.social).map((s) => s.shows));
+    const voiced = new Set(vo ? vo.groups.filter((g) => g.line && !g.shows.some((x) => social.has(x))).flatMap((g) => g.shows) : []);
     let footage = prepared.shots.map(foot).filter((s) => kind === 'full' || s.social || voiced.has(s.shows));
     const fills = prepared.fills.map(foot);
     const groupOf = (x) => (vo ? vo.groups.findIndex((g) => g.shows.includes(x)) : 0);
