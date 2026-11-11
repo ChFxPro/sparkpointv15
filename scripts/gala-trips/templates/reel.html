@@ -104,6 +104,12 @@ const layers = R.shots.map((s) => {
       <div class="name" data-letters>${R.trip.name.split(' ').map((w) => `<span class="word">${[...w].map((c) => `<span>${esc(c)}</span>`).join('')}</span>`).join(' ')}</div>
       <div class="line rise" data-step="2">${esc(R.trip.line)}</div>
     </div><div class="deco-frame"></div>`;
+  // The trailer's opener: the lockup and the tagline only.
+  if (s.card === 'title') html += `<div class="center">
+      <div class="lk-slot rise" data-step="0"></div>
+      <div class="tag rise" data-step="1" style="margin-top:1.4em">Every journey <em>connects back home.</em></div>
+      <div class="when rise" data-step="2">${esc(R.titleLine ?? '')}</div>
+    </div><div class="deco-frame"></div>`;
   if (s.card === 'facts') html += `<div class="center">
       ${rule('top rise')}
       <div class="facts rise" data-step="0">${R.trip.facts.map(esc).join('<b></b>')}</div>
@@ -205,6 +211,8 @@ window.frame = async (t) => {
     }
   });
   const foot = R.shots.find((s) => t >= s.start && t < s.end && !s.card && !s.map);
+  // A shot can name its own trip in the corner (the trailer); otherwise the reel's trip.
+  if (foot?.corner) document.getElementById('cornerText').textContent = foot.corner;
   document.getElementById('corner').style.opacity = foot && !R.clean ? Math.min(1, seg(t, foot.start, foot.start + .6)) * .9 : 0;
   await Promise.all(pending);
 };

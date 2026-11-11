@@ -1962,5 +1962,50 @@
     ],
     "socialTarget": 30,
     "_vo": "Each trip's `vo.groups` lists, for each footage line of its voiceover script (VOICEOVER-SCRIPTS.md rows 3 to n-2), the reel shots (indices into `reel`) it is spoken over, in script order. Every reel shot is in exactly one group. See voice.mjs."
+  },
+  "trailer": {
+    "_about": "The all-trips trailer (trailer.mjs). picks: each trip's strongest shots from its own reel (by `shows`), first shot carries the trip's name. closeVoice: the take whose shared close ends the trailer (greece = Katherine, which continues the alternation after Alaska's Cassius). music: one track for the whole trailer, cut to `target` seconds at phrase lines.",
+    "music": {
+      "trip": "alaska",
+      "track": "majestic-landscape-2026-05-07-03-09-58-utc/majestic-landscape_main-full.wav",
+      "title": "Majestic Landscape"
+    },
+    "target": 60,
+    "closeVoice": "greece",
+    "posterShot": "greece: Sunset over Oia and the caldera, Santorini",
+    "picks": {
+      "greece": [
+        "Sunset over Oia and the caldera, Santorini",
+        "Oia and the red cliffs, Santorini"
+      ],
+      "iceland": [
+        "Strokkur geyser erupting",
+        "Gullfoss"
+      ],
+      "cortona": [
+        "Cortona on its hill, from the air",
+        "A walk through a stone lane in the old town"
+      ],
+      "scotland": [
+        "Edinburgh Castle from the air",
+        "The Three Sisters of Glencoe"
+      ],
+      "south-africa": [
+        "Elephants at a waterhole at sunrise",
+        "A plunge pool above the bush"
+      ],
+      "portugal": [
+        "Praça do Comércio, Lisbon",
+        "Terraced vineyards above the Douro"
+      ],
+      "costa-rica": [
+        "Arenal Volcano from the air",
+        "A traveler ziplining over the canopy"
+      ],
+      "alaska": [
+        "Mountains meeting the sea, Alaska",
+        "A humpback whale breaching"
+      ]
+    }
   }
 }

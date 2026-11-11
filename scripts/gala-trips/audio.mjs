@@ -84,7 +84,7 @@ function versionFor(music, d) {
   return { file: full.file, start: 0 };
 }
 
-async function measure(file, target) {
+export async function measure(file, target) {
   const { spawnSync } = await import('node:child_process');
   const r = spawnSync('ffmpeg', ['-hide_banner', '-i', file, '-af', `loudnorm=${target}:print_format=json`, '-f', 'null', '-'], { encoding: 'utf8' });
   const blocks = r.stderr.match(/\{[^{}]*"input_i"[^{}]*\}/g);
@@ -132,10 +132,10 @@ async function sfxBed(sfx, timeline, d, out) {
 // closer than DUCK_JOIN treated as one so the music doesn't bob between them.
 // The voice gets a high-pass and gentle 2:1 compression only, and sits
 // VOICE_OVER_MUSIC dB above the undipped music before the cut's loudness pass.
-const DUCK_DB = 9, DUCK_ATTACK = 0.3, DUCK_RELEASE = 0.7, DUCK_JOIN = 1.2, VOICE_OVER_MUSIC = 1;
+export const DUCK_DB = 9, DUCK_ATTACK = 0.3, DUCK_RELEASE = 0.7, DUCK_JOIN = 1.2, VOICE_OVER_MUSIC = 1;
 const SR = 48000;
 
-async function duckCurve(lines, d, out) {
+export async function duckCurve(lines, d, out) {
   const spans = [];
   for (const l of [...lines].sort((a, b) => a.start - b.start)) {
     const last = spans.at(-1);
@@ -158,7 +158,7 @@ async function duckCurve(lines, d, out) {
   await (await import('node:fs/promises')).rm(raw, { force: true });
 }
 
-async function voiceTrack(lines, d, out) {
+export async function voiceTrack(lines, d, out) {
   const inputs = [], parts = [];
   lines.forEach((l, i) => {
     inputs.push('-i', l.file);

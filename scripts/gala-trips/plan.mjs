@@ -200,7 +200,7 @@ function spreadStills(list) {
 // only the ★ lines) are dropped first when the time runs short.
 // Air around each line: from the cut to the first word, and from the last word to the next cut.
 // Tighter in the 30 s cuts, which have no room to spare.
-export const VO_AIR = { full: { lead: 0.35, tail: 0.6 }, social: { lead: 0.25, tail: 0.35 } };
+export const VO_AIR = { full: { lead: 0.35, tail: 0.6 }, social: { lead: 0.25, tail: 0.35 }, trailer: { lead: 0.3, tail: 0.45 } };
 const VO_EDGE = 0.15;        // a line must sit at least this far inside its slot
 
 function layVoiced(bm, groups, t0, t1, fills, air) {
@@ -341,9 +341,10 @@ export function plan(kind, bm, footage, cards, fills = [], vo = null) {
   const end = endCard(bm, D);
   const closeAt = end.start;
   const factsLen = Math.max(kind === 'full' ? 8.5 : 6.2, vo?.facts ? vo.facts.dur + 1.2 : 0);
-  let factsAt = near(bm.downbeats.filter((d) => d < closeAt - 4), closeAt - factsLen);
+  // No facts card (the trailer): the footage runs up to the close.
+  let factsAt = cards.facts ? near(bm.downbeats.filter((d) => d < closeAt - 4), closeAt - factsLen) : closeAt;
   // With a voice, the title line starts as the title comes in, and the card holds until it's said.
-  const air = VO_AIR[kind === 'full' ? 'full' : 'social'];
+  const air = VO_AIR[kind] ?? VO_AIR.full;
   const openVo = vo?.open ? Math.max(0.3, hit - 1.7) : null;
   const openEnd = after(bm.downbeats, Math.max(hit + (kind === 'full' ? Math.max(3, 2 * bm.bar) : Math.max(2, bm.bar)), openVo === null ? 0 : openVo + vo.open.dur + air.tail));
   const shots = [];
@@ -389,10 +390,12 @@ export function plan(kind, bm, footage, cards, fills = [], vo = null) {
   }
   shots.push(...laid.shots);
   const beatsAfter = (t0) => bm.beats.filter((b) => b > t0 + 0.6).map((b) => +(b - t0).toFixed(3));
-  const fb = beatsAfter(factsAt);
-  const nh = cards.facts.highlights ?? 3;
-  shots.push({ ...cards.facts, start: factsAt - 0.25, end: closeAt, fadeIn: 0.5, fadeOut: 0,
-    cues: [0.3, ...Array.from({ length: nh + 1 }, (_, i) => fb[Math.min(fb.length - 1, i * 2)] ?? 1 + i)] });
+  if (cards.facts) {
+    const fb = beatsAfter(factsAt);
+    const nh = cards.facts.highlights ?? 3;
+    shots.push({ ...cards.facts, start: factsAt - 0.25, end: closeAt, fadeIn: 0.5, fadeOut: 0,
+      cues: [0.3, ...Array.from({ length: nh + 1 }, (_, i) => fb[Math.min(fb.length - 1, i * 2)] ?? 1 + i)] });
+  }
   const cb = beatsAfter(closeAt).map((b) => b - 0.6);
   shots.push({ ...cards.close, ...closeShot(bm) });
   const changes = shots.slice(1).map((s) => +(s.start + (s.fadeIn ?? 0) / 2).toFixed(3));

@@ -115,13 +115,13 @@ const MOVES = {
   left: { z0: 1.12, z1: 1.12, fx0: .68, fx1: .32 }, right: { z0: 1.12, z1: 1.12, fx0: .32, fx1: .68 },
   still: { z0: 1, z1: 1 },
 };
-function move(kind = 'in', fx = .5, fy = .5) {
+export function move(kind = 'in', fx = .5, fy = .5) {
   const m = MOVES[kind];
   return { z0: m.z0, z1: m.z1, fx0: m.fx0 ?? fx, fx1: m.fx1 ?? fx, fy0: fy, fy1: fy };
 }
 
 // Resolves the trip's reel into media, once for all cuts.
-async function prepareShots(trip, pack) {
+export async function prepareShots(trip, pack) {
   const sources = [];
   const shots = [];
   const stills = JSON.parse(await readFile(packDir(trip.id, 'stills', 'stills.json'), 'utf8')).stills;
@@ -182,7 +182,7 @@ function corr(a, b) {
   for (let i = 0; i < a.length; i++) { n += (a[i] - ma) * (b[i] - mb); da += (a[i] - ma) ** 2; db += (b[i] - mb) ** 2; }
   return n / Math.sqrt(da * db + 1e-9);
 }
-async function lookAlikes(shots) {
+export async function lookAlikes(shots) {
   const out = [];
   const foot = shots.filter((s) => !s.card && !s.map);
   for (let i = 1; i < foot.length; i++) {

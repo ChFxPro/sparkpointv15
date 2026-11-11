@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- The trailer's email poster (600x338, rendered at 2x): a frame from the
+     trailer under a night wash, the lockup, a brass play button and "Watch the
+     trailer", in the Gala's email style (Josefin, cream on night, brass). -->
+<style>
+  {{INCLUDE:scripts/gala-print/templates/shared/lockup.css}}
+  html, body { margin: 0; background: #0b1322; }
+  #p { position: relative; width: 600px; height: 338px; overflow: hidden; background: #0b1322; color: #f7f1e5; font-family: 'Josefin Sans'; }
+  #p img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(.92); }
+  .wash { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 55%, rgba(11,19,34,.35), rgba(11,19,34,.82) 78%); }
+  .frame { position: absolute; inset: 12px; border: 1px solid rgba(217,181,106,.5); outline: 1px solid rgba(217,181,106,.28); outline-offset: 4px; pointer-events: none; }
+  .center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .lk { font-size: 30px; }
+  .play { margin-top: 18px; width: 64px; height: 64px; border-radius: 50%; border: 1.5px solid #d9b56a; background: rgba(11,19,34,.55);
+    display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 5px rgba(217,181,106,.14); }
+  .play i { display: block; width: 0; height: 0; margin-left: 6px; border-left: 20px solid #f1d9a0; border-top: 12px solid transparent; border-bottom: 12px solid transparent; }
+  .watch { margin-top: 14px; font: 600 13px 'Josefin Sans'; letter-spacing: .28em; margin-right: -.28em; text-transform: uppercase; color: #f7f1e5; }
+  .watch em { font-style: normal; color: #d9b56a; }
+</style>
+</head>
+<body>
+<div id="p">
+  <img id="bg" alt="">
+  <div class="wash"></div>
+  <div class="center">
+    <div class="lk-slot small"></div>
+    <div class="play"><i></i></div>
+    <div class="watch">Watch the <em>trailer</em></div>
+  </div>
+  <div class="frame"></div>
+</div>
+<script>
+  {{INCLUDE:scripts/gala-print/templates/shared/lockup.js}}
+</script>
+<script>
+const P = window.POSTER;
+const img = document.getElementById('bg');
+window.ready = (async () => {
+  await new Promise((res) => { img.onload = res; img.onerror = res; img.src = P.image; });
+  await document.fonts.ready;
+})();
+</script>
+</body>
+</html>
