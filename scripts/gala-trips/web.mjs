@@ -110,7 +110,11 @@ async function loop(clips, segs, vf, outBase, dir) {
   return { mp4, webm, poster, duration: +dur(mp4).toFixed(2) };
 }
 
-const CREDIT = 'Footage and music: Envato Elements. Some photos and clips: Wikimedia Commons contributors (per-loop credits below).';
+// Published credits name only what a licence requires: CC BY / BY-SA material from
+// Wikimedia Commons (author, licence, source). Envato Elements needs no attribution
+// (Jeff, 2026-11-11), so it is never credited publicly; LICENSES.md and sources.json
+// still record it as the licence log.
+const CC_CREDIT = 'Some photos and clips: Wikimedia Commons contributors (credited per loop and in the film).';
 
 const ts = (t) => { const h = Math.floor(t / 3600), m = Math.floor((t % 3600) / 60), s = (t % 60).toFixed(3).padStart(6, '0'); return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${s}`; };
 
@@ -136,7 +140,7 @@ async function describe(trip, pack, v, layout = '16x9') {
 }
 
 // Which source each loop moment came from, for the site's credits.
-async function sourcesFor(trip, pack, v, shotNames) {
+export async function sourcesFor(trip, pack, v, shotNames) {
   const src = JSON.parse(await readFile(v('sources.json'), 'utf8'));
   const stills = JSON.parse(await readFile(packDir(trip.id, 'stills', 'stills.json'), 'utf8')).stills;
   const out = new Map();
@@ -159,12 +163,17 @@ async function sourcesFor(trip, pack, v, shotNames) {
     }
     if (e) out.set(e.file, e);
   }
-  const sources = [...out.values()];
-  const cc = sources.filter((x) => x.credit !== 'Envato Elements');
-  const parts = [];
-  if (sources.some((x) => x.credit === 'Envato Elements')) parts.push('Video: Envato Elements');
-  for (const x of cc) parts.push(`${x.shows.split(',')[0]}: ${x.credit}, ${x.licence}`);
-  return { sources: sources.map(({ shows, ...x }) => x), creditLine: parts.join(' · ') };
+  // Only the Creative Commons sources are credited; nothing at all when there are none.
+  const cc = [...out.values()].filter((x) => x.credit !== 'Envato Elements');
+  const parts = cc.map((x) => `${x.shows.split(',')[0]}: ${x.credit}, ${x.licence}`);
+  return { sources: cc.map(({ shows, ...x }) => x), creditLine: parts.length ? parts.join(' · ') : null };
+}
+
+// The CC sources in a whole cut (its footage shots), for the film and social credits.
+export async function ccInCut(trip, pack, v, layout) {
+  const e = JSON.parse(await readFile(v(`edit-${layout}.json`), 'utf8'));
+  const names = e.shots.filter((x) => x.source).map((x) => x.what);
+  return (await sourcesFor(trip, pack, v, names)).sources;
 }
 
 // The vertical film for phones: the 30 s 9:16 cut with its music (its end
@@ -238,7 +247,9 @@ export async function buildWeb(trip, { metaOnly = false } = {}) {
   if (metaOnly) {
     const w = JSON.parse(await readFile(join(out, 'web.json'), 'utf8'));
     for (const f of w.files) if (f.kind === 'loop' && loopMeta[f.format]) Object.assign(f, loopMeta[f.format]);
-    await writeJson(join(out, 'web.json'), { ...w, credit: CREDIT });
+    const { credit: _old, ...rest } = w;
+    const anyCc = w.files.some((f) => f.creditLine) || (await ccInCut(trip, pack, v, '16x9')).length || (await ccInCut(trip, pack, v, '9x16')).length;
+    await writeJson(join(out, 'web.json'), { ...rest, ...(anyCc ? { credit: CC_CREDIT } : {}) });
     console.log(`${trip.id}: web.json credits updated`);
     return w.files;
   }
@@ -298,7 +309,8 @@ export async function buildWeb(trip, { metaOnly = false } = {}) {
   await writeFile(vtt, await describe(trip, pack, v));
   await add(vtt, { kind: 'captions', format: 'vtt', lang: 'en', for: film.split('/').pop() });
   files.push(...(await buildFilm9(trip, pack, v, out)));
-  await writeJson(join(out, 'web.json'), { trip: trip.id, name: trip.name, generated: new Date().toLocaleString("sv-SE", { timeZone: "America/New_York" }).slice(0, 16) + " ET", credit: CREDIT, files });
+  const anyCc = files.some((f) => f.creditLine) || (await ccInCut(trip, pack, v, '16x9')).length || (await ccInCut(trip, pack, v, '9x16')).length;
+  await writeJson(join(out, 'web.json'), { trip: trip.id, name: trip.name, generated: new Date().toLocaleString("sv-SE", { timeZone: "America/New_York" }).slice(0, 16) + " ET", ...(anyCc ? { credit: CC_CREDIT } : {}), files });
   await rm(work, { recursive: true, force: true });
   console.log(`${trip.id}: web ${files.map((f) => `${f.file} ${(f.bytes / 1024).toFixed(0)} KB`).join(', ')}`);
   return files;
@@ -327,8 +339,8 @@ are in \`<trip>/pack/web/\`, listed with sizes, durations and dimensions in its 
 - \`<trip>-film-16x9-web.mp4\`: the full promo with its music, 1280×720, for an on-demand "Watch the film" player (don't autoplay it).
 - \`<trip>-film-9x16-web.mp4\` (with its \`.vtt\`): the 30 s vertical cut with its music, 720×1280, under 8 MB, for phones. Listed in web.json for each trip that has it.
 
-Credits: the footage and music are Envato Elements (no public credit needed). Each loop in web.json has its own \`sources\` and a public \`creditLine\`. Some trips also use CC-licensed
-Wikimedia Commons stills or clips; see that trip's \`pack/LICENSES.md\`. If the page credits photos, use the lines there.
+Credits: only Creative Commons material (Wikimedia Commons photos and clips) is credited publicly; the Envato Elements
+footage and music need no credit and are never credited. A loop with CC material has \`sources\` and a \`creditLine\`; a loop without has neither. \`pack/LICENSES.md\` stays the full licence log.
 
 | Trip | Web files | Loops | Vertical film (9:16) |
 | --- | --- | --- | --- |

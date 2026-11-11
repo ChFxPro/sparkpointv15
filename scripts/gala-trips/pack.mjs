@@ -23,6 +23,7 @@ import { ffmpeg, launch, open } from './render.mjs';
 import { buildVideo } from './video.mjs';
 import { mixTrip } from './audio.mjs';
 import { scoreTrip } from './score.mjs';
+import { ccInCut } from './web.mjs';
 
 const WHEN = 'Friday, December 11, 2026 · Connestee Falls';
 const GALA = 'A World of Connections, the SparkPoint Gala';
@@ -136,15 +137,19 @@ async function writeCaptions(trip, pack, price) {
   const stills = await stillsOf(trip);
   const video = (await exists(packDir(trip.id, 'video', 'sources.json'))) ? JSON.parse(await readFile(packDir(trip.id, 'video', 'sources.json'), 'utf8')) : null;
   const who = trip.travelers === 4 ? 'four' : 'two';
-  const footage = video ? [...new Map(video.clips.filter((c) => c.kind === 'clip' && c.author !== 'Supplied by SparkPoint').map((c) => [c.author, `${c.author} (${c.license})`])).values()] : [];
-  const photos = [...new Map(stills.map((s) => [s.source.author, `${s.source.author} (${s.source.license})`])).values()];
+  // Credits name only the Creative Commons material each piece actually shows (Envato Elements needs none).
+  const hero = stills[0];
+  const stillCredit = hero ? `Photo: ${hero.source.author} (${hero.source.license}), via Wikimedia Commons.` : '';
+  const v = (f) => packDir(trip.id, 'video', f);
+  const cc30 = (await exists(v('edit-9x16.json'))) ? await ccInCut(trip, pack, v, '9x16') : [];
+  const videoCredit = cc30.length ? `${[...new Map(cc30.map((x) => [x.credit + x.licence, `${x.credit} (${x.licence})`])).values()].join(', ')}, via Wikimedia Commons.` : '';
   const music = video?.music && video.music.author !== 'Envato Elements' ? `Music: "${video.music.title}" by ${video.music.author} (${video.music.license}).` : '';
   const priceLine = price ? `\n${price} for ${who}.` : '';
   const md = `# ${trip.title}: ready-to-post captions
 
 Copy rules for every post: no auction words; no price unless the price switch is on; never name the trip provider;
-don't say the trips can be bought after the Gala. Credits are required by the photo and footage licences, so keep the
-credit line (a first comment is fine on Instagram).
+don't say the trips can be bought after the Gala. Post the credit line that goes with the piece you use, as given (a first
+comment is fine on Instagram); a piece marked "no credit needed" gets none.
 
 ## Feed post (Instagram, Facebook, LinkedIn): with the 1080×1350 or 1080×1080 still, or the 30 s video
 
@@ -160,7 +165,8 @@ Every journey connects back home.
 
 #SparkPointGala #AWorldOfConnections #TransylvaniaCounty #BrevardNC
 
-Credits: photos ${photos.join(', ')}${footage.length ? `; footage ${footage.join(', ')}` : ''}, via Wikimedia Commons.${music ? ` ${music}` : ''}
+Credit with a still: ${stillCredit || 'no credit needed.'}
+Credit with the 30 s video: ${[videoCredit, music].filter(Boolean).join(' ') || 'no credit needed.'}
 
 ## Short (stories, X, event updates)
 
