@@ -51,11 +51,11 @@ function py(args) {
 }
 
 // Returns { file, beatmap } for a cut whose length must fall in [lo, hi].
-async function forCut(tripId, music, layout, [lo, hi], target) {
+async function forCut(tripId, music, layout, [lo, hi], target, { noEdits = false } = {}) {
   const dir = join(SCRATCH, 'score', tripId);
   await mkdir(dir, { recursive: true });
   const json = join(dir, `${layout}.json`);
-  const edit = music.edits.filter((e) => e.len >= lo - 0.5 && e.len <= hi + 0.5).sort((a, b) => Math.abs(a.len - target) - Math.abs(b.len - target))[0];
+  const edit = noEdits ? null : music.edits.filter((e) => e.len >= lo - 0.5 && e.len <= hi + 0.5).sort((a, b) => Math.abs(a.len - target) - Math.abs(b.len - target))[0];
   let file;
   if (edit) { file = edit.file; py(['analyze', file, json]); }
   else if (music.len >= lo - 0.5 && music.len <= hi + 0.5) { file = music.track; py(['analyze', file, json]); }
@@ -74,7 +74,7 @@ export async function scoreTrip(trip, pack, config) {
   const music = await resolve(trip.id, pack.score);
   const s = config.score;
   const cuts = {
-    '16x9': await forCut(trip.id, music, '16x9', s.master, s.masterTarget),
+    '16x9': await forCut(trip.id, music, '16x9', s.master, s.masterTarget, { noEdits: pack.score.masterFromFull }),
     '9x16': await forCut(trip.id, music, '9x16', s.social, s.socialTarget),
   };
   cuts['1x1'] = cuts['9x16'];
