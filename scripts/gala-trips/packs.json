@@ -1122,6 +1122,26 @@
           "fx": 0.5,
           "dur": 5.5,
           "shows": "Inside a tented suite"
+        },
+        {
+          "local": {
+            "local": "man-jumping-into-infinity-pool-of-resort-in-sereng-2026-10-02-11-49-37-utc.mov",
+            "at": 0.5,
+            "dur": 6.0
+          },
+          "fx": 0.5,
+          "dur": 6.0,
+          "shows": "A plunge pool above the bush"
+        },
+        {
+          "local": {
+            "local": "campfire-with-friends-at-night-2026-10-02-23-50-55-utc.mp4",
+            "at": 1.0,
+            "dur": 6.0
+          },
+          "fx": 0.6,
+          "dur": 6.0,
+          "shows": "An evening around the fire"
         }
       ],
       "factsBg": 1,
@@ -1137,7 +1157,8 @@
           ],
           [
             1,
-            8
+            8,
+            9
           ],
           [
             2,
@@ -1149,6 +1170,7 @@
             6
           ],
           [
+            10,
             7
           ]
         ]
