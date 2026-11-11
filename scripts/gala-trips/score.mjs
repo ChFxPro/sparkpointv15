@@ -75,7 +75,7 @@ export async function scoreTrip(trip, pack, config) {
   const s = config.score;
   const cuts = {
     '16x9': await forCut(trip.id, music, '16x9', s.master, s.masterTarget, { noEdits: pack.score.masterFromFull }),
-    '9x16': await forCut(trip.id, music, '9x16', s.social, s.socialTarget),
+    '9x16': await forCut(trip.id, music, '9x16', s.social, pack.score.socialTarget ?? s.socialTarget, { noEdits: pack.score.socialFromFull }),
   };
   cuts['1x1'] = cuts['9x16'];
   await copyFile(packDir(trip.id, 'video', 'beatmap-9x16.json'), packDir(trip.id, 'video', 'beatmap-1x1.json'));

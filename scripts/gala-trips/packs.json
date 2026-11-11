@@ -1397,7 +1397,10 @@
       "factsBg": 0,
       "score": {
         "use": "track",
-        "track": "fado-levante-2026-05-07-04-11-41-utc/fado-levante_main-full.wav"
+        "track": "fado-levante-2026-05-07-04-11-41-utc/fado-levante_main-full.wav",
+        "masterFromFull": true,
+        "socialFromFull": true,
+        "socialTarget": 35
       },
       "vo": {
         "groups": [
@@ -1950,7 +1953,7 @@
     "_about": "Each trip sets its own `music` (a CC BY track on Wikimedia Commons). Jeff should audition each before it plays at the Gala; every cut is also written silent."
   },
   "score": {
-    "_about": "Each trip's `score` names Jeff's Envato track (paths under Supp video/_music/<trip>/). `use` picks 'track' or 'alternate' (one setting to swap). The track's own edits in the same folder (30/60 s edits, shorts) are used for cuts they fit; otherwise the full track is cut at phrase lines to its real ending. Videos are cut to the music; see score.mjs. A trip's `masterFromFull: true` skips the track's own edits for the 16:9 and cuts the full track to masterTarget (Alaska: its 60 s edit left no room for three shots).",
+    "_about": "Each trip's `score` names Jeff's Envato track (paths under Supp video/_music/<trip>/). `use` picks 'track' or 'alternate' (one setting to swap). The track's own edits in the same folder (30/60 s edits, shorts) are used for cuts they fit; otherwise the full track is cut at phrase lines to its real ending. Videos are cut to the music; see score.mjs. A trip's `masterFromFull: true` skips the track's own edits for the 16:9 and cuts the full track to masterTarget (Alaska: its 60 s edit left no room for three shots). `socialFromFull` does the same for the 30 s cuts. Portugal uses both (Jeff, 2026-11-11): the track's own edits stop abruptly, while the full track ends on a real resolution that the close now rides.",
     "master": [
       60,
       90
