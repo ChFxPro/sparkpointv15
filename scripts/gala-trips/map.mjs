@@ -6,6 +6,11 @@ import { writeLand } from './land.mjs';
 import { BUILD, open, renderVideo, still, video } from './render.mjs';
 
 export const SIZES = { '16x9': [1920, 1080], '9x16': [1080, 1920], '1x1': [1080, 1080] };
+// Supersampling for the map (GALA_MAP_SS, e.g. 3): drawn at ss× and shrunk with an area
+// filter, which steadies the dot grid as the camera moves. 1 = off.
+export const MAP_SS = Math.max(1, Number(process.env.GALA_MAP_SS || 1));
+const ssOpen = (o) => (MAP_SS > 1 ? { ...o, scale: MAP_SS, data: { ...o.data, ss: MAP_SS } } : o);
+const ssSize = (w, h) => (MAP_SS > 1 ? [w, h] : undefined);
 
 export function factsLine(trip) {
   return [`${trip.nights} nights`, `${trip.travelers} travelers`];
@@ -39,21 +44,21 @@ export async function buildMap(browser, trip, pack, home, { layouts = Object.key
   const out = {};
   for (const layout of layouts) {
     const [width, height] = SIZES[layout];
-    await open(page, 'map.html', { width, height, global: 'MAP', data: mapData(trip, pack, home, layout) });
+    await open(page, 'map.html', ssOpen({ width, height, global: 'MAP', data: mapData(trip, pack, home, layout) }));
     const duration = await page.evaluate(() => window.DURATION);
     const png = packDir(trip.id, 'map', `${trip.id}-journey-map-${layout}.png`);
-    await still(page, png, duration);
+    await still(page, png, duration, { size: ssSize(width, height) });
     out[layout] = { png, duration };
     if (animate) {
       const mp4 = packDir(trip.id, 'map', `${trip.id}-journey-map-${layout}.mp4`);
-      await video(page, mp4, { duration });
+      await video(page, mp4, { duration, size: ssSize(width, height) });
       out[layout].mp4 = mp4;
     }
     console.log(`${trip.id}: map ${layout}`);
   }
   // A title-free 4:3 still for the fact sheet.
-  await open(page, 'map.html', { width: 1600, height: 1200, global: 'MAP', data: { ...mapData(trip, pack, home, '1x1'), W: 1600, H: 1200, bare: true } });
-  await still(page, packDir(trip.id, 'map', `${trip.id}-journey-map-plain-4x3.png`), await page.evaluate(() => window.DURATION));
+  await open(page, 'map.html', ssOpen({ width: 1600, height: 1200, global: 'MAP', data: { ...mapData(trip, pack, home, '1x1'), W: 1600, H: 1200, bare: true } }));
+  await still(page, packDir(trip.id, 'map', `${trip.id}-journey-map-plain-4x3.png`), await page.evaluate(() => window.DURATION), { size: ssSize(1600, 1200) });
   await page.close();
   return out;
 }
@@ -70,8 +75,8 @@ export async function mapFramesTimed(browser, trip, pack, home, layout, timing, 
   ]);
   const [width, height] = SIZES[layout];
   const mp4 = join(dir, `map-${layout}.mp4`);
-  const r = await renderVideo(browser, 'map.html', { width, height, global: 'MAP', data: { ...mapData(trip, pack, home, layout), timing } }, mp4,
-    { duration: timing.end, crf: 14, bitrate: '20M', maxrate: '30M', scratch: dir, real: true });
+  const r = await renderVideo(browser, 'map.html', ssOpen({ width, height, global: 'MAP', data: { ...mapData(trip, pack, home, layout), timing } }), mp4,
+    { duration: timing.end, crf: 14, bitrate: '20M', maxrate: '30M', scratch: dir, real: true, size: ssSize(width, height) });
   console.log(`${trip.id}: map for ${layout} timed to the music (${r.frames} frames at ${r.fps} fps on ${r.mode})`);
   return mp4;
 }

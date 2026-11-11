@@ -52,7 +52,10 @@ const stage = document.getElementById('stage');
 stage.style.width = W + 'px'; stage.style.height = H + 'px';
 stage.style.setProperty('--u', U);
 stage.classList.add('l-' + M.layout);
-const cv = document.getElementById('c'); cv.width = W; cv.height = H;
+// M.ss supersamples: the canvas is drawn at ss× and the encoder shrinks it back with an
+// area filter, so dots are averaged rather than snapped to pixels (moiré). See map.mjs.
+const SS = M.ss || 1;
+const cv = document.getElementById('c'); cv.width = W * SS; cv.height = H * SS;
 const ctx = cv.getContext('2d');
 const mask = new OffscreenCanvas(Math.ceil(W / 2), Math.ceil(H / 2));
 const mctx = mask.getContext('2d', { willReadFrequently: true });
@@ -179,14 +182,12 @@ function drawDots(t) {
   };
   // Dots sit on a fixed geographic grid that halves as the camera zooms in, so
   // they stay put and new ones fade in between them rather than shimmering.
-  // Spacing and size set so the finest level stays >= 8 px apart at 1080p (>= 5.3 px in the 720p web film): closer, and rows beat against the pixel grid (moiré).
-  const target = 16 * U;
+  const target = 10.5 * U;
   const d = Math.log2((8 * cam.k) / target);
   const L0 = Math.floor(d), frac = d - L0;
   const [lonA, latB] = unproj(0, H), [lonB, latA] = unproj(W, 0);
-  const r = 2.3 * U;
-  // The finer level fades in late (frac²), so the dense grid shows only briefly.
-  for (const [level, alpha] of [[L0, 1], [L0 + 1, frac * frac]]) {
+  const r = 1.7 * U;
+  for (const [level, alpha] of [[L0, 1], [L0 + 1, frac]]) {
     if (alpha < .02) continue;
     const s = 8 / Math.pow(2, level), sx = s / COS;
     ctx.fillStyle = `rgba(241, 217, 160, ${0.42 * alpha})`;
@@ -218,7 +219,7 @@ function polyline(points, p, style) {
   const n = Math.max(1, Math.round((points.length - 1) * p));
   ctx.save();
   ctx.strokeStyle = style.color; ctx.lineWidth = style.width; ctx.setLineDash(style.dash); ctx.lineCap = 'round';
-  ctx.shadowColor = 'rgba(217,181,106,.55)'; ctx.shadowBlur = 10 * U;
+  ctx.shadowColor = 'rgba(217,181,106,.55)'; ctx.shadowBlur = 10 * U * SS; // shadows ignore the transform
   ctx.beginPath();
   points.slice(0, n + 1).forEach((pt, i) => { const [x, y] = proj(pt); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
   ctx.stroke();
@@ -320,7 +321,7 @@ window.frame = (t) => {
   else if (t < T.zoomWide) cam = anchored(camStart, camWide, ease(seg(t, T.zoomOut, T.zoomWide)), M.home.at);
   else cam = mix(camWide, camRegion, ease(seg(t, T.zoomWide, T.zoomRegion)));
 
-  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.setTransform(SS, 0, 0, SS, 0, 0);
   ctx.clearRect(0, 0, W, H);
   const bg = ctx.createRadialGradient(W * .62, H * .45, 0, W * .62, H * .45, Math.max(W, H) * .75);
   bg.addColorStop(0, '#13203a'); bg.addColorStop(1, '#0b1322');

@@ -54,10 +54,18 @@ export async function open(page, template, { width, height, global, data, extra,
   return url;
 }
 
-export async function still(page, out, t, { type = 'png', quality } = {}) {
+// `size` [w, h]: the page was opened at a device scale above 1; shrink it back
+// with an area filter (box average) rather than resampling.
+const areaScale = (size) => (size ? ['-vf', `scale=${size[0]}:${size[1]}:flags=area`] : []);
+
+export async function still(page, out, t, { type = 'png', quality, size } = {}) {
   await mkdir(dirname(out), { recursive: true });
   await page.evaluate((tt) => window.frame(tt), t);
-  await page.screenshot({ path: out, type, quality });
+  if (!size) { await page.screenshot({ path: out, type, quality }); return; }
+  const big = `${out}.ss.png`;
+  await page.screenshot({ path: big, type: 'png' });
+  await ffmpeg(['-i', big, ...areaScale(size), ...(type === 'jpeg' ? ['-q:v', '2'] : []), out]);
+  await rm(big, { force: true });
 }
 
 // Renders frame(t) for t in [0, duration) to an H.264 MP4 (or ProRes 4444 with
@@ -67,9 +75,9 @@ export async function still(page, out, t, { type = 'png', quality } = {}) {
 // Gala-screen masters). Set GALA_ENCODER=x264 to use it.
 export const ENCODER = process.env.GALA_ENCODER || 'hw';
 
-export async function video(page, out, { duration, fps = 30, alpha = false, crf = 16, bitrate = '14M', maxrate = '20M' }) {
+export async function video(page, out, { duration, fps = 30, alpha = false, crf = 16, bitrate = '14M', maxrate = '20M', size }) {
   await mkdir(dirname(out), { recursive: true });
-  const args = ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-i', '-'];
+  const args = ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-i', '-', ...areaScale(size)];
   if (alpha) args.push('-c:v', 'prores_ks', '-profile:v', '4444', '-pix_fmt', 'yuva444p10le', out);
   else if (ENCODER === 'x264') args.push('-c:v', 'libx264', '-preset', 'slow', '-crf', String(crf), '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out);
   else args.push('-c:v', 'h264_videotoolbox', '-b:v', bitrate, '-maxrate', maxrate, '-bufsize', maxrate, '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out);
@@ -123,7 +131,7 @@ export async function renderVideo(browser, template, openOpts, out, opts) {
   throw lastErr;
 }
 
-async function renderOnce(browser, template, openOpts, out, { duration, fps = 30, crf = 16, bitrate = '14M', maxrate = '20M', scratch, pages: want, real, from = 0 }) {
+async function renderOnce(browser, template, openOpts, out, { duration, fps = 30, crf = 16, bitrate = '14M', maxrate = '20M', scratch, pages: want, real, from = 0, size }) {
   const frames = SMOKE && !real ? Math.min(SMOKE, Math.round(duration * fps)) : Math.round(duration * fps);
   const n = Math.min(want, Math.max(1, Math.floor(frames / 20)));
   const dir = join(scratch, `frames-${Date.now()}`);
@@ -200,7 +208,7 @@ async function renderOnce(browser, template, openOpts, out, { duration, fps = 30
   const enc = ENCODER === 'x264'
     ? ['-c:v', 'libx264', '-preset', 'slow', '-crf', String(crf)]
     : ['-c:v', 'h264_videotoolbox', '-b:v', bitrate, '-maxrate', maxrate, '-bufsize', maxrate];
-  await ffmpeg(['-framerate', String(fps), '-i', join(dir, '%06d.png'), '-frames:v', String(frames), ...enc, '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out]);
+  await ffmpeg(['-framerate', String(fps), '-i', join(dir, '%06d.png'), '-frames:v', String(frames), ...areaScale(size), ...enc, '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out]);
   await rm(dir, { recursive: true, force: true });
   return { frames, pages: n, renderSecs, fps: +(frames / renderSecs).toFixed(2), check };
   } catch (err) {
