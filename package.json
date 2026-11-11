@@ -92,6 +92,7 @@
     "trips:pack": "node scripts/gala-trips/pack.mjs",
     "trips:audio": "node scripts/gala-trips/pack.mjs --only=audio",
     "trips:web": "node scripts/gala-trips/web.mjs",
+    "trips:vo": "node scripts/gala-trips/voice.mjs",
     "gala:trip-media": "node scripts/gala-trip-media/sync.mjs",
     "predev": "npm run generate:press && node scripts/behind-story-manifest.mjs && npm run backporch:bake",
     "dev": "vite",

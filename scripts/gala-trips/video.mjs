@@ -9,6 +9,7 @@ import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { CACHE, SCRATCH, UA, exists, fetchWithRetry, packDir, require, sleep, writeJson } from './lib.mjs';
 import { factsLine, mapFramesTimed, SIZES } from './map.mjs';
+import { voiceFor } from './voice.mjs';
 import { isAerial, mapTiming, plan, sourceKey } from './plan.mjs';
 import { ffmpeg, open, renderVideo, video } from './render.mjs';
 
@@ -221,16 +222,22 @@ export async function buildVideo(browser, trip, pack, { price = null, when, cuts
       facts: { card: 'facts', shade: 'card', image: prepared.cards[pack.factsBg ?? 1], move: move('out'), highlights: pack.highlights.length },
       close: { card: 'close', shade: 'night' },
     };
-    let footage = prepared.shots.map(foot).filter((s) => kind === 'full' || s.social);
+    const vo = await voiceFor(trip, pack, kind);
+    // The 30 s cuts use the social shots, plus the shots a ★ line is written for.
+    const voiced = new Set(vo ? vo.groups.filter((g) => g.line).flatMap((g) => g.shows) : []);
+    let footage = prepared.shots.map(foot).filter((s) => kind === 'full' || s.social || voiced.has(s.shows));
     const fills = prepared.fills.map(foot);
-    let p = plan(kind, bm, footage, cards, fills);
-    // Rule 1: if neighbours look alike, move the second one later and re-plan.
+    const groupOf = (x) => (vo ? vo.groups.findIndex((g) => g.shows.includes(x)) : 0);
+    let p = plan(kind, bm, footage, cards, fills, vo);
+    // Rule 1: if neighbours look alike, move the second one later and re-plan
+    // (with a voice, only within the shots its line is written for).
     let alike = await lookAlikes(p.shots);
     for (let tries = 0; alike.length && tries < 4; tries++) {
       const i = footage.findIndex((s) => s.shows === alike[0].to);
-      if (i < 0 || i >= footage.length - 1) break;
+      if (i < 0 || i >= footage.length - 1 || groupOf(footage[i].shows) !== groupOf(footage[i + 1].shows)) break;
       [footage[i], footage[i + 1]] = [footage[i + 1], footage[i]];
-      p = plan(kind, bm, footage, cards, fills);
+      if (vo) vo.groups.forEach((g) => { const a = g.shows.indexOf(footage[i].shows), b = g.shows.indexOf(footage[i + 1].shows); if (a >= 0 && b >= 0) [g.shows[a], g.shows[b]] = [g.shows[b], g.shows[a]]; });
+      p = plan(kind, bm, footage, cards, fills, vo);
       alike = await lookAlikes(p.shots);
     }
     p.report.lookAlikes = alike;
@@ -254,7 +261,8 @@ export async function buildVideo(browser, trip, pack, { price = null, when, cuts
       report: p.report,
       shots: shots.map((s) => ({ start: +s.start.toFixed(3), end: +s.end.toFixed(3), fadeIn: s.fadeIn, what: s.card ?? (s.map ? 'map' : s.shows),
         caption: s.caption ? s.caption.join(' — ') : null, source: s.card || s.map ? null : sourceKey(s), aerial: isAerial(s), fill: Boolean(s.fill),
-        window: s.local ? [s.local.at, s.local.dur] : s.clip ? [s.clip.at, s.clip.dur] : null })) };
+        window: s.local ? [s.local.at, s.local.dur] : s.clip ? [s.clip.at, s.clip.dur] : null })),
+      ...(vo ? { voice: vo.voice, vo: p.vo.map((l) => ({ n: l.n, star: l.star, text: l.text, start: +l.start.toFixed(3), end: +l.end.toFixed(3), dur: l.dur, file: l.file, slot: l.slot })) } : {}) };
     // The reel data, so web.mjs can re-render loop moments without text.
     await writeJson(join(SCRATCH, 'reels', `${trip.id}-${layout}.json`), data);
     if (planOnly === 'dry') {

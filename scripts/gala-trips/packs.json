@@ -180,6 +180,24 @@
       "score": {
         "use": "track",
         "track": "greece-2026-10-16-08-47-59-utc/FULL.wav"
+      },
+      "vo": {
+        "groups": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            6,
+            7
+          ]
+        ]
       }
     },
     "iceland": {
@@ -371,6 +389,24 @@
       "score": {
         "use": "track",
         "track": "cave-of-the-seer-2026-05-07-03-11-04-utc/cave-of-the-seer_main-instrumental.wav"
+      },
+      "vo": {
+        "groups": [
+          [
+            0
+          ],
+          [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          [
+            7,
+            6
+          ]
+        ]
       }
     },
     "cortona": {
@@ -535,6 +571,29 @@
         "use": "track",
         "track": "italian-2026-06-11-14-41-24-utc/02 Italian accordion and melody version.wav",
         "alternate": "italian-2026-06-11-14-41-24-utc/01 Italian.wav"
+      },
+      "vo": {
+        "groups": [
+          [
+            0,
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            4
+          ],
+          [
+            5,
+            6,
+            7,
+            8
+          ]
+        ]
       }
     },
     "scotland": {
@@ -773,6 +832,28 @@
         "use": "track",
         "track": "scotland-bagpipe-beautiful-strings-2026-06-16-14-49-47-utc/antracto_scotland_main-01_full.wav",
         "alternate": "the-scottish-sunrise-2026-05-07-01-18-45-utc/The Scottish Sunrise.wav"
+      },
+      "vo": {
+        "groups": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        ]
       }
     },
     "south-africa": {
@@ -925,6 +1006,28 @@
         "use": "track",
         "track": "african-cinematic-2026-05-07-21-10-34-utc/African Cinematic.wav",
         "alternate": "travel-in-africa-2026-07-03-12-53-46-utc/Golden Sun - Instrumental Version.wav"
+      },
+      "vo": {
+        "groups": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            4,
+            5,
+            6
+          ],
+          [
+            7
+          ]
+        ]
       }
     },
     "portugal": {
@@ -1125,6 +1228,26 @@
       "score": {
         "use": "track",
         "track": "fado-levante-2026-05-07-04-11-41-utc/fado-levante_main-full.wav"
+      },
+      "vo": {
+        "groups": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          [
+            8,
+            9
+          ]
+        ]
       }
     },
     "costa-rica": {
@@ -1327,6 +1450,31 @@
       "score": {
         "use": "track",
         "track": "latin-afro-beat-2026-05-07-18-08-08-utc/Latin Afro Beat Full Version.wav"
+      },
+      "vo": {
+        "groups": [
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2,
+            3,
+            6,
+            7
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            9,
+            10,
+            11,
+            12
+          ]
+        ]
       }
     },
     "alaska": {
@@ -1541,6 +1689,33 @@
         "use": "track",
         "track": "majestic-landscape-2026-05-07-03-09-58-utc/majestic-landscape_main-full.wav",
         "masterFromFull": true
+      },
+      "vo": {
+        "groups": [
+          [
+            0,
+            7
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            4
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            6
+          ],
+          [
+            8
+          ]
+        ]
       }
     }
   },
@@ -1558,6 +1733,7 @@
       28,
       35
     ],
-    "socialTarget": 30
+    "socialTarget": 30,
+    "_vo": "Each trip's `vo.groups` lists, for each footage line of its voiceover script (VOICEOVER-SCRIPTS.md rows 3 to n-2), the reel shots (indices into `reel`) it is spoken over, in script order. Every reel shot is in exactly one group. See voice.mjs."
   }
 }

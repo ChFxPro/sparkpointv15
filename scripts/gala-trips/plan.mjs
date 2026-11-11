@@ -69,6 +69,15 @@ function maxDur(s, stretch = false) {
 // grid (bar lines only next to an aerial). Lengths follow the music within
 // each shot's limits. `fills` are stills used only when the footage can't
 // cover the span. Returns { shots, report }.
+function limits(bm) {
+  const aerialMin = Math.max(AERIAL_MIN, bm.bar < 2 ? 2 * bm.bar : bm.bar);
+  return {
+    lo: (s) => (isAerial(s) ? aerialMin : s.caption ? CAP_MIN : s.frames ? 2.0 : 3.0),
+    hi: (s, stretch = false) => Math.max(isAerial(s) ? aerialMin : 2, maxDur(s, stretch)),
+    target: (s, t) => (isAerial(s) ? 4.2 + 1.3 * (1 - energyAt(bm, t)) : 5.2 - 2.6 * energyAt(bm, t)),
+  };
+}
+
 function layFootage(bm, shots, t0, t1, fills = []) {
   const span = t1 - t0;
   const aerialMin = Math.max(AERIAL_MIN, bm.bar < 2 ? 2 * bm.bar : bm.bar);
@@ -183,6 +192,124 @@ function spreadStills(list) {
   return out;
 }
 
+// Voiceover (2026-11-11). Lines sit over the shots they're written for: each
+// footage line gets its own window of shots, which starts on a bar line (so the
+// picture turns with the voice) and is long enough for the line plus air either
+// side; the footage inside each window is laid out by layFootage, so every
+// no-jump-cut rule still holds. Groups without a line (social cuts, which use
+// only the ★ lines) are dropped first when the time runs short.
+// Air around each line: from the cut to the first word, and from the last word to the next cut.
+// Tighter in the 30 s cuts, which have no room to spare.
+export const VO_AIR = { full: { lead: 0.35, tail: 0.6 }, social: { lead: 0.25, tail: 0.35 } };
+const VO_EDGE = 0.15;        // a line must sit at least this far inside its slot
+
+function layVoiced(bm, groups, t0, t1, fills, air) {
+  const L = limits(bm);
+  const { lead: VO_LEAD, tail: VO_TAIL } = air;
+  const report = { span: +(t1 - t0).toFixed(2), dropped: [], fills: [], shortfall: 0, short: [], voice: [] };
+  let gs = groups.map((g) => ({ ...g, need: g.line ? VO_LEAD + g.line.dur + VO_TAIL : 0 }))
+    .filter((g) => g.shots.length || (g.line && report.voice.push(`line ${g.line.n}: no shots to sit on`), false));
+  // Shots change only on the cut grid, so in a multi-shot group each minimum rounds up to whole grid steps.
+  const step = bm.bar <= 2.8 ? bm.bar : bm.bar / 2;
+  const onGrid = (x) => Math.ceil((x - 0.05) / step) * step;
+  const minOne = (g) => Math.max(g.need, Math.min(...g.shots.map(L.lo)));
+  const minAll = (g) => Math.max(g.need, g.shots.reduce((a, s) => a + (g.shots.length > 1 ? onGrid(L.lo(s)) : L.lo(s)), 0));
+  const hi = (g) => g.shots.reduce((a, s) => a + L.hi(s, true), 0);
+  const inner = bm.downbeats.filter((g) => g > t0 + 0.5 && g < t1 - 0.5);
+  // Window boundaries chosen together (dynamic programming over the grid).
+  function place(gs, lo, grid, soft = 0) {
+    const ok = (g, len) => len >= lo(g) - 0.05 && len <= Math.max(lo(g), hi(g)) + 0.05;
+    const natural = gs.map((g) => Math.max(lo(g), g.shots.reduce((a, s) => a + L.target(s, (t0 + t1) / 2), 0)));
+    const k = (t1 - t0) / natural.reduce((a, b) => a + b, 0);
+    const ideal = natural.map((v, i) => Math.max(lo(gs[i]), v * k));
+    if (gs.length === 1) return ok(gs[0], t1 - t0) ? [t0] : null;
+    const cuts = grid.filter((g) => g > t0 + 0.5 && g < t1 - 0.5);
+    let layer = new Map([[t0, { cost: 0, path: [t0] }]]);
+    for (let i = 0; i < gs.length - 1; i++) {
+      const next = new Map();
+      // A boundary next to a slow aerial stays on a bar line whatever the grid.
+      const cand = isAerial(gs[i].shots.at(-1)) || isAerial(gs[i + 1].shots[0]) ? inner : cuts;
+      for (const g of cand) for (const [p, v] of layer) {
+        if (!ok(gs[i], g - p)) continue;
+        const c = v.cost + (g - p - ideal[i]) ** 2 + soft * Math.max(0, minAll(gs[i]) - (g - p)) ** 2;
+        if (!next.has(g) || next.get(g).cost > c) next.set(g, { cost: c, path: [...v.path, g] });
+      }
+      if (!next.size) return null;
+      layer = next;
+    }
+    let best = null;
+    for (const [p, v] of layer) {
+      if (!ok(gs.at(-1), t1 - p)) continue;
+      const c = v.cost + (t1 - p - ideal.at(-1)) ** 2 + soft * Math.max(0, minAll(gs.at(-1)) - (t1 - p)) ** 2;
+      if (!best || c < best.cost) best = { ...v, cost: c };
+    }
+    return best?.path ?? null;
+  }
+  // Room for every shot, then for one shot per group; bar lines, then beats. If
+  // nothing fits, drop the latest group without a line and try again.
+  let B = null;
+  while (!B) {
+    // Every way of sizing and snapping the windows; keep the one that loses the fewest
+    // shots once the footage is laid in (bar lines first on a tie).
+    const options = [];
+    [[minAll, bm.downbeats], [minOne, bm.downbeats], [minAll, cutGrid(bm)], [minOne, cutGrid(bm)], [minAll, bm.beats], [minOne, bm.beats]].forEach(([lo, grid], rank) => {
+      if (gs.reduce((a, g) => a + lo(g), 0) > t1 - t0) return;
+      for (const soft of [0, 6]) {
+        const o = place(gs, lo, grid, soft);
+        if (o) { const r = layAll(gs, [...o, t1]).report; options.push({ o, rank, lost: r.dropped.length + 10 * r.short.length }); }
+      }
+    });
+    if (options.length) {
+      const best = options.sort((x, y) => x.lost - y.lost || x.rank - y.rank)[0];
+      B = best.o;
+      if (best.rank >= 2) report.onBeats = true;
+    }
+    if (B) break;
+    const k = gs.map((g) => !g.line).lastIndexOf(true);
+    if (k < 0) break;
+    report.dropped.push(...gs[k].shots.map((s) => `${s.shows} (no room beside the voice)`));
+    gs = gs.filter((_, i) => i !== k);
+  }
+  if (!B) {
+    report.voice.push('the voiced windows could not be placed on the beat grid; spaced evenly instead');
+    B = [t0]; const each = (t1 - t0) / gs.length; for (let i = 1; i < gs.length; i++) B.push(t0 + i * each);
+  }
+  const out = layAll(gs, [...B, t1]);
+  report.dropped.push(...out.report.dropped); report.fills.push(...out.report.fills);
+  report.shortfall = +out.report.shortfall.toFixed(2); report.short.push(...out.report.short);
+  report.shots = out.shots.length;
+  return { shots: out.shots, lines: out.lines, report };
+
+  // Lays each group's footage into its window.
+  function layAll(gs, B) {
+  const report = { dropped: [], fills: [], shortfall: 0, short: [] };
+  const shots = [], lines = [];
+  let pool = [...fills];
+  gs.forEach((g, i) => {
+    const a = B[i], b = B[i + 1];
+    let set = g.shots, laid = layFootage(bm, set, a, b, pool);
+    for (let tries = 0; laid.report.short.length && tries < g.shots.length; tries++) {
+      const foot = laid.shots.filter((x) => !x.fill);
+      // Shortest uncaptioned shot first; a captioned one only when nothing else will fit.
+      const bySize = [...foot].sort((x, y) => (x.end - x.start) - (y.end - y.start));
+      const victim = bySize.find((x) => !x.caption) ?? bySize[0];
+      if (!victim || foot.length < 2) break;
+      set = set.filter((x) => x.shows !== victim.shows);
+      const again = layFootage(bm, set, a, b, pool);
+      again.report.dropped.push(...laid.report.dropped, `${victim.shows} (too little room for its minimum hold)`);
+      laid = again;
+    }
+    const used = new Set(laid.shots.filter((x) => x.fill).map(sourceKey));
+    pool = pool.filter((f) => !used.has(sourceKey(f)));
+    report.dropped.push(...laid.report.dropped); report.fills.push(...laid.report.fills);
+    report.shortfall += laid.report.shortfall; report.short.push(...laid.report.short);
+    shots.push(...laid.shots);
+    if (g.line) lines.push({ ...g.line, slot: `shots: ${laid.shots.map((x) => x.shows).join(' / ')}`, slotStart: a, slotEnd: b, start: a + VO_LEAD });
+  });
+  return { shots, lines, report };
+  }
+}
+
 // The end card: in on a downbeat, lines on the beats, lockup on the final hit.
 export function closeShot(bm) {
   const D = bm.duration;
@@ -193,14 +320,17 @@ export function closeShot(bm) {
     cues: end.hit ? [lockAt, 0.1, 0.1 + 2 * bm.beat, 0.1 + 4 * bm.beat] : [0, 0.1 + 2 * bm.beat, 0.1 + 4 * bm.beat, 0.1 + 6 * bm.beat] };
 }
 
-export function plan(kind, bm, footage, cards, fills = []) {
+export function plan(kind, bm, footage, cards, fills = [], vo = null) {
   const D = bm.duration;
   const hit = hitTime(bm, kind);
   const end = endCard(bm, D);
   const closeAt = end.start;
-  const factsLen = kind === 'full' ? 8.5 : 6.2;
-  const factsAt = near(bm.downbeats.filter((d) => d < closeAt - 4), closeAt - factsLen);
-  const openEnd = after(bm.downbeats, hit + (kind === 'full' ? Math.max(3, 2 * bm.bar) : Math.max(2, bm.bar)));
+  const factsLen = Math.max(kind === 'full' ? 8.5 : 6.2, vo?.facts ? vo.facts.dur + 1.2 : 0);
+  let factsAt = near(bm.downbeats.filter((d) => d < closeAt - 4), closeAt - factsLen);
+  // With a voice, the title line starts as the title comes in, and the card holds until it's said.
+  const air = VO_AIR[kind === 'full' ? 'full' : 'social'];
+  const openVo = vo?.open ? Math.max(0.3, hit - 1.7) : null;
+  const openEnd = after(bm.downbeats, Math.max(hit + (kind === 'full' ? Math.max(3, 2 * bm.bar) : Math.max(2, bm.bar)), openVo === null ? 0 : openVo + vo.open.dur + air.tail));
   const shots = [];
   shots.push({ ...cards.open, start: 0, end: openEnd, fadeIn: 0, fadeOut: 0, hit,
     cues: [Math.max(0.15, hit - 1.7), Math.max(0.35, hit - 1.0), hit + 0.25] });
@@ -214,8 +344,26 @@ export function plan(kind, bm, footage, cards, fills = []) {
   }
   // Never squeeze an aerial: if snapping left one under AERIAL_MIN, drop the
   // shortest uncaptioned shot and lay the footage out again.
-  let pool = footage, laid = layFootage(bm, pool, footStart, factsAt, fills);
-  for (let tries = 0; laid.report.short.length && tries < 4; tries++) {
+  let pool = footage, laid = vo ? null : layFootage(bm, pool, footStart, factsAt, fills);
+  const lines = [];
+  if (vo) {
+    const byShows = new Map(footage.map((s) => [s.shows, s]));
+    const groups = vo.groups.map((g) => ({ line: g.line, shots: g.shows.map((x) => byShows.get(x)).filter(Boolean) }));
+    // If the voiced windows don't fit (or a voiced group loses a shot), give the
+    // footage up to a few bars from the facts card, which keeps its minimum.
+    const factsMin = Math.max(kind === 'full' ? 6.0 : 4.6, vo.facts ? vo.facts.dur + 1.2 : 0);
+    // Clean: every line placed, and nothing dropped except (in the 30 s cuts) shots without a line.
+    const clean = (r) => !r.voice.length && !r.short.length && !r.dropped.some((d) => kind === 'full' || !/beside the voice/.test(d));
+    let v = layVoiced(bm, groups, footStart, factsAt, fills, air);
+    for (const d of bm.downbeats.filter((x) => x > factsAt + 0.05 && x <= closeAt - factsMin + 0.05)) {
+      if (clean(v.report)) break;
+      const w = layVoiced(bm, groups, footStart, d, fills, air);
+      if (clean(w.report) || (!w.report.voice.length && v.report.voice.length)) { v = w; factsAt = d; }
+    }
+    laid = { shots: v.shots, report: v.report };
+    lines.push(...v.lines);
+  }
+  for (let tries = 0; !vo && laid.report.short.length && tries < 4; tries++) {
     const foot = laid.shots.filter((x) => !x.fill);
     const victim = [...foot].filter((x) => !x.caption).sort((x, y) => (x.end - x.start) - (y.end - y.start))[0];
     if (!victim || foot.length < 2) break;
@@ -233,5 +381,18 @@ export function plan(kind, bm, footage, cards, fills = []) {
   const cb = beatsAfter(closeAt).map((b) => b - 0.6);
   shots.push({ ...cards.close, ...closeShot(bm) });
   const changes = shots.slice(1).map((s) => +(s.start + (s.fadeIn ?? 0) / 2).toFixed(3));
-  return { shots, duration: D, hit, closeAt, finalHit: end.hit, factsAt, map: mapPlan, changes, report: laid.report };
+  if (vo) {
+    if (vo.open) lines.unshift({ ...vo.open, slot: 'title card', slotStart: 0, slotEnd: openEnd, start: openVo });
+    if (vo.map && mapPlan) lines.splice(vo.open ? 1 : 0, 0, { ...vo.map, slot: 'map', slotStart: mapPlan.start, slotEnd: mapPlan.end, start: mapPlan.start + 0.8 });
+    if (vo.facts) lines.push({ ...vo.facts, slot: 'facts card', slotStart: factsAt, slotEnd: closeAt, start: factsAt + 0.45 });
+    if (vo.close) lines.push({ ...vo.close, slot: 'close card', slotStart: closeAt, slotEnd: D, start: closeAt + 0.3 });
+    // Every line inside its own slot, so none runs into the next card or shot group.
+    for (const l of lines) {
+      l.end = l.start + l.dur;
+      if (l.start < l.slotStart + VO_EDGE - 1e-3 || l.end > l.slotEnd - VO_EDGE + 1e-3) laid.report.voice.push(`line ${l.n} ("${l.text.slice(0, 30)}…") runs outside the ${l.slot} (${l.start.toFixed(2)}–${l.end.toFixed(2)} s vs ${l.slotStart.toFixed(2)}–${l.slotEnd.toFixed(2)} s)`);
+    }
+    for (let i = 1; i < lines.length; i++) if (lines[i].start < lines[i - 1].end + 0.2) laid.report.voice.push(`lines ${lines[i - 1].n} and ${lines[i].n} overlap`);
+    laid.report.voice ??= [];
+  }
+  return { shots, duration: D, hit, closeAt, finalHit: end.hit, factsAt, map: mapPlan, changes, report: laid.report, vo: lines };
 }
