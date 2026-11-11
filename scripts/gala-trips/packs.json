@@ -222,6 +222,28 @@
           "fx": 0.5,
           "dur": 4.5,
           "shows": "The Academy of Athens, from the air"
+        },
+        {
+          "local": {
+            "local": "aerial-drone-shot-of-ornos-bay-at-sunset-with-yach-2026-10-03-13-01-11-utc.mp4",
+            "at": 1.0,
+            "dur": 6.0
+          },
+          "fx": 0.45,
+          "dur": 6.0,
+          "shows": "Sunset over Ornos Bay, Mykonos, from the air"
+        },
+        {
+          "local": {
+            "local": "dramatic-sunset-over-white-buildings-by-the-sea-2026-10-02-04-35-19-utc.mov",
+            "at": 0.0,
+            "dur": 5.0
+          },
+          "fx": 0.6,
+          "dur": 5.0,
+          "social": true,
+          "aerial": false,
+          "shows": "Sunset over Oia and the caldera, Santorini"
         }
       ],
       "factsBg": 1,
@@ -238,6 +260,7 @@
           [
             0,
             1,
+            14,
             2,
             3
           ],
@@ -245,7 +268,8 @@
             4,
             8,
             9,
-            5
+            5,
+            13
           ],
           [
             6,
