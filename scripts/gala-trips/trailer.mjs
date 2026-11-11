@@ -22,7 +22,10 @@ import { plan, sourceKey } from './plan.mjs';
 import { VO_DIR } from './voice.mjs';
 import { duckCurve, measure, voiceTrack, VOICE_OVER_MUSIC, DUCK_DB } from './audio.mjs';
 
+// _trailer/web/ is what the site imports (web MP4, its .vtt, the page poster, edit.json);
+// _trailer/email/ holds the play-button posters for the newsletter; the master stays in _trailer/.
 const OUT = join(TRIPS_DIR, '_trailer');
+const WEB = join(OUT, 'web'), EMAIL = join(OUT, 'email');
 const WORK = join(SCRATCH, 'trailer');
 const PY = process.env.GALA_PY || join(SCRATCH, 'pyenv', 'bin', 'python');
 const WHEN = 'Friday, December 11, 2026 · Connestee Falls';
@@ -87,11 +90,11 @@ if (new Set(keys).size !== keys.length) throw new Error('trailer: a clip appears
 if (p.report.voice?.length) throw new Error(`trailer: voice placement:\n  ${p.report.voice.join('\n  ')}`);
 
 const edit = { duration: p.duration, closeAt: p.closeAt, finalHit: p.finalHit, changes: p.changes, report: p.report, music: T.music,
-  shots: p.shots.map((s) => ({ start: +s.start.toFixed(3), end: +s.end.toFixed(3), fadeIn: s.fadeIn, what: s.card ?? s.shows,
+  shots: p.shots.map((s) => ({ start: +s.start.toFixed(3), end: +s.end.toFixed(3), fadeIn: s.fadeIn, what: s.card ?? s.shows, trip: s.card ? null : s.shows.split(': ')[0],
     source: s.card ? null : sourceKey(s), window: s.local ? [s.local.at, s.local.dur] : s.clip ? [s.clip.at, s.clip.dur] : null })),
   vo: p.vo.map((l) => ({ n: l.n, star: true, text: l.text, start: +l.start.toFixed(3), end: +l.end.toFixed(3), dur: l.dur, file: l.file, slot: l.slot })) };
-await mkdir(OUT, { recursive: true });
-await writeJson(join(OUT, 'edit.json'), edit);
+await mkdir(WEB, { recursive: true }); await mkdir(EMAIL, { recursive: true });
+await writeJson(join(WEB, 'edit.json'), edit);
 console.log(`trailer: ${p.duration.toFixed(1)} s, ${p.shots.filter((s) => !s.card).length} shots; dropped ${JSON.stringify(p.report.dropped)}; look-alikes ${alike.length}`);
 for (const s of edit.shots) console.log(`  ${s.start.toFixed(2).padStart(6)}–${s.end.toFixed(2).padStart(6)}  ${s.what}`);
 for (const l of edit.vo) console.log(`  VO ${String(l.n).padStart(2)} ${l.start.toFixed(2)}–${l.end.toFixed(2)}  ${l.text}`);
@@ -129,7 +132,7 @@ await ffmpeg(['-i', silent, '-i', mix, '-filter_complex',
 console.log(`trailer: mixed (music ${lb.toFixed(1)} LUFS, voice set ${gain.toFixed(1)} dB, music dips ${DUCK_DB} dB under it, -14 LUFS)`);
 
 // Web version and captions (the script's own words, timed to the lines).
-const web = join(OUT, 'gala-trips-trailer-16x9-web.mp4');
+const web = join(WEB, 'gala-trips-trailer-16x9-web.mp4');
 await ffmpeg(['-i', master, '-vf', 'scale=1280:720:flags=lanczos', '-c:v', 'libx264', '-preset', 'slow', '-b:v', '3000k', '-maxrate', '4000k', '-bufsize', '6000k',
   '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', web]);
 const vtt = web.replace(/\.mp4$/, '.vtt');
@@ -144,14 +147,26 @@ const still = fileURLToPath(pick.frames.pattern.replace('%05d', String(Math.max(
 const b2 = await launch();
 try {
   const page = await b2.newPage();
-  await open(page, 'poster.html', { width: 600, height: 338, scale: 2, global: 'POSTER', data: { image: (await import('node:url')).pathToFileURL(still).href } });
+  const img = (await import('node:url')).pathToFileURL(still).href;
+  // Email: 600x338 with the play button (and a 1200x676 copy for sharp screens).
+  await open(page, 'poster.html', { width: 600, height: 338, scale: 2, global: 'POSTER', data: { image: img } });
   const big = join(WORK, 'poster@2x.png');
   await page.screenshot({ path: big });
-  const poster = join(OUT, 'gala-trips-trailer-poster-600x338.jpg');
+  const poster = join(EMAIL, 'gala-trips-trailer-email-poster-600x338.jpg');
   await ffmpeg(['-i', big, '-vf', 'scale=600:338:flags=area', '-q:v', '3', poster]);
   await ffmpeg(['-i', big, '-vf', 'scale=1200:676:flags=area', '-q:v', '3', poster.replace('600x338', '1200x676')]);
+  // Page: 1280x720 WebP, no button (the player has its own).
+  await open(page, 'poster.html', { width: 600, height: 338, scale: 2.4, global: 'POSTER', data: { image: img, page: true } });
+  const pg = join(WORK, 'poster-page.png');
+  await page.screenshot({ path: pg });
+  const scaled = join(WORK, 'poster-page-1280.png');
+  await ffmpeg(['-i', pg, '-vf', 'scale=1280:720:flags=area', scaled]);
+  execFileSync('cwebp', ['-quiet', '-q', '82', scaled, '-o', join(WEB, 'gala-trips-trailer-16x9-poster.webp')]);
 } finally { await b2.close(); }
 
-const files = [join(OUT, 'gala-trips-trailer-16x9.mp4'), join(OUT, 'gala-trips-trailer-16x9-web.mp4'), join(OUT, 'gala-trips-trailer-16x9-web.vtt'), join(OUT, 'gala-trips-trailer-poster-600x338.jpg'), join(OUT, 'gala-trips-trailer-poster-1200x676.jpg')];
+const files = [join(OUT, 'gala-trips-trailer-16x9.mp4'), join(WEB, 'gala-trips-trailer-16x9-web.mp4'), join(WEB, 'gala-trips-trailer-16x9-web.vtt'), join(WEB, 'gala-trips-trailer-16x9-poster.webp'), join(WEB, 'edit.json'), join(EMAIL, 'gala-trips-trailer-email-poster-600x338.jpg'), join(EMAIL, 'gala-trips-trailer-email-poster-1200x676.jpg')];
+for (const f of files) if (!(await exists(f))) throw new Error(`trailer: ${f} missing`);
+if ((await size(join(WEB, 'gala-trips-trailer-16x9-web.mp4'))) > 40 * 1048576) throw new Error('trailer web film over 40 MB');
+if ((await size(join(WEB, 'gala-trips-trailer-16x9-poster.webp'))) > 600 * 1024) throw new Error('trailer page poster over 600 KB');
 for (const f of files) console.log(`  ${f.split('/').pop()}  ${((await size(f)) / 1048576).toFixed(1)} MB`);
 await rm(join(WORK, 'render'), { recursive: true, force: true });

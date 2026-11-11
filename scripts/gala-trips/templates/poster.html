@@ -39,6 +39,8 @@
 <script>
 const P = window.POSTER;
 const img = document.getElementById('bg');
+// The page poster (the site's player draws its own play control) has no button or call to action.
+if (P.page) { document.querySelector('.play').remove(); document.querySelector('.watch').remove(); }
 window.ready = (async () => {
   await new Promise((res) => { img.onload = res; img.onerror = res; img.src = P.image; });
   await document.fonts.ready;
