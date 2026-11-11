@@ -114,9 +114,15 @@ const CREDIT = 'Footage and music: Envato Elements. Some photos and clips: Wikim
 
 const ts = (t) => { const h = Math.floor(t / 3600), m = Math.floor((t % 3600) / 60), s = (t % 60).toFixed(3).padStart(6, '0'); return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${s}`; };
 
-// WebVTT of the on-screen text, from the saved edit plan.
+// Whether a cut has a voiceover (its edit plan places voice lines).
+const voiced = async (v, layout) => Boolean(JSON.parse(await readFile(v(`edit-${layout}.json`), 'utf8')).vo?.length);
+
+// WebVTT for a film. With a voiceover: the spoken lines, in the script's own
+// words and spelling (not recognised text), timed to where each line is placed.
+// Without: a description of the on-screen text, from the saved edit plan.
 async function describe(trip, pack, v, layout = '16x9') {
   const e = JSON.parse(await readFile(v(`edit-${layout}.json`), 'utf8'));
+  if (e.vo?.length) return 'WEBVTT\n\n' + e.vo.map((l, i) => `${i + 1}\n${ts(l.start)} --> ${ts(Math.min(l.end + 0.25, (e.vo[i + 1]?.start ?? Infinity) - 0.05, e.duration))}\n${l.text}\n`).join('\n');
   const cue = [];
   for (const s of e.shots) {
     const a = Math.max(0, s.start + (s.fadeIn ?? 0)), b = s.end;
@@ -177,7 +183,7 @@ async function buildFilm9(trip, pack, v, out) {
   const vtt = film.replace(/\.mp4$/, '.vtt');
   await writeFile(vtt, await describe(trip, pack, v, '9x16'));
   return [
-    { file: film.split('/').pop(), bytes: await size(film), kind: 'film', format: '9x16', width: 720, height: 1280, duration: +dur(film).toFixed(2), codec: 'h264+aac', audio: true },
+    { file: film.split('/').pop(), bytes: await size(film), kind: 'film', format: '9x16', width: 720, height: 1280, duration: +dur(film).toFixed(2), codec: 'h264+aac', audio: true, ...((await voiced(v, '9x16')) ? { voiceover: true } : {}) },
     { file: vtt.split('/').pop(), bytes: await size(vtt), kind: 'captions', format: 'vtt', lang: 'en', for: film.split('/').pop() },
   ];
 }
@@ -247,12 +253,21 @@ export async function buildWeb(trip, { metaOnly = false } = {}) {
     } }, webClose, { duration: len, scratch: join(work, 'render') });
   } finally { await browser.close(); }
   const film = join(out, `${trip.id}-film-16x9-web.mp4`);
+  // GALA_WEB_MAP_BOOST=1: the map's dense dot field beats and shimmers at 2.5 Mbps
+  // (MAP-ISSUES.md), so its frames get MAP_BOOST× the bitrate (an x264 zone) and
+  // the film's average rises to match, keeping the rest at its usual quality.
+  const e16 = JSON.parse(await readFile(v('edit-16x9.json'), 'utf8'));
+  const boost = process.env.GALA_WEB_MAP_BOOST === '1' && e16.map;
+  const MAP_BOOST = 3.5, BASE = 2500;
+  const D16 = e16.duration, M16 = boost ? e16.map.end - e16.map.start : 0;
+  const rate = boost ? Math.round((BASE * (D16 - M16) + BASE * MAP_BOOST * M16) / D16) : BASE;
+  const zone = boost ? ['-x264-params', `zones=${Math.floor(e16.map.start * 30)},${Math.ceil(e16.map.end * 30)},b=${(BASE * MAP_BOOST / rate).toFixed(2)}`] : [];
   await ffmpeg(['-i', v(`${trip.id}-promo-16x9.mp4`), '-i', webClose, '-filter_complex',
     `[0:v]trim=0:${close.start},setpts=PTS-STARTPTS[a];[1:v]setpts=PTS-STARTPTS[b];[a][b]concat=n=2:v=1:a=0,scale=1280:720:flags=lanczos,format=yuv420p[v]`,
-    '-map', '[v]', '-map', '0:a', '-c:v', 'libx264', '-preset', 'slow', '-b:v', '2500k', '-maxrate', '3000k', '-bufsize', '5000k',
+    '-map', '[v]', '-map', '0:a', '-c:v', 'libx264', '-preset', 'slow', '-b:v', `${rate}k`, '-maxrate', boost ? '9500k' : '3000k', '-bufsize', boost ? '19000k' : '5000k', ...zone,
     '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', film]);
   if ((await size(film)) > FILM_MAX) throw new Error(`${film} is over 40 MB`);
-  await add(film, { kind: 'film', format: '16x9', width: 1280, height: 720, duration: +dur(film).toFixed(2), codec: 'h264+aac', audio: true });
+  await add(film, { kind: 'film', format: '16x9', width: 1280, height: 720, duration: +dur(film).toFixed(2), codec: 'h264+aac', audio: true, ...((await voiced(v, '16x9')) ? { voiceover: true } : {}) });
   // A short descriptive caption track of the on-screen text (the film has music, no speech).
   const vtt = film.replace(/\.mp4$/, '.vtt');
   await writeFile(vtt, await describe(trip, pack, v));

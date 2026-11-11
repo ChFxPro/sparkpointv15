@@ -126,6 +126,48 @@ async function sfxBed(sfx, timeline, d, out) {
   return true;
 }
 
+// Voiceover (2026-11-11). The music (and effects) dip DUCK_DB under each line on
+// a smooth gain curve keyed to where the lines are placed: down over DUCK_ATTACK
+// before the first word, back up over DUCK_RELEASE after the last, with lines
+// closer than DUCK_JOIN treated as one so the music doesn't bob between them.
+// The voice gets a high-pass and gentle 2:1 compression only, and sits
+// VOICE_OVER_MUSIC dB above the undipped music before the cut's loudness pass.
+const DUCK_DB = 9, DUCK_ATTACK = 0.3, DUCK_RELEASE = 0.7, DUCK_JOIN = 1.2, VOICE_OVER_MUSIC = 1;
+const SR = 48000;
+
+async function duckCurve(lines, d, out) {
+  const spans = [];
+  for (const l of [...lines].sort((a, b) => a.start - b.start)) {
+    const last = spans.at(-1);
+    if (last && l.start - last[1] < DUCK_JOIN) last[1] = Math.max(last[1], l.end); else spans.push([l.start, l.end]);
+  }
+  const n = Math.ceil(d * SR), g = new Float32Array(n), depth = 10 ** (-DUCK_DB / 20);
+  const smooth = (x) => x * x * (3 - 2 * x); // ease in and out
+  for (let i = 0; i < n; i++) {
+    const t = i / SR;
+    let w = 0;
+    for (const [a, b] of spans) {
+      const up = t < a ? (t - (a - DUCK_ATTACK)) / DUCK_ATTACK : t > b ? ((b + DUCK_RELEASE) - t) / DUCK_RELEASE : 1;
+      w = Math.max(w, Math.min(1, Math.max(0, up)));
+    }
+    g[i] = 1 - (1 - depth) * smooth(w);
+  }
+  const raw = `${out}.f32`;
+  await (await import('node:fs/promises')).writeFile(raw, Buffer.from(g.buffer));
+  await ffmpeg(['-f', 'f32le', '-ar', String(SR), '-ac', '1', '-i', raw, '-c:a', 'pcm_f32le', out]);
+  await (await import('node:fs/promises')).rm(raw, { force: true });
+}
+
+async function voiceTrack(lines, d, out) {
+  const inputs = [], parts = [];
+  lines.forEach((l, i) => {
+    inputs.push('-i', l.file);
+    const ms = Math.round(l.start * 1000);
+    parts.push(`[${i}:a]aresample=${SR},highpass=f=80,acompressor=threshold=-22dB:ratio=2:attack=15:release=220:makeup=1,adelay=${ms}|${ms},pan=stereo|c0=c0|c1=c0[v${i}]`);
+  });
+  await ffmpeg([...inputs, '-filter_complex', `${parts.join(';')};${lines.map((_, i) => `[v${i}]`).join('')}amix=inputs=${lines.length}:normalize=0,apad,atrim=0:${d}[a]`, '-map', '[a]', '-ar', String(SR), '-c:a', 'pcm_f32le', out]);
+}
+
 export async function mixTrip(trip, commonsMusic, score = null, only = null) {
   const supplied = await suppliedAudio(trip.id);
   // With a score, each cut already has its own music (edit or phrase-line cut), and the picture was cut to it.
@@ -146,7 +188,22 @@ export async function mixTrip(trip, commonsMusic, score = null, only = null) {
     const hasSfx = await sfxBed(supplied.sfx, timeline, d, fBed);
     // Mix down, then two-pass loudness normalisation (measure, then apply linearly).
     const mixWav = join(stems, `${cut.layout}-mix.wav`);
-    await ffmpeg(['-i', mBed, ...(hasSfx ? ['-i', fBed] : []), '-filter_complex', hasSfx ? '[0:a][1:a]amix=inputs=2:normalize=0[a]' : '[0:a]anull[a]', '-map', '[a]', mixWav]);
+    const editFile = packDir(trip.id, 'video', `edit-${cut.layout}.json`);
+    const vo = (await exists(editFile)) ? JSON.parse(await readFile(editFile, 'utf8')).vo ?? [] : [];
+    if (!vo.length) {
+      await ffmpeg(['-i', mBed, ...(hasSfx ? ['-i', fBed] : []), '-filter_complex', hasSfx ? '[0:a][1:a]amix=inputs=2:normalize=0[a]' : '[0:a]anull[a]', '-map', '[a]', mixWav]);
+    } else {
+      // Bed (music + effects), the voice set against it, the dip curve, then the mix.
+      const bedWav = join(stems, `${cut.layout}-bed.wav`), vWav = join(stems, `${cut.layout}-voice.wav`), env = join(stems, `${cut.layout}-duck.wav`);
+      await ffmpeg(['-i', mBed, ...(hasSfx ? ['-i', fBed] : []), '-filter_complex', hasSfx ? '[0:a][1:a]amix=inputs=2:normalize=0[a]' : '[0:a]anull[a]', '-map', '[a]', '-c:a', 'pcm_f32le', bedWav]);
+      await voiceTrack(vo, d, vWav);
+      const lb = Number((await measure(bedWav, 'I=-16')).input_i), lv = Number((await measure(vWav, 'I=-16')).input_i);
+      const gain = lb + VOICE_OVER_MUSIC - lv;
+      await duckCurve(vo, d, env);
+      await ffmpeg(['-i', bedWav, '-i', env, '-i', vWav, '-filter_complex',
+        `[1:a]pan=stereo|c0=c0|c1=c0[e];[0:a][e]amultiply[b];[2:a]volume=${gain.toFixed(2)}dB[v];[b][v]amix=inputs=2:normalize=0[a]`, '-map', '[a]', '-c:a', 'pcm_f32le', mixWav]);
+      console.log(`${trip.id}: voice ${cut.layout}: ${vo.length} lines, music ${lb.toFixed(1)} LUFS, voice set ${gain >= 0 ? '+' : ''}${gain.toFixed(1)} dB, music dips ${DUCK_DB} dB under it`);
+    }
     const target = `I=${cut.lufs}:TP=-1.5:LRA=11`;
     const m = await measure(mixWav, target);
     await ffmpeg(['-i', silent, '-i', mixWav, '-filter_complex',

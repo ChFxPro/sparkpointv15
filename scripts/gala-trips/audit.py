@@ -146,8 +146,51 @@ def audit_cut(trips_dir, trip, reel, layout):
                 issues.append({'rule': 4, 'kind': 'near-reuse', 'at': round(s['start'], 2), 'shot': s['what'], 'earlier': o[0]['what'], 'shotsApart': i - k})
     sources = {f[2][1] for f in foot if f}
     footage_span = sum(f[0]['end'] - f[0]['start'] for f in foot if f)
-    return {'layout': layout, 'duration': edit['duration'], 'footageShots': sum(1 for f in foot if f),
-            'distinctSources': len(sources), 'footageSeconds': round(footage_span, 1), 'issues': issues}
+    out = {'layout': layout, 'duration': edit['duration'], 'footageShots': sum(1 for f in foot if f),
+           'distinctSources': len(sources), 'footageSeconds': round(footage_span, 1), 'issues': issues}
+    if edit.get('vo'):
+        out['voice'] = audit_voice(edit)
+        issues.extend(out['voice']['issues'])
+    return out
+
+
+def wav_seconds(path):
+    r = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', path], capture_output=True, text=True)
+    return float(r.stdout.strip() or 0)
+
+
+def audit_voice(edit):
+    """Voiceover checks: every line whole and inside the cut, inside its own slot
+    (its card, or the shots it's written for), not overlapping the next, and not
+    starting right on a picture change, where it would fight the cut."""
+    issues, D = [], edit['duration']
+    shots = edit['shots']
+    span = {}
+    for s in shots:
+        span.setdefault(s['what'], (s['start'] + (s.get('fadeIn') or 0) / 2, s['end']))
+    cuts = [s['start'] + (s.get('fadeIn') or 0) / 2 for s in shots[1:]]
+    names = {'title card': ['open'], 'map': ['map'], 'facts card': ['facts'], 'close card': ['close']}
+    vo = edit['vo']
+    for i, l in enumerate(vo):
+        real = wav_seconds(l['file'])
+        if abs(real - l['dur']) > 0.02 or l['end'] - l['start'] < real - 0.02:
+            issues.append({'rule': 'voice', 'kind': 'cut-off', 'line': l['n'], 'recorded': round(real, 3), 'placed': round(l['end'] - l['start'], 3)})
+        if l['start'] < 0 or l['end'] > D - 0.1:
+            issues.append({'rule': 'voice', 'kind': 'outside-cut', 'line': l['n'], 'start': l['start'], 'end': l['end'], 'duration': D})
+        whats = names.get(l['slot']) or [x.strip() for x in l['slot'].removeprefix('shots: ').split(' / ')]
+        ranges = [span[w] for w in whats if w in span]
+        if not ranges:
+            issues.append({'rule': 'voice', 'kind': 'no-slot', 'line': l['n'], 'slot': l['slot']})
+        else:
+            a, b = min(r[0] for r in ranges), max(r[1] for r in ranges)
+            if l['start'] < a + 0.1 or l['end'] > b - 0.1:
+                issues.append({'rule': 'voice', 'kind': 'outside-slot', 'line': l['n'], 'slot': l['slot'][:60], 'line_at': [l['start'], l['end']], 'slot_at': [round(a, 2), round(b, 2)]})
+        if i and l['start'] < vo[i - 1]['end'] + 0.2:
+            issues.append({'rule': 'voice', 'kind': 'overlap', 'lines': [vo[i - 1]['n'], l['n']]})
+        near_cut = [c for c in cuts if 0 <= c - l['start'] < 0.2 or 0 <= l['start'] - c < 0.2]
+        if near_cut:
+            issues.append({'rule': 'voice', 'kind': 'starts-on-cut', 'line': l['n'], 'cut': round(near_cut[0], 2)})
+    return {'lines': len(vo), 'spoken': round(sum(l['dur'] for l in vo), 1), 'issues': issues}
 
 
 def main():

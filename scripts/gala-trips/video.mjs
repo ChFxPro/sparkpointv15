@@ -241,6 +241,12 @@ export async function buildVideo(browser, trip, pack, { price = null, when, cuts
       alike = await lookAlikes(p.shots);
     }
     p.report.lookAlikes = alike;
+    // A voice line that doesn't sit inside its own slot (or overlaps the next) stops the render.
+    if (p.report.voice?.length) {
+      const msg = `${trip.id} ${layout}: voiceover placement:\n  ${p.report.voice.join('\n  ')}`;
+      if (!planOnly) throw new Error(msg);
+      console.warn(msg);
+    }
     if (p.map && !planOnly) {
       const m = p.shots.find((s) => s.map);
       const timing = mapTiming(bm, m.end - m.start, pack.stops.filter((s) => s.at).length);
