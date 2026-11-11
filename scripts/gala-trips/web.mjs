@@ -271,6 +271,8 @@ export async function writeWebReady() {
     const f = packDir(t.id, 'web', 'web.json');
     if (!(await exists(f))) { rows.push(`| ${t.name} | not yet | | |`); continue; }
     const w = JSON.parse(await readFile(f, 'utf8'));
+    // A `hold` in web.json (e.g. "map rework") keeps the trip out of the site sync, which imports only "ready" rows.
+    if (w.hold) { rows.push(`| ${t.name} | not yet (${w.hold}) | | |`); continue; }
     const loops = w.files.filter((x) => x.kind === 'loop').map((x) => `${x.format} ${x.codec} ${(x.bytes / 1024).toFixed(0)} KB`).join(', ');
     const v9 = w.files.find((x) => x.kind === 'film' && x.format === '9x16');
     rows.push(`| ${t.name} | ready (${w.generated}) | ${loops} | ${v9 ? `${(v9.bytes / 1048576).toFixed(1)} MB, ${v9.duration} s` : 'not yet'} |`);
