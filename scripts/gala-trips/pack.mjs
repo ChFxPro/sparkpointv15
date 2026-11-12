@@ -159,7 +159,7 @@ ${pack.hook}
 
 ${trip.nights} nights for ${who}. ${pack.highlights.join('. ')}.${priceLine}
 
-Every trip is available to every guest at a set price. Choose yours at ${GALA}, Friday, December 11, at Connestee Falls Country Club. Tickets: yoursparkpoint.org/events/sparkpoint-gala
+Every trip is available to every guest at a set price. Choose yours at ${GALA}, Friday, December 11, at Connestee Falls Clubhouse. Tickets: yoursparkpoint.org/events/sparkpoint-gala
 
 Every journey connects back home.
 
