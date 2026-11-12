@@ -64,6 +64,11 @@
   .tag { margin-top: 1em; font: 300 calc(48px * var(--u)) 'Josefin Sans'; letter-spacing: .02em; }
   .tag em { font-style: normal; font-weight: 600; color: #d9b56a; }
   .when { margin-top: 1.6em; color: #f1d9a0; font: 400 calc(24px * var(--u)) 'Josefin Sans'; letter-spacing: .32em; margin-right: -.32em; text-transform: uppercase; }
+  /* Upright cuts: the date and the venue each get a line, rather than the venue wrapping on its own. */
+  .l-9x16 .when { line-height: 1.7; }
+  .l-9x16 .when .sep { display: none; }
+  .when .br { display: none; }
+  .l-9x16 .when .br { display: block; }
   .lk { font-size: calc(128px * var(--u)); }
   .lk.small { font-size: calc(64px * var(--u)); }
   .l-9x16 .lk { font-size: calc(110px * var(--u)); }
@@ -120,7 +125,7 @@ const layers = R.shots.map((s) => {
       <div class="lk-slot rise" data-step="0"></div>
       <div class="cta rise" data-step="1" style="margin-top:1.8em">${esc(R.closeLine)}</div>
       <div class="tag rise" data-step="2">Every journey <em>connects back home.</em></div>
-      <div class="when rise" data-step="3">${esc(R.when)}</div>
+      <div class="when rise" data-step="3">${esc(R.when).split(' · ').join('<span class="sep"> · </span><span class="br"></span>')}</div>
     </div><div class="deco-frame"></div>`;
   el.innerHTML = html;
   stage.insertBefore(el, document.getElementById('corner'));
