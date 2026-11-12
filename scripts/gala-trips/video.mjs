@@ -213,9 +213,15 @@ export async function buildVideo(browser, trip, pack, { price = null, when, cuts
   console.log(`${trip.id}: shots ready`);
   const outputs = [];
   const foot = (s) => ({ ...s, move: s.frames ? move('still', s.fx ?? .5) : move(s.move, s.fx ?? .5, s.fy ?? .5) });
-  for (const [kind, layout] of [['full', '16x9'], ['social', '9x16'], ['social', '1x1']].filter(([, l]) => !cuts || cuts.includes(l))) {
-    const [W, H] = SIZES[layout];
-    const bm = score.cuts[layout].beatmap;
+  // 9x16full (2026-11-11, Jeff): the whole 16:9 story reframed upright for phones, cut on the
+  // 16:9 master's own beat map with its voice, so it runs on the same timeline second for
+  // second and the site can swap between the two when the phone turns. Built only on request
+  // (--cuts=9x16full); it takes the 16:9 master's sound (web.mjs --film9full-only).
+  const ALL = [['full', '16x9'], ['social', '9x16'], ['social', '1x1'], ['full', '9x16full']];
+  for (const [kind, layout] of ALL.filter(([, l]) => (cuts ? cuts.includes(l) : l !== '9x16full'))) {
+    const size = layout === '9x16full' ? '9x16' : layout;
+    const [W, H] = SIZES[size];
+    const bm = score.cuts[layout === '9x16full' ? '16x9' : layout].beatmap;
     const cards = {
       open: { card: 'open', shade: 'card', image: prepared.cards[0], move: move('in') },
       map: { map: true, shade: 'none', move: move('still') },
@@ -253,15 +259,16 @@ export async function buildVideo(browser, trip, pack, { price = null, when, cuts
       const timing = mapTiming(bm, m.end - m.start, pack.stops.filter((s) => s.at).length);
       const dir = join(SCRATCH, 'reel', `map-${trip.id}-${layout}-timed`);
       await mkdir(dir, { recursive: true });
-      const mp4 = await mapFramesTimed(browser, trip, pack, home, layout, timing, dir);
+      const mp4 = await mapFramesTimed(browser, trip, pack, home, size, timing, dir);
       m.frames = await framesOf(mp4, join(dir, 'frames'));
       m.timing = timing;
     }
     const { shots, duration } = p;
     const data = {
-      W, H, layout, xfade: 0, duration, shots, price,
+      W, H, layout: size, xfade: 0, duration, shots, price,
       trip: { connection: trip.connection, name: trip.name, line: pack.line, facts: factsLine(trip), highlights: pack.highlights },
-      closeLine: kind === 'full' ? 'Choose your trip tonight' : 'Choose your trip at the Gala',
+      // The Gala screen says "tonight"; the website's films (and every vertical cut) say "at the Gala".
+      closeLine: layout === '16x9' ? 'Choose your trip tonight' : 'Choose your trip at the Gala',
       when,
     };
     const edit = { duration, hit: p.hit, factsAt: p.factsAt, closeAt: p.closeAt, finalHit: p.finalHit, changes: p.changes, map: p.map,
@@ -286,7 +293,7 @@ export async function buildVideo(browser, trip, pack, { price = null, when, cuts
     }
     await writeJson(join(SCRATCH, 'timelines', `${trip.id}-${layout}.json`), edit.shots);
     await writeJson(packDir(trip.id, 'video', `edit-${layout}.json`), edit);
-    const name = kind === 'full' ? `${trip.id}-promo-16x9` : `${trip.id}-promo-30s-${layout}`;
+    const name = layout === '9x16full' ? `${trip.id}-promo-full-9x16` : kind === 'full' ? `${trip.id}-promo-16x9` : `${trip.id}-promo-30s-${layout}`;
     const silent = packDir(trip.id, 'video', `${name}-silent.mp4`);
     const r = await renderVideo(browser, 'reel.html', { width: W, height: H, global: 'REEL', data }, silent,
       { duration, fps: FPS, crf: 17, scratch: join(SCRATCH, 'render'), ...(kind === 'full' ? { bitrate: '14M', maxrate: '20M' } : { bitrate: '8M', maxrate: '12M' }) });

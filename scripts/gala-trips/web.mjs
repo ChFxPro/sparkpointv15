@@ -210,6 +210,66 @@ export async function addFilm9(trip) {
   console.log(`${trip.id}: web ${added.map((f) => `${f.file} ${(f.bytes / 1024).toFixed(0)} KB`).join(', ')}`);
 }
 
+// The full-length vertical film for phones (2026-11-11, Jeff): the 9x16full cut
+// (video.mjs --cuts=9x16full), the whole 16:9 story reframed upright, with the
+// 16:9 master's own sound. Both cuts share one timeline, so the site can switch
+// between them at the same moment when the phone turns. It replaces the 30 s
+// cut as <trip>-film-9x16-web.mp4; the 30 s cut stays in pack/video for social.
+// Encoded like the 16:9 film: about 2.5 Mbps, with the map section at constant
+// quality so its dot field doesn't shimmer.
+export async function buildFilm9Full(trip) {
+  const v = (n) => packDir(trip.id, 'video', n);
+  const out = packDir(trip.id, 'web');
+  const pack = JSON.parse(await readFile(join(here, 'packs.json'), 'utf8')).trips[trip.id];
+  const silent = v(`${trip.id}-promo-full-9x16-silent.mp4`), sound = v(`${trip.id}-promo-16x9.mp4`);
+  for (const f of [silent, sound, v('edit-9x16full.json'), v('edit-16x9.json')]) if (!(await exists(f))) throw new Error(`${trip.id}: ${f} missing`);
+  const e9 = JSON.parse(await readFile(v('edit-9x16full.json'), 'utf8'));
+  const e16 = JSON.parse(await readFile(v('edit-16x9.json'), 'utf8'));
+  // Same timeline or nothing: the swap on rotation depends on it.
+  const cuts = (e) => e.shots.map((x) => [x.start, x.end]).flat();
+  const a = cuts(e9), b = cuts(e16);
+  const drift = a.length === b.length ? Math.max(...a.map((t, i) => Math.abs(t - b[i]))) : Infinity;
+  if (drift > 0.04) throw new Error(`${trip.id}: the vertical cut's timeline differs from the 16:9 master's (max drift ${drift} s)`);
+  if (Math.abs(dur(silent) - dur(sound)) > 0.1) throw new Error(`${trip.id}: vertical ${dur(silent).toFixed(2)} s vs 16:9 ${dur(sound).toFixed(2)} s`);
+  const work = join(SCRATCH, 'web', trip.id, 'film9full');
+  await rm(work, { recursive: true, force: true });
+  await mkdir(work, { recursive: true });
+  const film = join(out, `${trip.id}-film-9x16-web.mp4`);
+  const usual = ['-c:v', 'libx264', '-preset', 'slow', '-b:v', '2500k', '-maxrate', '3000k', '-bufsize', '5000k'];
+  const master = join(work, 'master.mp4');
+  await ffmpeg(['-i', silent, '-vf', 'scale=720:1280:flags=lanczos,format=yuv420p', '-an', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '8', master]);
+  const f = (t) => (Math.round(t * 30) / 30).toFixed(4);
+  const end = f(dur(master));
+  const enc = e9.map && process.env.GALA_WEB_MAP_CRF !== '0'
+    ? [[0, f(e9.map.start), usual],
+       [f(e9.map.start), f(e9.map.end), ['-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-maxrate', '9500k', '-bufsize', '19000k', '-x264-params', 'keyint=60:min-keyint=60:scenecut=0:qcomp=0.8:ipratio=1.1:pbratio=1.05']],
+       [f(e9.map.end), end, usual]]
+    : [[0, end, usual]];
+  const list = [];
+  for (const [k, [t0, t1, opts]] of enc.entries()) {
+    const part = join(work, `part${k}.mp4`);
+    await ffmpeg(['-i', master, '-ss', String(t0), '-to', String(t1), '-an', ...opts, '-pix_fmt', 'yuv420p', '-video_track_timescale', '30000', part]);
+    list.push(`file '${part}'`);
+  }
+  await writeFile(join(work, 'list.txt'), list.join('\n'));
+  const joined = join(work, 'joined.mp4');
+  await ffmpeg(['-f', 'concat', '-safe', '0', '-i', join(work, 'list.txt'), '-c', 'copy', joined]);
+  await ffmpeg(['-i', joined, '-i', sound, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', film]);
+  if (Math.abs(dur(film) - dur(master)) > 0.1) throw new Error(`${film}: ${dur(film).toFixed(2)} s, expected ${dur(master).toFixed(2)} s`);
+  if ((await size(film)) > FILM_MAX) throw new Error(`${film} is over 40 MB`);
+  const vtt = film.replace(/\.mp4$/, '.vtt');
+  await writeFile(vtt, await describe(trip, pack, v, '9x16full'));
+  const added = [
+    { file: film.split('/').pop(), bytes: await size(film), kind: 'film', format: '9x16', full: true, width: 720, height: 1280, duration: +dur(film).toFixed(2), codec: 'h264+aac', audio: true, ...((await voiced(v, '9x16full')) ? { voiceover: true } : {}) },
+    { file: vtt.split('/').pop(), bytes: await size(vtt), kind: 'captions', format: 'vtt', lang: 'en', for: film.split('/').pop() },
+  ];
+  const w = JSON.parse(await readFile(join(out, 'web.json'), 'utf8'));
+  const names = new Set(added.map((x) => x.file));
+  w.files = [...w.files.filter((x) => !names.has(x.file)), ...added];
+  await writeJson(join(out, 'web.json'), w);
+  console.log(`${trip.id}: web ${added.map((x) => `${x.file} ${(x.bytes / 1048576).toFixed(1)} MB`).join(', ')} (full length, ${added[0].duration} s)`);
+}
+
 export async function buildWeb(trip, { metaOnly = false } = {}) {
   const v = (n) => packDir(trip.id, 'video', n);
   const need = [v(`${trip.id}-promo-16x9-silent.mp4`), v(`${trip.id}-promo-30s-9x16-silent.mp4`), v(`${trip.id}-promo-16x9.mp4`), v('edit-16x9.json'), v('edit-9x16.json')];
@@ -359,6 +419,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const { trips } = await loadTrips();
   const metaOnly = process.argv.includes('--meta-only');
   const film9Only = process.argv.includes('--film9-only');
-  for (const t of trips) if (!ids.length || ids.includes(t.id)) await (film9Only ? addFilm9(t) : buildWeb(t, { metaOnly }));
+  const film9Full = process.argv.includes('--film9full-only');
+  for (const t of trips) if (!ids.length || ids.includes(t.id)) await (film9Full ? buildFilm9Full(t) : film9Only ? addFilm9(t) : buildWeb(t, { metaOnly }));
   await writeWebReady();
 }
