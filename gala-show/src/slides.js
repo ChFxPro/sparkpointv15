@@ -339,7 +339,9 @@ R.numbers = (s) => {
 
 R.people = (s) => {
   const people = lines(s.people);
-  const cols = people.length > 12 ? 4 : people.length > 6 ? 3 : people.length > 3 ? 2 : 1;
+  // Three across from five people up: names stay on one line and the rows
+  // stay few. Four across only for a long list.
+  const cols = people.length > 15 ? 4 : people.length > 4 ? 3 : people.length > 1 ? 2 : 1;
   const grid = h(
     'ul',
     { class: 'people', style: `--cols:${cols}` },
@@ -356,7 +358,15 @@ R.people = (s) => {
     rule(),
     grid
   );
-  return { root, enter: () => fit(grid, 18) };
+  return {
+    root,
+    enter: () => {
+      fit(grid, 18);
+      // A name that still doesn't fit its column shrinks on its own rather
+      // than wrapping or running into the next one.
+      grid.querySelectorAll('.person-name').forEach((el) => fit(el, 18));
+    },
+  };
 };
 
 R.sponsors = (s) => {

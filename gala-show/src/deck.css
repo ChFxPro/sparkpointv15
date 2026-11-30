@@ -1612,3 +1612,43 @@ body.editing .editor {
   letter-spacing: 0.04em;
   text-align: right;
 }
+
+/* --- Legibility pass (2026-11-30) ---------------------------------------
+   Words never sit on the globe's bright dots without a halo of night behind
+   them, and names never wrap or run into each other. */
+.page h2,
+.page p,
+.page li,
+.page dd,
+.page dt {
+  text-shadow: 0 0 14px rgba(8, 12, 24, 0.95), 0 0 4px rgba(8, 12, 24, 0.9);
+}
+.people {
+  width: 1720px;
+  gap: 1em 0;
+  font-size: 44px;
+}
+.person-name {
+  overflow: hidden;
+  white-space: nowrap;
+}
+.person-role {
+  font-size: 0.62em;
+}
+.stat-label {
+  font-size: 34px;
+}
+/* Dark words on the cream QR card take no halo. */
+.page .qr-card,
+.page .qr-card * {
+  text-shadow: none;
+}
+/* The trips' small print is still read from the back of the room. */
+.trip-terms {
+  font-size: 0.82em;
+  font-weight: 400;
+}
+/* A trip name that runs to two lines keeps air between them. */
+.more-name {
+  line-height: 1.3;
+}

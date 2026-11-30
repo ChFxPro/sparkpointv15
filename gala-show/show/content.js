@@ -92,12 +92,9 @@ window.SHOW = {
         "Charlotte Shackleford, EdD | Co-Founder / Program Manager",
         "Jeff Bannister | Marketing Manager",
         "Maggie Grimm | Outreach Coordinator",
-        "Jenny Carlberg | Development Manager",
-        "Josh Nelson | CPA / Financial Advisor",
-        "Olivia Hankey | Content & Communications Intern",
-        "Sophia DePasquale | Intern"
+        "Jenny Carlberg | Development Manager"
       ],
-      "notes": "Names and roles as on the About page. Check for anyone new or leaving."
+      "notes": "The staff team as of Nov 30, 2026 (Jeff)."
     },
     {
       "id": "9aq5e0v",
@@ -106,7 +103,6 @@ window.SHOW = {
       "subtitle": "",
       "people": [
         "Dr. Ora Wells | Board President",
-        "Daniel Mehdi | Vice President",
         "Saundra Lemaster | Treasurer",
         "Mayor Maureen Copelof | Board Member",
         "Shannon Meadows Allison | Board Member",
@@ -114,9 +110,12 @@ window.SHOW = {
         "Carolyn Foster | Board Member",
         "Marsha C. Farrell | Board Member",
         "Gail Masterson | Board Member",
-        "Gloria Clouse | Board Member"
+        "Gloria Clouse | Board Member",
+        "Margaret Chu | Board Member",
+        "Michael Holmes | Board Member",
+        "Milton Butterworth | Board Member"
       ],
-      "notes": "Names and roles as on the About page. Check for anyone new or leaving."
+      "notes": "Board as of Nov 30, 2026 (Jeff): Daniel Mehdi has rolled off (the vice president seat is open until January); Margaret Chu, Michael Holmes and Milton Butterworth (Pardee) have joined."
     },
     {
       "id": "wii976i",

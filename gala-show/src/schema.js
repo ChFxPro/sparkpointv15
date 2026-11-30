@@ -64,7 +64,7 @@ export const TYPES = {
       { key: 'stats', label: 'Figures (number | what it counts)', kind: 'lines', parts: ['Number', 'Label'] },
       { key: 'note', label: 'Footnote (optional)', kind: 'text' },
     ],
-    globe: { x: 960, y: 1180, r: 620, opacity: 0.5, lat: 40, spin: 3 },
+    globe: { x: 960, y: 1300, r: 640, opacity: 0.3, lat: 40, spin: 3 },
   },
   people: {
     label: 'People',
@@ -74,7 +74,7 @@ export const TYPES = {
       { key: 'subtitle', label: 'Line under the title (optional)', kind: 'text' },
       { key: 'people', label: 'People (name | role)', kind: 'lines', parts: ['Name', 'Role'] },
     ],
-    globe: { x: 960, y: 1240, r: 640, opacity: 0.4, lat: 40, spin: 2 },
+    globe: { x: 960, y: 1340, r: 640, opacity: 0.26, lat: 40, spin: 2 },
   },
   sponsors: {
     label: 'Sponsors',
@@ -94,7 +94,7 @@ export const TYPES = {
       { key: 'body', label: 'Text', kind: 'area' },
       { key: 'footer', label: 'Line along the bottom (optional)', kind: 'text' },
     ],
-    globe: { x: 960, y: 540, r: 470, opacity: 0.5, lat: 15, spin: 9 },
+    globe: { x: 960, y: 540, r: 470, opacity: 0.32, lat: 15, spin: 9 },
   },
   trip: {
     label: 'Trip',
