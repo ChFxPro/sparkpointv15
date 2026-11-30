@@ -60,6 +60,9 @@ import maggieHeadshotJpg from '../assets/staff_pics/sp_port26__0001_maggie.jpg';
 import jennyHeadshotWebp from '../assets/staff_pics/webp/sp_port26__0000_jenny.webp';
 import jennyHeadshotJpg from '../assets/staff_pics/sp_port26__0000_jenny.jpg';
 
+import joshHeadshotWebp from '../assets/staff_pics/webp/sp_port26__0005_josh.webp';
+import joshHeadshotJpg from '../assets/staff_pics/sp_port26__0005_josh.jpg';
+
 import marshaBoardWebp from '../assets/board_pics/webp/sp_port26_0001_marsha.webp';
 import marshaBoardJpg from '../assets/board_pics/sp_port26_0001_marsha.jpg';
 
@@ -314,6 +317,16 @@ const staff: StaffMember[] = [
     headshotJpg: jennyHeadshotJpg,
     initials: 'JC',
     bio: `Jenny Carlberg serves as SparkPoint’s Development Manager, where she leads fundraising strategy and donor engagement to support the organization’s long-term sustainability. She joined SparkPoint in November 2025 and brings more than a decade of nonprofit experience, with a focus on fundraising and grant development.\n\nJenny holds a Master of Public Administration with a concentration in nonprofit management from the University of North Carolina at Chapel Hill. Throughout her career, he has helped organizations raise millions of dollars in support of programs that strengthen community well-being and resilience.\n\nShe is especially drawn to SparkPoint’s mission of fostering community wellness through connection and is grateful to serve the Western North Carolina community she now calls home.\n\nOutside of work, Jenny enjoys hiking, camping, and traveling with her family, practicing yoga, reading, writing, and baking for friends and neighbors. She is a mom to two young daughters and a nine-year-old dog adopted from Uganda, and after living in several countries across three continents, she is deeply happy to be putting down roots in the North Carolina mountains.`,
+  },
+  {
+    name: 'Josh Nelson',
+    role: 'CPA',
+    headshotWebp: joshHeadshotWebp,
+    headshotJpg: joshHeadshotJpg,
+    initials: 'JN',
+    bio: `Josh Nelson serves as SparkPoint’s CPA and financial advisor, providing oversight and strategic guidance to ensure the organization’s financial health and long-term sustainability. With more than a decade of experience in public accounting and corporate financial reporting — including leadership roles at a top 15 U.S. public accounting firm and a Fortune Global 500 company — Josh brings deep expertise in compliance, reporting, and financial strategy.
+
+Based in Western North Carolina, Josh partners closely with SparkPoint’s leadership to strengthen financial transparency, support responsible growth, and help steward community resources with care. He is also an active member of the Brevard/Transylvania Chamber of Commerce and the Rotary Club of Pisgah Forest.`
   }
 ];
 
