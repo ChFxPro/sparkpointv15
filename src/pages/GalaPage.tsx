@@ -84,7 +84,7 @@ const STAMPS = [
 // isn't confirmed. Food is "heavy hors d'oeuvres", never "dinner" (AGENTS.md).
 const EVENING: { title: string; note: string; href?: string }[] = [
   { title: 'Cocktails & heavy hors d’oeuvres', note: 'Plenty to make a supper of' },
-  { title: 'Live music', note: 'The Blue Ridge Bakery Band', href: '#music' },
+  { title: 'Live music', note: 'Paddle Faster', href: '#music' },
   { title: '2026, together', note: 'A look back, and a look ahead' },
   { title: 'The travel experience', note: 'Eight trips, the night’s fundraiser', href: '#trips' },
 ];

@@ -5581,6 +5581,65 @@ html.reduce-motion .gala-film-bar {
   object-fit: cover;
 }
 
+/* Until the band has a photo: a lettered Deco plate the same shape as the photo,
+   the name set like the lockup's WORLD (face, night gap line, brass edge). */
+.gala-band-marquee {
+  aspect-ratio: 614 / 492;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 14px;
+  padding: 24px;
+  text-align: center;
+  background:
+    repeating-conic-gradient(from -90deg at 50% 118%, rgba(217, 181, 106, 0.09) 0deg 3deg, transparent 3deg 9deg),
+    radial-gradient(ellipse at 50% 30%, rgba(241, 217, 160, 0.14), transparent 65%),
+    #101a2e;
+}
+
+.gala-band-marquee-live,
+.gala-band-marquee-kind {
+  color: var(--gala-brass-light);
+  font-size: clamp(0.68rem, 1.2vw, 0.8rem);
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  margin-right: -0.32em;
+  text-transform: uppercase;
+}
+
+.gala-band-marquee-kind {
+  color: rgba(247, 241, 229, 0.78);
+  letter-spacing: 0.22em;
+  margin-right: -0.22em;
+}
+
+.gala-band-marquee-name {
+  color: var(--gala-ivory);
+  font-size: clamp(2.6rem, 6.4vw, 4.6rem);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: 0.1em;
+  margin-right: -0.1em;
+  text-transform: uppercase;
+  text-shadow:
+    0.045em 0.045em 0 var(--gala-midnight),
+    0.07em 0.07em 0 var(--gala-brass);
+}
+
+.gala-band-marquee-rule {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.gala-band-marquee-rule i {
+  width: 56px;
+  height: 5px;
+  border-top: 1px solid var(--gala-brass);
+  border-bottom: 1px solid var(--gala-brass);
+  opacity: 0.6;
+}
+
 .gala-band-plate {
   display: flex;
   align-items: center;
