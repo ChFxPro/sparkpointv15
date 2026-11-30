@@ -16,9 +16,9 @@ export const SHOW_PARKING_DRAWING = false;
 /** Where the lot is, as the rules and the copy name it. */
 export const PARKING_LOT = {
   /** Short form for sentences: "in the ___ lot". */
-  short: '[LOT]',
+  short: '96 Caldwell Street',
   /** Full form for the rules: an address or plain description. */
-  full: '[LOT ADDRESS]',
+  full: '96 Caldwell Street, Brevard, NC',
 };
 
 /** Approximate retail value, stated in the rules. */
