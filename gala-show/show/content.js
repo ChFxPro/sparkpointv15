@@ -92,9 +92,10 @@ window.SHOW = {
         "Charlotte Shackleford, EdD | Co-Founder / Program Manager",
         "Jeff Bannister | Marketing Manager",
         "Maggie Grimm | Outreach Coordinator",
-        "Jenny Carlberg | Development Manager"
+        "Jenny Carlberg | Development Manager",
+        "Josh Nelson | CPA"
       ],
-      "notes": "The staff team as of Nov 30, 2026 (Jeff)."
+      "notes": "The staff team as of Nov 30, 2026 (Jeff), with Josh Nelson as SparkPoint's CPA."
     },
     {
       "id": "9aq5e0v",
