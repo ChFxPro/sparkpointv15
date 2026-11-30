@@ -22,6 +22,8 @@ import { GalaDepartureBoard } from './GalaDepartureBoard';
 import { GalaBand } from './GalaBand';
 import { GalaJumpNav } from './GalaJumpNav';
 import { GalaFaq } from './GalaFaq';
+import { GalaParkingDrawing } from './GalaParkingDrawing';
+import { PARKING_RULES_ANCHOR, SHOW_PARKING_DRAWING } from '../data/galaParkingDrawing';
 import { GalaDirections } from './galaDirections/GalaDirections';
 import { GalaPostcardJourney } from './GalaPostcard';
 import { GalaSeatMap } from './GalaSeatMap';
@@ -284,6 +286,12 @@ export default function GalaPage() {
             <p className="gala-evening-promise">
               <strong>Your ticket is all you need.</strong> The trips are entirely optional.
             </p>
+            {SHOW_PARKING_DRAWING ? (
+              <p className="gala-evening-note gala-evening-parking">
+                <strong>Every ticket is also an entry</strong> to win a year of reserved parking at
+                SparkPoint events. <a href={`#${PARKING_RULES_ANCHOR}`}>See how it works</a>
+              </p>
+            ) : null}
             <p className="gala-evening-note">Dress: festive cocktail attire, your holiday best.</p>
             <div className="gala-actions">
               {GALA_TICKETS_URL ? (
@@ -319,6 +327,9 @@ export default function GalaPage() {
 
       {/* 1b — The evening: live music and last December (GalaBand.tsx) */}
       <GalaBand />
+
+      {/* 1c — The parking drawing (GalaParkingDrawing.tsx); off until Jeff approves */}
+      <GalaParkingDrawing />
 
       {/* 2 — Routes */}
       <section id="routes" className="gala-routes" aria-labelledby="routes-title">

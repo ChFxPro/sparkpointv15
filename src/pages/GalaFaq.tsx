@@ -13,6 +13,7 @@
 
 import { motion, useReducedMotion } from 'motion/react';
 import { GALA_TRIP_COUNT_WORD } from '../data/galaTrips';
+import { PARKING_LOT, PARKING_RULES_ANCHOR, SHOW_PARKING_DRAWING } from '../data/galaParkingDrawing';
 
 interface Faq {
   q: string;
@@ -41,6 +42,17 @@ const FAQS: Faq[] = [
     // bought after that wasn't settled, so the page doesn't say.
     a: 'Heavy hors d’oeuvres and cocktails, plenty to make a supper of, with two drink tickets; live music from Paddle Faster; and an evening with friends and neighbors, looking back on 2026 together, from 6 to 9 p.m. Tickets are $100.',
   },
+  // The parking drawing (Jeff, 2026-11-30): shown with the rest of it by
+  // SHOW_PARKING_DRAWING in galaParkingDrawing.ts. Kept apart from the trips.
+  ...(SHOW_PARKING_DRAWING
+    ? [
+        {
+          q: 'What’s the parking drawing?',
+          a: `Every paid ticket is one entry to win a reserved parking space, signed in your name, at every SparkPoint event at our ${PARKING_LOT.short} lot in 2027. We draw on stage at the Gala, and you don’t need to be there to win. It’s separate from the trips.`,
+          links: [{ label: 'Official rules', href: `#${PARKING_RULES_ANCHOR}` }],
+        },
+      ]
+    : []),
   {
     q: 'Do I need to bring a ticket?',
     a: 'No. Your name will be on our list at the door; there’s nothing to print.',

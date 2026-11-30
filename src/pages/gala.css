@@ -6556,6 +6556,7 @@ html.reduce-motion .gala-lastdec-print {
 
 /* Jumps land below the header and the bar. */
 .gala-page #music,
+.gala-page #parking-drawing,
 .gala-page #trips,
 .gala-page #passport,
 .gala-page #faq,
@@ -6592,5 +6593,202 @@ html.reduce-motion .gala-lastdec-print {
 @media (prefers-reduced-motion: reduce) {
   .gala-jump-list a::after {
     transition: none;
+  }
+}
+
+/* 1c — The parking drawing (GalaParkingDrawing.tsx): an ivory band between the
+   night of the evening and the routes. The sign is a Deco parking sign drawn in
+   CSS (decorative); the copy beside it carries the meaning. */
+.gala-parking {
+  padding: 96px 0;
+  color: var(--gala-ink);
+  background: var(--gala-ivory);
+}
+
+.gala-parking-grid {
+  display: grid;
+  grid-template-columns: minmax(220px, 300px) minmax(0, 1fr);
+  align-items: center;
+  gap: 64px;
+}
+
+.gala-parking-sign {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 34px 24px 30px;
+  color: var(--gala-ivory);
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(241, 217, 160, 0.14), transparent 60%),
+    var(--gala-midnight-2);
+  /* The kit's double hairline, brass at 50% and 28%. */
+  outline: 1px solid rgba(217, 181, 106, 0.5);
+  outline-offset: -10px;
+  box-shadow:
+    inset 0 0 0 16px var(--gala-midnight-2),
+    inset 0 0 0 17px rgba(217, 181, 106, 0.28),
+    0 24px 50px rgba(11, 19, 34, 0.22);
+  transform: rotate(-2deg);
+}
+
+.gala-parking-sign-p {
+  display: grid;
+  place-items: center;
+  width: 92px;
+  height: 92px;
+  border: 2px solid var(--gala-brass);
+  font-family: var(--gala-display);
+  font-size: 4rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--gala-brass-light);
+  padding-top: 8px;
+}
+
+.gala-parking-sign-reserved {
+  margin-top: 6px;
+  font-family: var(--gala-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  padding-left: 0.3em;
+}
+
+.gala-parking-sign-rule {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 80%;
+  color: var(--gala-brass);
+}
+
+.gala-parking-sign-rule::before,
+.gala-parking-sign-rule::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(217, 181, 106, 0.6);
+}
+
+.gala-parking-sign-name {
+  font-family: var(--gala-display);
+  font-size: 1.05rem;
+  font-style: italic;
+  font-weight: 300;
+  color: var(--gala-brass-light);
+}
+
+.gala-parking-sign-year {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(247, 241, 229, 0.72);
+}
+
+.gala-parking-copy {
+  max-width: 640px;
+}
+
+.gala-parking-copy h2 {
+  font-size: clamp(2.2rem, 4.6vw, 3.6rem);
+  line-height: 1.02;
+  color: var(--gala-midnight);
+}
+
+/* On ivory, brass is too faint for the stressed words: plum, as on the passport. */
+.gala-parking-copy h2 em {
+  color: #8e2a5c;
+}
+
+.gala-parking-copy p {
+  margin-top: 18px;
+  color: var(--gala-muted);
+  font-size: 1.06rem;
+  line-height: 1.7;
+}
+
+.gala-parking-copy p strong {
+  color: var(--gala-midnight);
+  font-weight: 600;
+}
+
+.gala-parking-copy .gala-actions {
+  margin-top: 26px;
+}
+
+.gala-parking-rules {
+  margin-top: 30px;
+  border-top: 1px solid rgba(169, 133, 62, 0.4);
+  border-bottom: 1px solid rgba(169, 133, 62, 0.4);
+}
+
+.gala-parking-rules summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 16px 0;
+  color: var(--gala-midnight);
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  list-style: none;
+}
+
+.gala-parking-rules summary::-webkit-details-marker {
+  display: none;
+}
+
+.gala-parking-rules summary:focus-visible {
+  outline: 2px solid var(--gala-pink);
+  outline-offset: 4px;
+}
+
+.gala-parking-rules[open] .gala-faq-mark::after {
+  transform: rotate(0deg);
+}
+
+.gala-parking-rules ol {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0 0 22px 1.3em;
+  color: var(--gala-muted);
+  font-size: 0.92rem;
+  line-height: 1.6;
+  list-style: decimal;
+}
+
+.gala-parking-rules li strong {
+  color: var(--gala-midnight);
+  font-weight: 600;
+}
+
+/* The hero's one-line mention links down to the band. */
+.gala-evening-parking a {
+  color: var(--gala-brass-light);
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 860px) {
+  .gala-parking {
+    padding: 72px 0;
+  }
+
+  .gala-parking-grid {
+    grid-template-columns: 1fr;
+    gap: 44px;
+  }
+
+  .gala-parking-sign {
+    width: min(100%, 280px);
+    margin-inline: auto;
   }
 }
