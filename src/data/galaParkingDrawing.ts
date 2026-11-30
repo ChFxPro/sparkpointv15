@@ -40,7 +40,7 @@ export const PARKING_RULES: { title: string; text: string }[] = [
   },
   {
     title: 'Whose entry it is',
-    text: 'Entries are in the name of the person who bought the tickets: an order of three tickets is three entries for the buyer.',
+    text: 'Each ticket’s entry is in the name of the guest it’s for. If SparkPoint doesn’t have a guest’s name by the cutoff, that ticket’s entry is in the name of the person who bought it.',
   },
   {
     title: 'Who can’t enter',
