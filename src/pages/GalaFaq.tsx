@@ -48,7 +48,7 @@ const FAQS: Faq[] = [
     ? [
         {
           q: 'What’s the parking drawing?',
-          a: `Every paid ticket is one entry to win a reserved parking space, signed in your name, at every SparkPoint event at our ${PARKING_LOT.short} lot in 2027. We draw on stage at the Gala, and you don’t need to be there to win. It’s separate from the trips.`,
+          a: `Every paid ticket is one entry to win a reserved parking space, signed in your name, in the ${PARKING_LOT.short} lot at every downtown festival SparkPoint runs parking for in 2027. We draw on stage at the Gala, and you don’t need to be there to win. It’s separate from the trips.`,
           links: [{ label: 'Official rules', href: `#${PARKING_RULES_ANCHOR}` }],
         },
       ]

@@ -1,6 +1,7 @@
 // The Gala parking drawing (Jeff, 2026-11-30): every paid Gala ticket is one entry
-// to win a reserved, signed parking space at every SparkPoint event at its lot in
-// calendar 2027. Run as a nonprofit raffle under N.C. Gen. Stat. § 14-309.15 (a
+// to win a reserved, signed parking space in the downtown lot where SparkPoint runs
+// festival parking (property partner: Hendersonville Pediatrics, who agreed), at
+// every event SparkPoint parks there in calendar 2027. Run as a nonprofit raffle under N.C. Gen. Stat. § 14-309.15 (a
 // prize drawn among people "purchasing chances"); SparkPoint is under the five-a-
 // year limit for 2026. It is NOT connected to the trips: no auction, bid or "sold"
 // wording anywhere, and the rules say the trips aren't part of it.
@@ -14,7 +15,7 @@ export const SHOW_PARKING_DRAWING = false;
 
 /** Where the lot is, as the rules and the copy name it. */
 export const PARKING_LOT = {
-  /** Short form for sentences: "at every SparkPoint event at our ___ lot". */
+  /** Short form for sentences: "in the ___ lot". */
   short: '[LOT]',
   /** Full form for the rules: an address or plain description. */
   full: '[LOT ADDRESS]',
@@ -52,7 +53,7 @@ export const PARKING_RULES: { title: string; text: string }[] = [
   },
   {
     title: 'The prize',
-    text: `One reserved parking space, signed in the winner’s name, in SparkPoint’s event parking lot at ${PARKING_LOT.full}, at every SparkPoint event held there from January 1 through December 31, 2027, plus a matching hang tag or windshield sticker. One vehicle at a time. Approximate value: ${PARKING_PRIZE_VALUE}. The number and dates of events are set by SparkPoint, and no particular number is promised. The prize may be given to someone else by letting SparkPoint know. It has no cash value and can’t be exchanged for cash.`,
+    text: `One reserved parking space, signed in the winner’s name, in the event parking lot at ${PARKING_LOT.full}, at every event where SparkPoint runs parking there from January 1 through December 31, 2027 (in 2026 these were the White Squirrel Festival, July 4th, HalloweenFest and the Christmas Parade), plus a matching hang tag or windshield sticker. One vehicle at a time. Approximate value: ${PARKING_PRIZE_VALUE}. The number and dates of events are set by SparkPoint, and no particular number is promised. The prize may be given to someone else by letting SparkPoint know. It has no cash value and can’t be exchanged for cash.`,
   },
   {
     title: 'The winner',

@@ -289,7 +289,7 @@ export default function GalaPage() {
             {SHOW_PARKING_DRAWING ? (
               <p className="gala-evening-note gala-evening-parking">
                 <strong>Every ticket is also an entry</strong> to win a year of reserved parking at
-                SparkPoint events. <a href={`#${PARKING_RULES_ANCHOR}`}>See how it works</a>
+                Brevard’s downtown festivals. <a href={`#${PARKING_RULES_ANCHOR}`}>See how it works</a>
               </p>
             ) : null}
             <p className="gala-evening-note">Dress: festive cocktail attire, your holiday best.</p>

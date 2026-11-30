@@ -1,6 +1,6 @@
 // The parking drawing band (#parking-drawing), between the evening (GalaBand) and the
-// routes: every paid ticket is an entry to win a reserved, signed space at every
-// SparkPoint event at its lot in 2027. Data and rules: src/data/galaParkingDrawing.ts,
+// routes: every paid ticket is an entry to win a reserved, signed space in the lot
+// where SparkPoint runs downtown festival parking, at every event it parks in 2027. Data and rules: src/data/galaParkingDrawing.ts,
 // which also holds the one switch that shows it. The sign is drawn in CSS and is
 // decorative (aria-hidden); the copy beside it carries the meaning. The rules are a
 // native <details>, so they work without JavaScript and with a keyboard.
@@ -39,7 +39,7 @@ export function GalaParkingDrawing() {
             <Sparkmark variant="ink" size="14px" />
           </span>
           <span className="gala-parking-sign-name">Your name here</span>
-          <span className="gala-parking-sign-year">SparkPoint events · 2027</span>
+          <span className="gala-parking-sign-year">Festival parking · 2027</span>
         </motion.div>
 
         <motion.div className="gala-parking-copy" {...reveal}>
@@ -48,8 +48,9 @@ export function GalaParkingDrawing() {
           </h2>
           <p>
             Every paid Gala ticket enters you in a drawing for your own reserved parking space,
-            with your name on the sign, at every SparkPoint event at our {PARKING_LOT.short} lot
-            through 2027. We’ll draw the winner on stage on December 11, and you don’t need to be
+            with your name on the sign, in the {PARKING_LOT.short} lot at every downtown festival
+            SparkPoint runs parking for in 2027: White Squirrel, July 4th, HalloweenFest, the
+            Christmas Parade and more. We’ll draw the winner on stage on December 11, and you don’t need to be
             there to win.
           </p>
           <p>
