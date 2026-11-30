@@ -67,6 +67,13 @@ One continuous timeline (`assemble.py`): the **build-in** is frames −179 to 0 
 
 Things are revealed by light rather than faded: the stars come up; the halo rings draw on from just above the title round to the top (the **Reveal** input on *AW Deco Ring*); the rays extend; the globe is lit out of the dark (rim first, then the key lights and the reflection studio); the terraces step up (coast, lowland, highland); Brevard's sparkmark pops on; the fleet arrives one by one, trails drawing out; the title is lit and lifts into place, row by row; and the camera pushes in from 4.5 units back the whole time. The build-out is the same in reverse. The timings are the `BEATS` table at the top of `assemble.py`.
 
+**The Deco doors** (`doors.py`, 2026-11-29) open the build-in before all that: two night-lacquer doors with brass inlay (a double-line border, a sunburst fanning up from the foot of the seam, a split medallion, a stepped crown) fill the frame. A gleam crosses the brass, a gold seam glows down the middle, and the doors part and slide off (1.05–2.75 s) onto the halo drawing on. The build-out closes them over the finished shot and the seam fades to dark. They ride with the camera, only the camera sees them, they have their own lights (the shot's lights skip them), and they're hidden through the loop, so the loop is untouched. They replaced the curtain clouds (`clouds.py`, kept but unused: Jeff dropped them on 2026-11-29). Build them onto a scene without clouds:
+
+```bash
+/Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup <scene>.before-clouds.blend \
+  -P scripts/gala-3d/doors.py -- output/gala-3d/world-of-connections-loop.blend
+```
+
 ### The wipe
 
 `wipe.py` builds a separate scene, **World Wipe**, in the same file: a V formation of the gold airliners streaks across the frame, lower left to upper right, each pulling a band of brushed gold with a hot light-trail edge. The bands overlap into solid gold, a sparkmark glints in the centre, and the bands' tails sweep off the same way. It's 45 frames (1.5 s), rendered on a transparent background with an orthographic camera; the frame is 100% covered on frames 18–27, so cut between shots at frame 23. Deliver it as ProRes 4444 with alpha, plus a black-and-white matte for tools that don't read alpha:
@@ -88,7 +95,11 @@ ffmpeg -framerate 30 -i output/gala-3d/frames/wipe/frame_%04d.png -vf alphaextra
 
 ### Rendering everything
 
-`render_all.sh <destination>` freezes a copy of the scene (with its fonts) in `<destination>/scene`, renders the loop, build-in, build-out and wipe as PNG plus an EXR master per frame (every pass, for re-compositing), and encodes `<destination>/delivery`: ProRes 422 HQ, 1440p and 1080p H.264 for the loop and builds, ProRes 4444 with alpha plus a matte for the wipe, and the full build-in → loop → build-out sequence. It's resumable; about 10 hours on an M2 Pro at 64 samples (about 20 GB).
+`render_all.sh <destination>` freezes a copy of the scene (with its fonts) in `<destination>/scene`, renders the loop, build-in, build-out and wipe as PNG plus an EXR master per frame (every pass, for re-compositing), and encodes `<destination>/delivery`: ProRes 422 HQ, 1440p and 1080p H.264 for the loop and builds, ProRes 4444 with alpha plus a matte for the wipe, and the full build-in → loop → build-out sequence. It's resumable: re-run the same command and finished frames are skipped. At 64 samples on an M2 Pro the loop takes about 35 s a frame (about 6 hours for 600) and the whole run about 18 MB of PNG + EXR a frame (about 30 GB).
+
+- `LOOP_FROM=<an earlier run's folder>` copies that run's finished loop frames in first, so only the builds and the wipe render (the 2026-10-29 run's loop is final: `NORTHBEND/Sparkpoint/2026/Gala 26/render-2026-10-29`).
+- Image files the scene loads (the cloud cards, if a scene has them) are frozen beside it, and `render.py` stops rather than render with one missing.
+- Close any interactive Blender first, and keep the Mac awake (`caffeinate`).
 
 ### Rendering frames
 
