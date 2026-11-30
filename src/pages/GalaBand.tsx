@@ -1,12 +1,15 @@
-// The Gala page's evening (#music): the Blue Ridge Bakery Band plays throughout,
+// The Gala page's evening (#music): Paddle Faster plays throughout (Jeff, 2026-11-30:
+// they replace the Blue Ridge Bakery Band, booked 2026-11-19),
 // and photos of last December's gathering show the room (Jeff, 2026-11-20: promote
 // the band and elevate the Gala). Sits directly under the hero.
 //
-// Facts come from the band's own page, https://www.marcbrownmusic.org/bands
-// (roots, country, blues and gospel; fiddle, banjo, mandolin, guitar and
-// harmonica with three-part harmony; the stories behind the songs; Fridays at
-// the Blue Ridge Bakery in Brevard). Re-check it before changing the copy.
-// The photo is the band's promotional photo from that page.
+// Facts come from the band's own Facebook page,
+// https://www.facebook.com/paddlefasteracoustic/ ("Paddle Faster Acoustic": an acoustic
+// duo, sometimes a trio, from the Hendersonville area; bluegrass, traditional country and
+// Americana; harmony singing built around Karen's banjo, with Scott on guitar, electric
+// guitar and mandolin). Re-check it before changing the copy.
+// No photo yet: until Jeff supplies one (BAND_PHOTO), the frame holds a lettered Deco
+// plate with the band's name. Don't take photos from their Facebook page without asking.
 
 import { useState, type CSSProperties } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
@@ -14,8 +17,12 @@ import { ArrowRight } from 'lucide-react';
 import { Sparkmark } from '../components/Sparkmark';
 
 const BASE = import.meta.env.BASE_URL;
-const BAND_URL = 'https://www.marcbrownmusic.org/bands';
-const INSTRUMENTS = ['Fiddle', 'Banjo', 'Mandolin', 'Guitar', 'Harmonica'];
+const BAND_NAME = 'Paddle Faster';
+const BAND_URL = 'https://www.facebook.com/paddlefasteracoustic/';
+const INSTRUMENTS = ['Banjo', 'Guitar', 'Mandolin', 'Harmony'];
+// Set to { file, width, height, alt } (a WebP in public/assets/events/gala/band/) once
+// Jeff has a photo the band is happy for us to use.
+const BAND_PHOTO: { file: string; width: number; height: number; alt: string } | null = null;
 
 // Last December: SparkPoint's 2025 holiday gathering (Jingle & Mingle, Dec 12, 2025),
 // from the owner's edits on the NAS (Sparkpoint/Xmas Gala 25/Edits), exported as
@@ -58,18 +65,35 @@ export function GalaBand() {
       <div className="gala-shell gala-band-grid">
         <motion.figure className="gala-band-photo" {...reveal()}>
           <div className="gala-band-frame">
-            <img
-              src={`${BASE}assets/events/gala/band/blue-ridge-bakery-band-620.webp`}
-              width={614}
-              height={492}
-              loading="lazy"
-              decoding="async"
-              alt="Three members of the Blue Ridge Bakery Band, smiling in front of a stone wall with a guitar, a mandolin and a banjo."
-            />
+            {BAND_PHOTO ? (
+              <img
+                src={`${BASE}assets/events/gala/band/${BAND_PHOTO.file}`}
+                width={BAND_PHOTO.width}
+                height={BAND_PHOTO.height}
+                loading="lazy"
+                decoding="async"
+                alt={BAND_PHOTO.alt}
+              />
+            ) : (
+              <div className="gala-band-marquee" aria-hidden="true">
+                <span className="gala-band-marquee-live">Live all evening</span>
+                <span className="gala-band-marquee-name">
+                  Paddle
+                  <br />
+                  Faster
+                </span>
+                <span className="gala-band-marquee-rule">
+                  <i />
+                  <Sparkmark size="16px" />
+                  <i />
+                </span>
+                <span className="gala-band-marquee-kind">Bluegrass · Country · Americana</span>
+              </div>
+            )}
           </div>
           <figcaption className="gala-band-plate">
             <Sparkmark size="14px" />
-            The Blue Ridge Bakery Band · Brevard, NC
+            {BAND_NAME} · Hendersonville, NC
           </figcaption>
         </motion.figure>
 
@@ -80,9 +104,9 @@ export function GalaBand() {
             </h2>
           </motion.div>
           <motion.p className="gala-band-lede" {...reveal(0.14)}>
-            The Blue Ridge Bakery Band plays all evening, taking the room back to the golden days
-            of roots, country, blues and gospel music, with the stories behind the songs and the
-            people who wrote them.
+            Paddle Faster plays all evening: bluegrass, traditional country and Americana from an
+            acoustic duo out of the Hendersonville area, built around Karen’s banjo and Scott’s
+            guitar and mandolin.
           </motion.p>
           <motion.ul className="gala-band-instruments" aria-label="Instruments" {...reveal(0.2)}>
             {INSTRUMENTS.map((name) => (
@@ -90,8 +114,7 @@ export function GalaBand() {
             ))}
           </motion.ul>
           <motion.p className="gala-band-harmony" {...reveal(0.24)}>
-            In three-part harmony. You can also catch them on Fridays at the Blue Ridge Bakery in
-            Brevard.
+            With the close harmony singing they’re known for, and a good time guaranteed.
           </motion.p>
           <motion.a
             className="gala-band-link"

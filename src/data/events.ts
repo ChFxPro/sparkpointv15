@@ -90,7 +90,7 @@ export const EVENTS: SparkPointEvent[] = [
     // Matches the Gala page's lead (#275): the evening first, the trips as its
     // optional fundraiser. Food is "heavy hors d'oeuvres", never "dinner".
     summary:
-      'Every journey connects back home. A travel-themed evening of connection and celebration with friends old and new: cocktails and heavy hors d’oeuvres, live music from the Blue Ridge Bakery Band, and a look back at 2026 together. Eight trips are the night’s optional fundraiser, helping bring the Transylvania Resilience Hub to life.',
+      'Every journey connects back home. A travel-themed evening of connection and celebration with friends old and new: cocktails and heavy hors d’oeuvres, live music from Paddle Faster, and a look back at 2026 together. Eight trips are the night’s optional fundraiser, helping bring the Transylvania Resilience Hub to life.',
     detailPath: '/events/sparkpoint-gala',
     featured: true,
     teaser: true,
