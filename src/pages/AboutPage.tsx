@@ -63,12 +63,6 @@ import jennyHeadshotJpg from '../assets/staff_pics/sp_port26__0000_jenny.jpg';
 import joshHeadshotWebp from '../assets/staff_pics/webp/sp_port26__0005_josh.webp';
 import joshHeadshotJpg from '../assets/staff_pics/sp_port26__0005_josh.jpg';
 
-import sophiaHeadshotWebp from '../assets/staff_pics/webp/sp_port26__0006_sophia.webp';
-import sophiaHeadshotJpg from '../assets/staff_pics/sp_port26__0006_sophia.jpg';
-
-import danielBoardWebp from '../assets/board_pics/webp/sp_port26_0000_daniel.webp';
-import danielBoardJpg from '../assets/board_pics/sp_port26_0000_daniel.jpg';
-
 import marshaBoardWebp from '../assets/board_pics/webp/sp_port26_0001_marsha.webp';
 import marshaBoardJpg from '../assets/board_pics/sp_port26_0001_marsha.jpg';
 
@@ -278,7 +272,7 @@ type StaffMember = {
   role: string;
   bio: string;
   initials?: string;
-  // Legacy remote image support (still used for Olivia for now)
+  // Legacy remote image support
   headshot?: string;
   // Local portrait support (preferred): WebP + JPG fallback
   headshotWebp?: string;
@@ -326,27 +320,13 @@ const staff: StaffMember[] = [
   },
   {
     name: 'Josh Nelson',
-    role: 'CPA / Financial Advisor',
+    role: 'CPA',
     headshotWebp: joshHeadshotWebp,
     headshotJpg: joshHeadshotJpg,
     initials: 'JN',
     bio: `Josh Nelson serves as SparkPoint’s CPA and financial advisor, providing oversight and strategic guidance to ensure the organization’s financial health and long-term sustainability. With more than a decade of experience in public accounting and corporate financial reporting — including leadership roles at a top 15 U.S. public accounting firm and a Fortune Global 500 company — Josh brings deep expertise in compliance, reporting, and financial strategy.
 
 Based in Western North Carolina, Josh partners closely with SparkPoint’s leadership to strengthen financial transparency, support responsible growth, and help steward community resources with care. He is also an active member of the Brevard/Transylvania Chamber of Commerce and the Rotary Club of Pisgah Forest.`
-  },
-  {
-    name: 'Olivia Hankey',
-    role: 'Content & Communications Intern',
-    headshot: 'https://images.squarespace-cdn.com/content/v1/5e13af05d72fc96230cefbd1/72201284-5042-4368-b9b8-b64f85120734/Olivia-265.JPG?format=2500w',
-    bio: `As a dedicated and involved high school senior aspiring to pursue a career in the communications field, Olivia is gaining real-world experience through her work with SparkPoint. She supports community outreach, reporting, and story-collecting efforts across programs and events.\n\nThis internship provides Olivia with hands-on learning opportunities and insight into the world of communications and reporting. She hopes to leverage this experience to shape a future career that meaningfully contributes to community well-being and professional growth.`
-  },
-  {
-    name: 'Sophia DePasquale',
-    role: 'Intern',
-    headshotWebp: sophiaHeadshotWebp,
-    headshotJpg: sophiaHeadshotJpg,
-    initials: 'SD',
-    bio: `Sophia joins the SparkPoint team as an intern, supporting our community programs and initiatives. Full bio coming soon.`
   }
 ];
 
@@ -371,14 +351,6 @@ const boardMembers: BoardMember[] = [
     bio: `As a newly retired pediatrician, Dr. Ora Wells continues his lifetime passion for wellness. He served Hendersonville Pediatrics for over 30 years, specializing in ADHD, allergies, and asthma management. Dr. Wells began his medical career at the University of North Carolina at Chapel Hill and earned his medical degree from the Medical College of Georgia. He taught pediatrics as an assistant clinical professor at Charlotte Memorial Hospital, where he also completed his residency.
 
 After teaching, Dr. Wells joined Hendersonville Pediatrics, where he practiced for decades. He regularly volunteers on medical trips to Haiti through Consider Haiti and is an avid supporter of Young Life. He enjoys traveling with his wife to visit their children and grandchildren, playing the bagpipes, and riding his motorcycle — and may be spotted around Brevard in his 1954 Chevy pickup.`
-  },
-  {
-    name: 'Daniel Mehdi',
-    role: 'Vice President',
-    headshotWebp: danielBoardWebp,
-    headshotJpg: danielBoardJpg,
-    initials: 'DM',
-    bio: `Daniel serves as Vice President of SparkPoint’s Board of Directors. Full bio coming soon.`
   },
   {
     name: 'Saundra Lemaster',
@@ -453,6 +425,24 @@ After moving to Brevard in 2021, Marsha became active with the Blue Zones Projec
     headshotJpg: gloriaBoardJpg,
     initials: 'GC',
     bio: `Gloria serves on SparkPoint’s Board of Directors. Full bio coming soon.`
+  },
+  {
+    name: 'Margaret Chu',
+    role: 'Board Member',
+    initials: 'MC',
+    bio: `Margaret serves on SparkPoint’s Board of Directors. Full bio coming soon.`
+  },
+  {
+    name: 'Michael Holmes',
+    role: 'Board Member',
+    initials: 'MH',
+    bio: `Michael serves on SparkPoint’s Board of Directors. Full bio coming soon.`
+  },
+  {
+    name: 'Milton Butterworth',
+    role: 'Board Member',
+    initials: 'MB',
+    bio: `Milton serves on SparkPoint’s Board of Directors. Full bio coming soon.`
   }
 ];
 
