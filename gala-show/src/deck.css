@@ -1508,10 +1508,10 @@ body.editing .editor {
 }
 .choose-body {
   display: grid;
-  grid-template-columns: 1fr 470px;
-  gap: 80px;
+  grid-template-columns: 1fr 600px;
+  gap: 72px;
   align-items: start;
-  width: 1340px;
+  width: 1600px;
   max-height: 700px;
   overflow: hidden;
   font-size: 34px;
@@ -1574,8 +1574,9 @@ body.editing .editor {
 }
 .choose-pay-text {
   margin: 0.5em 0 0;
+  font-size: 0.9em;
   font-weight: 400;
-  line-height: 1.42;
+  line-height: 1.38;
 }
 .is-placeholder .choose-pay-text {
   color: var(--brass-light);
