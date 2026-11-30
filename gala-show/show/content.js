@@ -12,7 +12,7 @@ window.SHOW = {
       "intro": "World-of-Connections-Build-In-1440p30.mp4",
       "outro": "World-of-Connections-Build-Out-1440p30.mp4",
       "caption": "",
-      "notes": "Plays as guests arrive (from 6:00), with the Blue Ridge Bakery Band playing. The new World of Connections render opens with Deco doors; it is being finished now."
+      "notes": "Plays as guests arrive (from 6:00), with Paddle Faster playing. The new World of Connections render opens with Deco doors; it is being finished now."
     },
     {
       "id": "w499kso",
@@ -28,7 +28,7 @@ window.SHOW = {
       "title": "Tonight",
       "items": [
         "6:00 | Cocktails and heavy hors d’oeuvres",
-        "| Live music from the Blue Ridge Bakery Band",
+        "| Live music from Paddle Faster",
         "| Welcome",
         "| 2026, together",
         "| The people who make it happen",
@@ -41,7 +41,7 @@ window.SHOW = {
       "id": "ia16980",
       "type": "text",
       "title": "Make yourself at home",
-      "body": "Live music all evening from the Blue Ridge Bakery Band.\nYour ticket includes two drink tickets.\nYour ticket is all you need: the trips tonight are entirely optional.",
+      "body": "Live music all evening from Paddle Faster.\nYour ticket includes two drink tickets.\nYour ticket is all you need: the trips tonight are entirely optional.",
       "attribution": "",
       "notes": "NEW, PROPOSED: a housekeeping page to leave up during the welcome, or skip. Wording follows the Gala page."
     },
