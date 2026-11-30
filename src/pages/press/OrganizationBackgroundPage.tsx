@@ -17,8 +17,6 @@ import jennyJpg from '../../assets/staff_pics/sp_port26__0000_jenny.jpg';
 
 import oraWebp from '../../assets/board_pics/webp/sp_port26_0002_ora.webp';
 import oraJpg from '../../assets/board_pics/sp_port26_0002_ora.jpg';
-import danielWebp from '../../assets/board_pics/webp/sp_port26_0000_daniel.webp';
-import danielJpg from '../../assets/board_pics/sp_port26_0000_daniel.jpg';
 import saundraWebp from '../../assets/board_pics/webp/sp_port26_0005_saundra.webp';
 import saundraJpg from '../../assets/board_pics/sp_port26_0005_saundra.jpg';
 import maureenWebp from '../../assets/board_pics/webp/sp_port26_0007_maureen.webp';
@@ -100,18 +98,13 @@ const STAFF = [
   },
 ];
 
-const BOARD = [
+// New members have no headshot yet; they show their initials until one is supplied.
+const BOARD: { name: string; role: string; webp?: string; jpg?: string; initials?: string }[] = [
   {
     name: 'Dr. Ora Wells',
     role: 'Board President',
     webp: oraWebp,
     jpg: oraJpg,
-  },
-  {
-    name: 'Daniel Mehdi',
-    role: 'Vice President',
-    webp: danielWebp,
-    jpg: danielJpg,
   },
   {
     name: 'Saundra Lemaster',
@@ -160,6 +153,21 @@ const BOARD = [
     role: 'Board Member',
     webp: gloriaWebp,
     jpg: gloriaJpg,
+  },
+  {
+    name: 'Margaret Chu',
+    role: 'Board Member',
+    initials: 'MC',
+  },
+  {
+    name: 'Michael Holmes',
+    role: 'Board Member',
+    initials: 'MH',
+  },
+  {
+    name: 'Milton Butterworth',
+    role: 'Board Member',
+    initials: 'MB',
   },
 ];
 
@@ -305,15 +313,24 @@ export function OrganizationBackgroundPage() {
         <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-5">
           {BOARD.map((person) => (
             <div key={person.name} className="text-center">
-              <picture>
-                <source srcSet={person.webp} type="image/webp" />
-                <img
-                  src={person.jpg}
-                  alt={person.name}
-                  className="mx-auto h-24 w-24 rounded-full object-cover shadow-sm"
-                  loading="lazy"
-                />
-              </picture>
+              {person.webp && person.jpg ? (
+                <picture>
+                  <source srcSet={person.webp} type="image/webp" />
+                  <img
+                    src={person.jpg}
+                    alt={person.name}
+                    className="mx-auto h-24 w-24 rounded-full object-cover shadow-sm"
+                    loading="lazy"
+                  />
+                </picture>
+              ) : (
+                <div
+                  aria-hidden="true"
+                  className="mx-auto flex h-24 w-24 items-center justify-center rounded-full bg-[#F3EEF3] text-xl font-bold text-[#9E509F] shadow-sm"
+                >
+                  {person.initials}
+                </div>
+              )}
               <div className="mt-3 text-sm font-bold text-[#1A1A1A]">{person.name}</div>
               <div className="text-xs text-gray-500">{person.role}</div>
             </div>
