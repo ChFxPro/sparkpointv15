@@ -24,4 +24,14 @@ can't play ProRes .mov masters. Until they are here, the loop page shows the
 lockup as a still. The older An Atlas of Wonders renders (Atlas-of-Wonders-*)
 in the "SP Gala 26" drive must not be used.
 
+World-of-Connections-Wipe-1080p30.webm is the brass-bar wipe that plays
+between the trips (into each trip page and into More journeys). It must be
+the .webm: it carries the transparency, which an .mp4 can't. It is made
+from the render's Wipe-1440p30-ProRes4444-alpha.mov (NORTHBEND, Gala 26 /
+render-2026-11-29/delivery):
+  ffmpeg -i World-of-Connections-Wipe-1440p30-ProRes4444-alpha.mov \
+    -vf "scale=1920:1080,format=yuva420p" -c:v libvpx-vp9 -b:v 12M \
+    -auto-alt-ref 0 -an World-of-Connections-Wipe-1080p30.webm
+Without it the pages simply change as before.
+
 In the editor, "Check media files" lists anything the show can't find.

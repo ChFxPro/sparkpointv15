@@ -2,7 +2,8 @@
 // Hand edits are fine too: keep it valid JavaScript.
 window.SHOW = {
   "settings": {
-    "showPrices": true
+    "showPrices": true,
+    "wipe": "World-of-Connections-Wipe-1080p30.webm"
   },
   "slides": [
     {
@@ -56,15 +57,14 @@ window.SHOW = {
     {
       "id": "mp2bs37",
       "type": "numbers",
-      "title": "2025 in numbers",
+      "title": "2026 so far",
       "stats": [
-        "109 | gatherings and events",
-        "5,866 | times people came to a gathering",
-        "41 | partner organizations",
-        "12 | months of programming"
+        "4,085 | times people came to a gathering",
+        "875 | people trained",
+        "30 | new collaborations from the October 1 convening"
       ],
-      "note": "Attendance counts only the events where it was recorded.",
-      "notes": "NEEDS FIGURES: these are the 2025 totals from the website. Replace with 2026 figures if we have them (and change the title), or keep 2025. Up to four figures read best."
+      "note": "As reported to the SparkPoint board on November 9, 2026.",
+      "notes": "2026 FIGURES, as reported at the November 9 board meeting: 4,085 total attendances and 875 individuals trained so far in 2026, and 30 new collaboratives formed at the October 1 Regional Rural Health Convening. Confirm or update them before the night (they will have grown by December 11). The 2025 totals (109 gatherings, 5,866 attendances, 41 partners, 12 months) are on the website if you’d rather show the full year."
     },
     {
       "id": "bn9qeoc",

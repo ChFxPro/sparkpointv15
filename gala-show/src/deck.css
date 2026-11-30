@@ -1395,6 +1395,22 @@ body.editing .editor {
   opacity: 0;
 }
 
+/* The 3D brass-bar wipe between the trips: on top of everything, only while
+   it plays (main.js). */
+.wipe {
+  position: absolute;
+  z-index: 30;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1080px;
+  pointer-events: none;
+  visibility: hidden;
+}
+.wipe.on {
+  visibility: visible;
+}
+
 /* Fixes after the first look. */
 .lockup .rule {
   display: flex !important; /* .lockup > * is block */
