@@ -5820,6 +5820,33 @@ html.reduce-motion .gala-film-bar {
   font-weight: 700;
 }
 
+/* Sarah's trips line, under the evening strip (same copy as the Times ad). */
+.gala-evening-trips {
+  max-width: 640px;
+  margin-top: 18px;
+  color: rgba(247, 241, 229, 0.86);
+  font-size: 1rem;
+  line-height: 1.55;
+  text-shadow: 0 2px 24px rgba(11, 19, 34, 0.6);
+}
+
+.gala-evening-trips strong {
+  color: var(--gala-brass-light);
+  font-weight: 700;
+}
+
+.gala-evening-trips a {
+  color: var(--gala-ivory);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--gala-brass-light);
+  text-underline-offset: 3px;
+}
+
+.gala-evening-trips + .gala-evening-promise {
+  margin-top: 10px;
+}
+
 .gala-evening-promise + .gala-evening-note {
   margin-top: 4px;
 }

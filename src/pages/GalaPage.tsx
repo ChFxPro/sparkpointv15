@@ -283,6 +283,14 @@ export default function GalaPage() {
                 </li>
               ))}
             </ul>
+            {/* Sarah's wording from the Times ad's fine print (Jeff, 2026-12-01: put it
+                here, under "The travel experience"). No auction language, and nothing
+                about buying a trip after the night. */}
+            <p className="gala-evening-trips">
+              <strong>Dreaming of your next adventure?</strong> Eight travel packages will also
+              be available for purchase, with a portion of each qualifying as a tax-deductible
+              contribution to SparkPoint. <a href="#trips">Travel and give back to your community!</a>
+            </p>
             <p className="gala-evening-promise">
               <strong>Your ticket is all you need.</strong> The trips are entirely optional.
             </p>
