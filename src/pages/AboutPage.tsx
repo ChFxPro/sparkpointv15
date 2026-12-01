@@ -272,7 +272,7 @@ type StaffMember = {
   role: string;
   bio: string;
   initials?: string;
-  // Legacy remote image support
+  // Legacy remote image support (still used for Olivia for now)
   headshot?: string;
   // Local portrait support (preferred): WebP + JPG fallback
   headshotWebp?: string;
@@ -327,6 +327,12 @@ const staff: StaffMember[] = [
     bio: `Josh Nelson serves as SparkPoint’s CPA and financial advisor, providing oversight and strategic guidance to ensure the organization’s financial health and long-term sustainability. With more than a decade of experience in public accounting and corporate financial reporting — including leadership roles at a top 15 U.S. public accounting firm and a Fortune Global 500 company — Josh brings deep expertise in compliance, reporting, and financial strategy.
 
 Based in Western North Carolina, Josh partners closely with SparkPoint’s leadership to strengthen financial transparency, support responsible growth, and help steward community resources with care. He is also an active member of the Brevard/Transylvania Chamber of Commerce and the Rotary Club of Pisgah Forest.`
+  },
+  {
+    name: 'Olivia Hankey',
+    role: 'Content & Communications Intern',
+    headshot: 'https://images.squarespace-cdn.com/content/v1/5e13af05d72fc96230cefbd1/72201284-5042-4368-b9b8-b64f85120734/Olivia-265.JPG?format=2500w',
+    bio: `As a dedicated and involved high school senior aspiring to pursue a career in the communications field, Olivia is gaining real-world experience through her work with SparkPoint. She supports community outreach, reporting, and story-collecting efforts across programs and events.\n\nThis internship provides Olivia with hands-on learning opportunities and insight into the world of communications and reporting. She hopes to leverage this experience to shape a future career that meaningfully contributes to community well-being and professional growth.`
   }
 ];
 
