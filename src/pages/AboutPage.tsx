@@ -89,6 +89,16 @@ import shannonBoardJpg from '../assets/board_pics/sp_port26_0008_shannon.jpg';
 
 import gloriaBoardWebp from '../assets/board_pics/webp/sp_port26_0009_gloria.webp';
 import gloriaBoardJpg from '../assets/board_pics/sp_port26_0009_gloria.jpg';
+
+// STAND-INS until the official board portraits are taken on Jan 27, 2027: images Jeff created
+// against a curtain to match the set. To swap, drop in the new files and change these
+// six imports (and the matching ones in press/OrganizationBackgroundPage.tsx). WORKLIST: ABOUT-002.
+import margaretBoardWebp from '../assets/board_pics/webp/sp_port26_0010_margaret_standin.webp';
+import margaretBoardJpg from '../assets/board_pics/sp_port26_0010_margaret_standin.jpg';
+import michaelBoardWebp from '../assets/board_pics/webp/sp_port26_0011_michael_standin.webp';
+import michaelBoardJpg from '../assets/board_pics/sp_port26_0011_michael_standin.jpg';
+import miltonBoardWebp from '../assets/board_pics/webp/sp_port26_0012_milton_standin.webp';
+import miltonBoardJpg from '../assets/board_pics/sp_port26_0012_milton_standin.jpg';
 import { TimelinePhotoStack } from '../components/TimelinePhotoStack.tsx';
 import {
   Dialog,
@@ -298,7 +308,7 @@ const staff: StaffMember[] = [
   },
   {
     name: 'Jeff Bannister',
-    role: 'Marketing Manager',
+    role: 'Creative Director',
     headshotWebp: jeffHeadshotWebp,
     headshotJpg: jeffHeadshotJpg,
     bio: `Jeff Bannister, formerly Vice President of the Board of Directors at SparkPoint, now brings his extensive experience in community engagement and leadership to his role overseeing Marketing and Operations. His commitment to inclusivity and cultural competence, developed during his tenure on the Board, is now pivotal in enhancing SparkPoint's outreach and operational effectiveness.\n\nJeff's unique ability to connect with diverse groups and his passion for community empowerment are key assets in driving the organization's mission forward, ensuring a significant and positive impact in the communities served.`
@@ -429,18 +439,24 @@ After moving to Brevard in 2021, Marsha became active with the Blue Zones Projec
   {
     name: 'Margaret Chu',
     role: 'Board Member',
+    headshotWebp: margaretBoardWebp, // stand-in until Jan 27
+    headshotJpg: margaretBoardJpg,
     initials: 'MC',
     bio: `Margaret serves on SparkPoint’s Board of Directors. Full bio coming soon.`
   },
   {
     name: 'Michael Holmes',
     role: 'Board Member',
+    headshotWebp: michaelBoardWebp, // stand-in until Jan 27
+    headshotJpg: michaelBoardJpg,
     initials: 'MH',
     bio: `Michael serves on SparkPoint’s Board of Directors. Full bio coming soon.`
   },
   {
     name: 'Milton Butterworth',
     role: 'Board Member',
+    headshotWebp: miltonBoardWebp, // stand-in until Jan 27
+    headshotJpg: miltonBoardJpg,
     initials: 'MB',
     bio: `Milton serves on SparkPoint’s Board of Directors. Full bio coming soon.`
   }
