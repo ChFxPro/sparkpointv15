@@ -2,69 +2,85 @@
 // Hand edits are fine too: keep it valid JavaScript.
 window.SHOW = {
   "settings": {
-    "showPrices": true
+    "showPrices": true,
+    "wipe": "World-of-Connections-Wipe-1080p30.webm"
   },
   "slides": [
     {
       "id": "by74xov",
       "type": "loop",
-      "video": "Atlas-of-Wonders-Loop-1440p30.mp4",
-      "intro": "Atlas-of-Wonders-Build-In-1440p30.mp4",
-      "outro": "Atlas-of-Wonders-Build-Out-1440p30.mp4",
-      "caption": ""
+      "video": "World-of-Connections-Loop-1440p30.mp4",
+      "intro": "World-of-Connections-Build-In-1440p30.mp4",
+      "outro": "World-of-Connections-Build-Out-1440p30.mp4",
+      "caption": "",
+      "notes": "Plays as guests arrive (from 6:00), with Paddle Faster playing. The new World of Connections render opens with Deco doors; it is being finished now."
     },
     {
       "id": "w499kso",
       "type": "title",
       "kicker": "Welcome to",
       "tagline": "Every journey *connects back home.*",
-      "footer": "Connestee Falls · December 11, 2026"
+      "footer": "Connestee Falls · December 11, 2026",
+      "notes": "The welcome. Whoever opens the evening speaks over this page."
     },
     {
       "id": "zfun9gc",
       "type": "programme",
       "title": "Tonight",
       "items": [
-        "6:00 | Doors open and reception",
-        "| Dinner",
-        "| A year at SparkPoint",
-        "| Thanking our staff and board",
+        "6:00 | Cocktails and heavy hors d’oeuvres",
+        "| Live music from Paddle Faster",
+        "| Welcome",
+        "| 2026, together",
+        "| The people who make it happen",
         "| The travel experience",
-        "| A last word, and thank you"
-      ]
+        "| Thank you"
+      ],
+      "notes": "PROPOSED ORDER: replace with the real run of show. Each line takes a time on the left (e.g. 7:15) or none. Keep it to the moments guests should know about; no \"dinner\" (the food is heavy hors d’oeuvres)."
+    },
+    {
+      "id": "ia16980",
+      "type": "text",
+      "title": "Make yourself at home",
+      "body": "Live music all evening from Paddle Faster.\nYour ticket includes two drink tickets.\nYour ticket is all you need: the trips tonight are entirely optional.",
+      "attribution": "",
+      "notes": "NEW, PROPOSED: a housekeeping page to leave up during the welcome, or skip. Wording follows the Gala page."
     },
     {
       "id": "umuuj54",
       "type": "divider",
       "number": "One",
-      "title": "A year at SparkPoint",
-      "subtitle": "Rooted in Transylvania County, working with partners across Western NC."
+      "title": "2026, together",
+      "subtitle": "A look back, and a look ahead.",
+      "notes": "Opens the look back at the year. Title and line match \"What the evening holds\" on the Gala page."
     },
     {
       "id": "mp2bs37",
       "type": "numbers",
-      "title": "2025 in numbers",
+      "title": "2026 so far",
       "stats": [
-        "109 | gatherings and events",
-        "5,866 | times people came to a gathering",
-        "41 | partner organizations",
-        "12 | months of programming"
+        "4,085 | times people came to a gathering",
+        "875 | people trained",
+        "30 | new collaborations from the October 1 convening"
       ],
-      "note": "Attendance counts only the events where it was recorded."
+      "note": "As reported to the SparkPoint board on November 9, 2026.",
+      "notes": "2026 FIGURES, as reported at the November 9 board meeting: 4,085 total attendances and 875 individuals trained so far in 2026, and 30 new collaboratives formed at the October 1 Regional Rural Health Convening. Confirm or update them before the night (they will have grown by December 11). The 2025 totals (109 gatherings, 5,866 attendances, 41 partners, 12 months) are on the website if you’d rather show the full year."
     },
     {
       "id": "bn9qeoc",
       "type": "video",
       "title": "A year in pictures",
       "video": "highlights-1.mp4",
-      "autoAdvance": false
+      "autoAdvance": false,
+      "notes": "NEEDS VIDEO: the year-in-pictures cut, saved as highlights-1.mp4. Drop the page if there is no video."
     },
     {
       "id": "ir760u8",
       "type": "divider",
       "number": "Two",
       "title": "The people who make it happen",
-      "subtitle": ""
+      "subtitle": "",
+      "notes": "Introduces staff and board."
     },
     {
       "id": "owdiyfv",
@@ -74,13 +90,12 @@ window.SHOW = {
       "people": [
         "Sarah Hankey | Founder / Executive Director",
         "Charlotte Shackleford, EdD | Co-Founder / Program Manager",
-        "Jeff Bannister | Marketing Manager",
+        "Jeff Bannister | Creative Director",
         "Maggie Grimm | Outreach Coordinator",
         "Jenny Carlberg | Development Manager",
-        "Josh Nelson | CPA / Financial Advisor",
-        "Olivia Hankey | Content & Communications Intern",
-        "Sophia DePasquale | Intern"
-      ]
+        "Josh Nelson | CPA"
+      ],
+      "notes": "The staff team as of Nov 30, 2026 (Jeff), with Josh Nelson as SparkPoint's CPA."
     },
     {
       "id": "9aq5e0v",
@@ -89,7 +104,6 @@ window.SHOW = {
       "subtitle": "",
       "people": [
         "Dr. Ora Wells | Board President",
-        "Daniel Mehdi | Vice President",
         "Saundra Lemaster | Treasurer",
         "Mayor Maureen Copelof | Board Member",
         "Shannon Meadows Allison | Board Member",
@@ -97,23 +111,37 @@ window.SHOW = {
         "Carolyn Foster | Board Member",
         "Marsha C. Farrell | Board Member",
         "Gail Masterson | Board Member",
-        "Gloria Clouse | Board Member"
-      ]
+        "Gloria Clouse | Board Member",
+        "Margaret Chu | Board Member",
+        "Michael Holmes | Board Member",
+        "Milton Butterworth | Board Member"
+      ],
+      "notes": "Board as of Nov 30, 2026 (Jeff): Daniel Mehdi has rolled off (the vice president seat is open until January); Margaret Chu, Michael Holmes and Milton Butterworth (Pardee) have joined."
     },
     {
       "id": "wii976i",
       "type": "sponsors",
       "hidden": true,
-      "title": "Thank you to our sponsors",
+      "title": "Thank you to our partners",
       "subtitle": "",
-      "sponsors": []
+      "sponsors": [],
+      "notes": "HIDDEN. Unhide if we thank sponsors, partners, the venue or volunteers by name; one name per line, logos optional. Otherwise delete it."
+    },
+    {
+      "id": "gy998vm",
+      "type": "text",
+      "title": "Help bring the Resilience Hub to life",
+      "body": "Gala support helps build out the Hub at 94 S. Caldwell Street in Brevard: a home for StoryLab, partner meetings and a resource lobby, bringing people, organizations and services together under one roof.",
+      "attribution": "",
+      "notes": "NEW, PROPOSED: the why, before the trips. Wording from the Gala page. A rendering or photo of the Hub could go here instead."
     },
     {
       "id": "whi3ui6",
       "type": "auction",
       "title": "The travel experience",
-      "body": "Eight journeys, one evening at home. Five on stage tonight and three more at your table, and every one is travel that gives back to the Transylvania Resilience Hub.",
-      "footer": "Every journey connects back home."
+      "body": "Eight journeys, one evening at home. Five on stage tonight and three more at your table, and every one is travel that gives back to the Transylvania Resilience Hub.\nYour ticket is all you need: the trips are entirely optional.",
+      "footer": "Every journey connects back home.",
+      "notes": "Opens the travel experience. Never \"auction\", \"bid\" or \"sold\": every trip is available to every guest at a set price. Don’t name the travel provider."
     },
     {
       "id": "fxced33",
@@ -136,7 +164,8 @@ window.SHOW = {
       "price": "$6,900",
       "photo": "trips/greece/greece-01-santorini-oia-1600.webp",
       "tripId": "greece",
-      "photoCredit": "Photo: Giles Laurent / CC BY-SA 4.0, via Wikimedia Commons"
+      "photoCredit": "Photo: Giles Laurent / CC BY-SA 4.0, via Wikimedia Commons",
+      "notes": "Connection 01. The globe turns to the destination and draws the route from Brevard. Prices are the public prices on the Gala page."
     },
     {
       "id": "0ltiw6o",
@@ -144,7 +173,8 @@ window.SHOW = {
       "title": "Greece: the film",
       "video": "trips/greece/promo.mp4",
       "autoAdvance": false,
-      "tripId": "greece"
+      "tripId": "greece",
+      "notes": "The trip’s film (trips/greece/promo.mp4), about a minute."
     },
     {
       "id": "2h5fm2v",
@@ -167,7 +197,8 @@ window.SHOW = {
       "price": "$6,900",
       "photo": "trips/iceland/iceland-01-gullfoss-1600.webp",
       "tripId": "iceland",
-      "photoCredit": "Photo: Diego Delso / CC BY-SA 4.0, via Wikimedia Commons"
+      "photoCredit": "Photo: Diego Delso / CC BY-SA 4.0, via Wikimedia Commons",
+      "notes": "Connection 02. The globe turns to the destination and draws the route from Brevard. Prices are the public prices on the Gala page."
     },
     {
       "id": "yb1aik8",
@@ -175,7 +206,8 @@ window.SHOW = {
       "title": "Iceland: the film",
       "video": "trips/iceland/promo.mp4",
       "autoAdvance": false,
-      "tripId": "iceland"
+      "tripId": "iceland",
+      "notes": "The trip’s film (trips/iceland/promo.mp4), about a minute."
     },
     {
       "id": "nn9y6xi",
@@ -198,7 +230,8 @@ window.SHOW = {
       "price": "$5,900",
       "photo": "trips/cortona/cortona-01-cortona-hilltop-1600.webp",
       "tripId": "cortona",
-      "photoCredit": "Photo: TeKappa / CC BY-SA 4.0, via Wikimedia Commons"
+      "photoCredit": "Photo: TeKappa / CC BY-SA 4.0, via Wikimedia Commons",
+      "notes": "Connection 03. The globe turns to the destination and draws the route from Brevard. Prices are the public prices on the Gala page."
     },
     {
       "id": "bxeom4w",
@@ -206,7 +239,8 @@ window.SHOW = {
       "title": "Cortona: the film",
       "video": "trips/cortona/promo.mp4",
       "autoAdvance": false,
-      "tripId": "cortona"
+      "tripId": "cortona",
+      "notes": "The trip’s film (trips/cortona/promo.mp4), about a minute."
     },
     {
       "id": "dqtwr7q",
@@ -229,7 +263,8 @@ window.SHOW = {
       "price": "$5,900",
       "photo": "trips/scotland/scotland-01-glencoe-1600.webp",
       "tripId": "scotland",
-      "photoCredit": "Photo: john mcsporran from Trossachs, Scotland / CC BY 2.0, via Wikimedia Commons"
+      "photoCredit": "Photo: john mcsporran from Trossachs, Scotland / CC BY 2.0, via Wikimedia Commons",
+      "notes": "Connection 04. The globe turns to the destination and draws the route from Brevard. Prices are the public prices on the Gala page."
     },
     {
       "id": "ngxvipb",
@@ -237,7 +272,8 @@ window.SHOW = {
       "title": "Scotland: the film",
       "video": "trips/scotland/promo.mp4",
       "autoAdvance": false,
-      "tripId": "scotland"
+      "tripId": "scotland",
+      "notes": "The trip’s film (trips/scotland/promo.mp4), about a minute."
     },
     {
       "id": "k5d4dhz",
@@ -260,7 +296,8 @@ window.SHOW = {
       "price": "$7,500",
       "photo": "trips/south-africa/south-africa-01-lion-1600.webp",
       "tripId": "south-africa",
-      "photoCredit": "Photo: Chris Eason / CC BY 2.0, via Wikimedia Commons"
+      "photoCredit": "Photo: Chris Eason / CC BY 2.0, via Wikimedia Commons",
+      "notes": "Connection 05. The globe turns to the destination and draws the route from Brevard. Prices are the public prices on the Gala page."
     },
     {
       "id": "3nkz65e",
@@ -268,7 +305,8 @@ window.SHOW = {
       "title": "South Africa: the film",
       "video": "trips/south-africa/promo.mp4",
       "autoAdvance": false,
-      "tripId": "south-africa"
+      "tripId": "south-africa",
+      "notes": "The trip’s film (trips/south-africa/promo.mp4), about a minute."
     },
     {
       "id": "vkrsqck",
@@ -280,7 +318,8 @@ window.SHOW = {
         "07 | Costa Rica | Colorful Costa Rica | Rainforest and volcano around Arenal, then the Pacific beaches of Tamarindo, with two tours of the traveler's choosing. | $6,500",
         "08 | Alaska | Alaska Cruise: Explorer of the North | A cruise from Seattle in a balcony cabin, calling at Ketchikan, Juneau, Skagway and Victoria, British Columbia. | $7,500"
       ],
-      "footer": "Every trip is available to every guest at a set price."
+      "footer": "Every trip is available to every guest at a set price.",
+      "notes": "The three trips offered at the table rather than on stage."
     },
     {
       "id": "r5adbop",
@@ -291,24 +330,27 @@ window.SHOW = {
         "Choose it | Every trip is available to every guest at a set price.",
         "Share it | More than one guest can choose the same trip, so no one has to miss out."
       ],
-      "payment": "In full tonight, or by next week at the latest.\nBy credit card, and you can split it across cards.\nPart of every trip’s price is a tax-deductible gift to SparkPoint.",
-      "footer": "Every journey connects back home."
+      "payment": "In full tonight, or by next week at the latest.\nBy credit card or check; a card payment can be split.\nLocal taxes are paid later, when you set your travel dates.\nPart of every trip’s price is a tax-deductible gift to SparkPoint.",
+      "footer": "Every journey connects back home.",
+      "notes": "How to pay is as the provider confirmed on Nov 16. Don’t say trips can be bought after the Gala. Leave this up while guests choose."
     },
     {
       "id": "hf3hb75",
       "type": "thanks",
       "title": "Thank you",
-      "body": "Every trip tonight gives back to the Transylvania Resilience Hub. To give more, scan the code.",
+      "body": "Thank you for spending the evening with us. Every trip tonight gives back to the Transylvania Resilience Hub. To give more, scan the code.",
       "qrUrl": "https://yoursparkpoint.org/donations",
-      "qrLabel": "yoursparkpoint.org/donations"
+      "qrLabel": "yoursparkpoint.org/donations",
+      "notes": "The QR code opens yoursparkpoint.org/donations."
     },
     {
       "id": "civsz0p",
       "type": "loop",
-      "video": "Atlas-of-Wonders-Loop-1440p30.mp4",
+      "video": "World-of-Connections-Loop-1440p30.mp4",
       "intro": "",
       "outro": "",
-      "caption": ""
+      "caption": "",
+      "notes": "Back to the holding loop at the end of the program, for the rest of the evening. Press L at any point in the show to jump here and back."
     }
   ]
 };

@@ -8,7 +8,7 @@
 export const TYPES = {
   loop: {
     label: 'Holding loop',
-    help: 'Plays the Gala loop while people arrive or during a break. Build-in plays once first; build-out plays when you move on. The current loop files still show the old name, An Atlas of Wonders: swap in the World of Connections files once they are rendered.',
+    help: 'Plays the Gala loop while people arrive or during a break. Build-in plays once first; build-out plays when you move on. The files are the World of Connections renders (World-of-Connections-*-1440p30.mp4) in show/media.',
     fields: [
       { key: 'video', label: 'Loop video', kind: 'media' },
       { key: 'intro', label: 'Build-in video (plays once, optional)', kind: 'media' },
@@ -64,7 +64,7 @@ export const TYPES = {
       { key: 'stats', label: 'Figures (number | what it counts)', kind: 'lines', parts: ['Number', 'Label'] },
       { key: 'note', label: 'Footnote (optional)', kind: 'text' },
     ],
-    globe: { x: 960, y: 1180, r: 620, opacity: 0.5, lat: 40, spin: 3 },
+    globe: { x: 960, y: 1300, r: 640, opacity: 0.3, lat: 40, spin: 3 },
   },
   people: {
     label: 'People',
@@ -74,7 +74,7 @@ export const TYPES = {
       { key: 'subtitle', label: 'Line under the title (optional)', kind: 'text' },
       { key: 'people', label: 'People (name | role)', kind: 'lines', parts: ['Name', 'Role'] },
     ],
-    globe: { x: 960, y: 1240, r: 640, opacity: 0.4, lat: 40, spin: 2 },
+    globe: { x: 960, y: 1340, r: 640, opacity: 0.26, lat: 40, spin: 2 },
   },
   sponsors: {
     label: 'Sponsors',
@@ -94,7 +94,7 @@ export const TYPES = {
       { key: 'body', label: 'Text', kind: 'area' },
       { key: 'footer', label: 'Line along the bottom (optional)', kind: 'text' },
     ],
-    globe: { x: 960, y: 540, r: 470, opacity: 0.5, lat: 15, spin: 9 },
+    globe: { x: 960, y: 540, r: 470, opacity: 0.32, lat: 15, spin: 9 },
   },
   trip: {
     label: 'Trip',
@@ -161,10 +161,15 @@ export const TYPES = {
   },
 };
 
+// Every page can carry notes for the team: never shown on screen, they go into
+// the template kit's speaker notes (npm run kit), so a proposed deck can say
+// what each page is for and what still needs confirming.
+for (const t of Object.values(TYPES)) t.fields.push({ key: 'notes', label: 'Notes for the team (not shown on screen)', kind: 'area' });
+
 export function blankSlide(type) {
   const base = { id: newId(), type };
   for (const f of TYPES[type].fields) base[f.key] = f.kind === 'check' ? false : f.kind === 'lines' ? [] : '';
-  if (type === 'loop') base.video = 'Atlas-of-Wonders-Loop-1440p30.mp4';
+  if (type === 'loop') base.video = 'World-of-Connections-Loop-1440p30.mp4';
   if (type === 'sponsors') base.hidden = true;
   return base;
 }

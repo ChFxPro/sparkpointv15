@@ -357,11 +357,19 @@ for (const s of SHOW.slides) {
     pres.addSection({ title: next });
     section = next;
   }
+  // Notes for the team (the page's own `notes`) lead the speaker notes; the
+  // kit's how-to notes follow. pptxgenjs keeps one notes text per slide.
+  const notes = [s.notes && String(s.notes).trim()].filter(Boolean);
   const add = (masterName) => {
     const slide = pres.addSlide({ masterName, sectionTitle: section });
     if (s.hidden) slide.hidden = true;
+    const addNotes = slide.addNotes.bind(slide);
+    slide.addNotes = (text) => notes.push(text);
+    slide.finishNotes = () => notes.length && addNotes(notes.join('\n\n'));
+    current = slide;
     return slide;
   };
+  let current = null;
 
   if (s.type === 'loop') {
     const slide = add('Cover');
@@ -536,6 +544,7 @@ for (const s of SHOW.slides) {
       slide.addText(cut ? [{ text: addr.slice(0, cut), options: { breakLine: true } }, { text: addr.slice(cut) }] : addr, { x: 6.55 + 1.95, y: y + 0.2, w: 3.45, h: 1.55, margin: 0, valign: 'middle', fontFace: HEAD, fontSize: 17, color: COL.night, isTextBox: true, objectName: 'QR address' });
     }
   }
+  current?.finishNotes();
 }
 
 const PPTX = resolve(OUT, 'A World of Connections - Show Template.pptx');

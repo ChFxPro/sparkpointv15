@@ -50,7 +50,9 @@ let current = null; // { slide, page }
 let returnTo = null; // where L goes back to
 const visible = () => show.slides.map((s, i) => [s, i]).filter(([s]) => !s.hidden || editor.isOpen());
 
+let navSeq = 0; // bumps on every page change, so a pending wipe can tell it was overtaken
 function go(i, { fromBack = false, instant = false } = {}) {
+  navSeq += 1;
   if (!show.slides.length) {
     pages.replaceChildren(h('section', { class: 'page page-empty' }, h('p', {}, 'No pages yet. Press E to open the editor.')));
     globe.setPose({ x: 960, y: 540, r: 380, opacity: 0.6 });
@@ -91,6 +93,69 @@ function go(i, { fromBack = false, instant = false } = {}) {
   } catch {}
 }
 
+// --- Wipe ------------------------------------------------------------------
+// The 3D brass-bar wipe (World-of-Connections-Wipe, rendered with alpha) plays
+// over the cut into each trip and into "More journeys". The bars cover the
+// whole frame from 0.57 s to 0.9 s, so the page changes underneath at 0.7 s.
+// No file (or reduced motion) and the pages change as before.
+const WIPE_CUT = 0.7;
+const WIPE_INTO = new Set(['trip', 'more']);
+const wipe = h('video', { class: 'wipe', preload: 'auto' });
+wipe.muted = true;
+wipe.playsInline = true;
+stage.append(wipe);
+let wipeReady = false;
+let wiping = false;
+wipe.addEventListener('canplaythrough', () => (wipeReady = true));
+wipe.addEventListener('error', () => (wipeReady = false));
+wipe.addEventListener('ended', () => wipe.classList.remove('on'));
+function loadWipe() {
+  const file = show.settings?.wipe;
+  const src = file ? `media/${encodeURI(String(file).trim())}` : '';
+  if (wipe.getAttribute('src') === src) return;
+  wipeReady = false;
+  if (src) wipe.setAttribute('src', src);
+  else wipe.removeAttribute('src');
+}
+
+function goWithWipe(target, opts) {
+  const into = show.slides[target];
+  const use = wipeReady && !reducedMotion && !editor.isOpen() && into && WIPE_INTO.has(into.type) && target !== index;
+  if (!use) return go(target, opts);
+  if (wiping) return;
+  wiping = true;
+  const seq = navSeq;
+  // Any other navigation while the bars are in (L, Back, Home/End, a direct
+  // pick) wins: drop the wipe and never cut to the trip afterwards.
+  const overtaken = () => {
+    if (navSeq === seq) return false;
+    wipe.pause();
+    wipe.classList.remove('on');
+    wiping = false;
+    return true;
+  };
+  wipe.currentTime = 0;
+  wipe.classList.add('on');
+  wipe.play().then(
+    () => {
+      const cut = () => {
+        if (overtaken()) return;
+        if (wipe.currentTime >= WIPE_CUT || wipe.ended) {
+          go(target, { ...opts, instant: true });
+          wiping = false;
+        } else requestAnimationFrame(cut);
+      };
+      cut();
+    },
+    () => {
+      if (overtaken()) return;
+      wipe.classList.remove('on');
+      wiping = false;
+      go(target, opts);
+    }
+  );
+}
+
 function step(dir) {
   const list = visible().map(([, i]) => i);
   if (!list.length) return;
@@ -98,7 +163,7 @@ function step(dir) {
   // From a hidden page (opened in the overview or editor), step to the nearest
   // visible page in that direction, not the first or last one.
   const target = pos === -1 ? (dir > 0 ? list.find((i) => i > index) : list.findLast((i) => i < index)) : list[pos + dir];
-  if (target !== undefined) go(target, { fromBack: dir < 0 });
+  if (target !== undefined) goWithWipe(target, { fromBack: dir < 0 });
 }
 
 function next() {
@@ -296,6 +361,7 @@ function editorWidth() {
 
 // --- Start -------------------------------------------------------------------
 layout();
+loadWipe();
 let start = 0;
 try {
   start = Number(sessionStorage.getItem('gala-show-index') || 0);
