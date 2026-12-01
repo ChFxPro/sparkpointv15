@@ -63,6 +63,9 @@ import jennyHeadshotJpg from '../assets/staff_pics/sp_port26__0000_jenny.jpg';
 import joshHeadshotWebp from '../assets/staff_pics/webp/sp_port26__0005_josh.webp';
 import joshHeadshotJpg from '../assets/staff_pics/sp_port26__0005_josh.jpg';
 
+import oliviaHeadshotWebp from '../assets/staff_pics/webp/sp_port26__0006_olivia.webp';
+import oliviaHeadshotJpg from '../assets/staff_pics/sp_port26__0006_olivia.jpg';
+
 import marshaBoardWebp from '../assets/board_pics/webp/sp_port26_0001_marsha.webp';
 import marshaBoardJpg from '../assets/board_pics/sp_port26_0001_marsha.jpg';
 
@@ -337,6 +340,14 @@ const staff: StaffMember[] = [
     bio: `Josh Nelson serves as SparkPoint’s CPA and financial advisor, providing oversight and strategic guidance to ensure the organization’s financial health and long-term sustainability. With more than a decade of experience in public accounting and corporate financial reporting — including leadership roles at a top 15 U.S. public accounting firm and a Fortune Global 500 company — Josh brings deep expertise in compliance, reporting, and financial strategy.
 
 Based in Western North Carolina, Josh partners closely with SparkPoint’s leadership to strengthen financial transparency, support responsible growth, and help steward community resources with care. He is also an active member of the Brevard/Transylvania Chamber of Commerce and the Rotary Club of Pisgah Forest.`
+  },
+  {
+    name: 'Olivia Hankey',
+    role: 'Content & Communications Intern',
+    headshotWebp: oliviaHeadshotWebp,
+    headshotJpg: oliviaHeadshotJpg,
+    initials: 'OH',
+    bio: `As a dedicated and involved high school senior aspiring to pursue a career in the communications field, Olivia is gaining real-world experience through her work with SparkPoint. She supports community outreach, reporting, and story-collecting efforts across programs and events.\n\nThis internship provides Olivia with hands-on learning opportunities and insight into the world of communications and reporting. She hopes to leverage this experience to shape a future career that meaningfully contributes to community well-being and professional growth.`
   }
 ];
 
