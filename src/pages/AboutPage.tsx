@@ -90,8 +90,8 @@ import shannonBoardJpg from '../assets/board_pics/sp_port26_0008_shannon.jpg';
 import gloriaBoardWebp from '../assets/board_pics/webp/sp_port26_0009_gloria.webp';
 import gloriaBoardJpg from '../assets/board_pics/sp_port26_0009_gloria.jpg';
 
-// STAND-INS until the official board portraits are taken on Jan 27, 2027: composited from
-// supplied photos onto the curtain backdrop. To swap, drop in the new files and change these
+// STAND-INS until the official board portraits are taken on Jan 27, 2027: images Jeff created
+// against a curtain to match the set. To swap, drop in the new files and change these
 // six imports (and the matching ones in press/OrganizationBackgroundPage.tsx). WORKLIST: ABOUT-002.
 import margaretBoardWebp from '../assets/board_pics/webp/sp_port26_0010_margaret_standin.webp';
 import margaretBoardJpg from '../assets/board_pics/sp_port26_0010_margaret_standin.jpg';
