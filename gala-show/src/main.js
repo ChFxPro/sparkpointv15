@@ -50,7 +50,9 @@ let current = null; // { slide, page }
 let returnTo = null; // where L goes back to
 const visible = () => show.slides.map((s, i) => [s, i]).filter(([s]) => !s.hidden || editor.isOpen());
 
+let navSeq = 0; // bumps on every page change, so a pending wipe can tell it was overtaken
 function go(i, { fromBack = false, instant = false } = {}) {
+  navSeq += 1;
   if (!show.slides.length) {
     pages.replaceChildren(h('section', { class: 'page page-empty' }, h('p', {}, 'No pages yet. Press E to open the editor.')));
     globe.setPose({ x: 960, y: 540, r: 380, opacity: 0.6 });
@@ -122,11 +124,22 @@ function goWithWipe(target, opts) {
   if (!use) return go(target, opts);
   if (wiping) return;
   wiping = true;
+  const seq = navSeq;
+  // Any other navigation while the bars are in (L, Back, Home/End, a direct
+  // pick) wins: drop the wipe and never cut to the trip afterwards.
+  const overtaken = () => {
+    if (navSeq === seq) return false;
+    wipe.pause();
+    wipe.classList.remove('on');
+    wiping = false;
+    return true;
+  };
   wipe.currentTime = 0;
   wipe.classList.add('on');
   wipe.play().then(
     () => {
       const cut = () => {
+        if (overtaken()) return;
         if (wipe.currentTime >= WIPE_CUT || wipe.ended) {
           go(target, { ...opts, instant: true });
           wiping = false;
@@ -135,6 +148,7 @@ function goWithWipe(target, opts) {
       cut();
     },
     () => {
+      if (overtaken()) return;
       wipe.classList.remove('on');
       wiping = false;
       go(target, opts);
