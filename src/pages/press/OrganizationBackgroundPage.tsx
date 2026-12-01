@@ -37,6 +37,13 @@ import gailWebp from '../../assets/board_pics/webp/sp_port26_0006_gail.webp';
 import gailJpg from '../../assets/board_pics/sp_port26_0006_gail.jpg';
 import gloriaWebp from '../../assets/board_pics/webp/sp_port26_0009_gloria.webp';
 import gloriaJpg from '../../assets/board_pics/sp_port26_0009_gloria.jpg';
+// STAND-INS until the official board portraits on Jan 27, 2027 (same files as AboutPage.tsx). WORKLIST: ABOUT-002.
+import margaretWebp from '../../assets/board_pics/webp/sp_port26_0010_margaret_standin.webp';
+import margaretJpg from '../../assets/board_pics/sp_port26_0010_margaret_standin.jpg';
+import michaelWebp from '../../assets/board_pics/webp/sp_port26_0011_michael_standin.webp';
+import michaelJpg from '../../assets/board_pics/sp_port26_0011_michael_standin.jpg';
+import miltonWebp from '../../assets/board_pics/webp/sp_port26_0012_milton_standin.webp';
+import miltonJpg from '../../assets/board_pics/sp_port26_0012_milton_standin.jpg';
 
 const GRADIENT = 'linear-gradient(90deg, #FDB515, #F15F48, #E03694, #9E509F)';
 
@@ -84,7 +91,7 @@ const STAFF = [
   },
   {
     name: 'Jeff Bannister',
-    role: 'Marketing Manager',
+    role: 'Creative Director',
     webp: jeffWebp,
     jpg: jeffJpg,
   },
@@ -114,7 +121,7 @@ const STAFF = [
   },
 ];
 
-// New members have no headshot yet; they show their initials until one is supplied.
+// A member without a headshot shows their initials (the `initials` fallback below).
 const BOARD: { name: string; role: string; webp?: string; jpg?: string; initials?: string }[] = [
   {
     name: 'Dr. Ora Wells',
@@ -173,17 +180,20 @@ const BOARD: { name: string; role: string; webp?: string; jpg?: string; initials
   {
     name: 'Margaret Chu',
     role: 'Board Member',
-    initials: 'MC',
+    webp: margaretWebp,
+    jpg: margaretJpg,
   },
   {
     name: 'Michael Holmes',
     role: 'Board Member',
-    initials: 'MH',
+    webp: michaelWebp,
+    jpg: michaelJpg,
   },
   {
     name: 'Milton Butterworth',
     role: 'Board Member',
-    initials: 'MB',
+    webp: miltonWebp,
+    jpg: miltonJpg,
   },
 ];
 
