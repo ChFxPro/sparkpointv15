@@ -90,7 +90,7 @@ window.SHOW = {
       "people": [
         "Sarah Hankey | Founder / Executive Director",
         "Charlotte Shackleford, EdD | Co-Founder / Program Manager",
-        "Jeff Bannister | Marketing Manager",
+        "Jeff Bannister | Creative Director",
         "Maggie Grimm | Outreach Coordinator",
         "Jenny Carlberg | Development Manager",
         "Josh Nelson | CPA"
