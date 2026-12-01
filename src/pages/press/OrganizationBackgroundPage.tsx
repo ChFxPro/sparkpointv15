@@ -16,6 +16,8 @@ import jennyWebp from '../../assets/staff_pics/webp/sp_port26__0000_jenny.webp';
 import jennyJpg from '../../assets/staff_pics/sp_port26__0000_jenny.jpg';
 import joshWebp from '../../assets/staff_pics/webp/sp_port26__0005_josh.webp';
 import joshJpg from '../../assets/staff_pics/sp_port26__0005_josh.jpg';
+import oliviaWebp from '../../assets/staff_pics/webp/sp_port26__0006_olivia.webp';
+import oliviaJpg from '../../assets/staff_pics/sp_port26__0006_olivia.jpg';
 
 import oraWebp from '../../assets/board_pics/webp/sp_port26_0002_ora.webp';
 import oraJpg from '../../assets/board_pics/sp_port26_0002_ora.jpg';
@@ -103,6 +105,12 @@ const STAFF = [
     role: 'CPA',
     webp: joshWebp,
     jpg: joshJpg,
+  },
+  {
+    name: 'Olivia Hankey',
+    role: 'Content & Communications Intern',
+    webp: oliviaWebp,
+    jpg: oliviaJpg,
   },
 ];
 
@@ -299,7 +307,7 @@ export function OrganizationBackgroundPage() {
         </div>
 
         <h3 className="mt-10 mb-6 text-xs font-bold uppercase tracking-widest text-gray-400">Staff</h3>
-        <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-6">
+        <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-7">
           {STAFF.map((person) => (
             <div key={person.name} className="text-center">
               <picture>

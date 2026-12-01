@@ -63,6 +63,9 @@ import jennyHeadshotJpg from '../assets/staff_pics/sp_port26__0000_jenny.jpg';
 import joshHeadshotWebp from '../assets/staff_pics/webp/sp_port26__0005_josh.webp';
 import joshHeadshotJpg from '../assets/staff_pics/sp_port26__0005_josh.jpg';
 
+import oliviaHeadshotWebp from '../assets/staff_pics/webp/sp_port26__0006_olivia.webp';
+import oliviaHeadshotJpg from '../assets/staff_pics/sp_port26__0006_olivia.jpg';
+
 import marshaBoardWebp from '../assets/board_pics/webp/sp_port26_0001_marsha.webp';
 import marshaBoardJpg from '../assets/board_pics/sp_port26_0001_marsha.jpg';
 
@@ -272,7 +275,7 @@ type StaffMember = {
   role: string;
   bio: string;
   initials?: string;
-  // Legacy remote image support (still used for Olivia for now)
+  // Legacy remote image support
   headshot?: string;
   // Local portrait support (preferred): WebP + JPG fallback
   headshotWebp?: string;
@@ -331,7 +334,9 @@ Based in Western North Carolina, Josh partners closely with SparkPoint’s leade
   {
     name: 'Olivia Hankey',
     role: 'Content & Communications Intern',
-    headshot: 'https://images.squarespace-cdn.com/content/v1/5e13af05d72fc96230cefbd1/72201284-5042-4368-b9b8-b64f85120734/Olivia-265.JPG?format=2500w',
+    headshotWebp: oliviaHeadshotWebp,
+    headshotJpg: oliviaHeadshotJpg,
+    initials: 'OH',
     bio: `As a dedicated and involved high school senior aspiring to pursue a career in the communications field, Olivia is gaining real-world experience through her work with SparkPoint. She supports community outreach, reporting, and story-collecting efforts across programs and events.\n\nThis internship provides Olivia with hands-on learning opportunities and insight into the world of communications and reporting. She hopes to leverage this experience to shape a future career that meaningfully contributes to community well-being and professional growth.`
   }
 ];
