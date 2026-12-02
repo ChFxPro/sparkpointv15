@@ -2,8 +2,10 @@
 // section (moved 2026-12-02 from between the band and the routes: a reason to buy,
 // placed where the buying happens): every guest on a paid ticket is an entry to win a reserved, signed space in the lot
 // where SparkPoint runs downtown festival parking, at every event it parks in 2027. Data and rules: src/data/galaParkingDrawing.ts,
-// which also holds the one switch that shows it. The sign is drawn in CSS and is
-// decorative (aria-hidden); the copy beside it carries the meaning. The rules are a
+// which also holds the one switch that shows it. Beside the copy is the prize
+// itself: the winner's mirror hang tag in 3D, turning as the page scrolls
+// (galaParkingTag/, 2026-12-02; it replaced a CSS-drawn sign). It is decorative
+// (aria-hidden); the copy carries the meaning. The rules are a
 // native <details>, so they work without JavaScript and with a keyboard.
 
 import { motion, useReducedMotion } from 'motion/react';
@@ -16,7 +18,7 @@ import {
   PARKING_RULES_ANCHOR,
   SHOW_PARKING_DRAWING,
 } from '../data/galaParkingDrawing';
-import { Sparkmark } from '../components/Sparkmark';
+import { GalaParkingTag } from './galaParkingTag/GalaParkingTag';
 
 export function GalaParkingDrawing() {
   const reduced = useReducedMotion();
@@ -34,14 +36,8 @@ export function GalaParkingDrawing() {
   return (
     <section id={PARKING_RULES_ANCHOR} className="gala-parking" aria-labelledby="parking-title">
       <div className="gala-shell gala-parking-grid">
-        <motion.div className="gala-parking-sign" aria-hidden="true" {...reveal}>
-          <span className="gala-parking-sign-p">P</span>
-          <span className="gala-parking-sign-reserved">Reserved</span>
-          <span className="gala-parking-sign-rule">
-            <Sparkmark variant="ink" size="14px" />
-          </span>
-          <span className="gala-parking-sign-name">Your name here</span>
-          <span className="gala-parking-sign-year">Festival parking · 2027</span>
+        <motion.div className="gala-parking-sign-wrap" {...reveal}>
+          <GalaParkingTag />
         </motion.div>
 
         <motion.div className="gala-parking-copy" {...reveal}>

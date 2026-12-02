@@ -1377,14 +1377,143 @@ html.reduce-motion .gala-trailer-more {
   margin-bottom: 4px;
 }
 
+/* The pager under the trips shows on phones only. */
+.gala-trips-pager {
+  display: none;
+}
+
+/* Phones: the eight trips swipe side by side, one card at a time with the next
+   one peeking in, so the section is one card tall instead of eight
+   (Jeff, 2026-12-02). The row bleeds to the screen's edges; the pager below
+   steps through it and says which trip is showing. */
 @media (max-width: 760px) {
   .gala-trips:has(.gala-trip.is-compact) {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 30px;
+    position: relative;
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    grid-auto-columns: min(84%, 420px);
+    gap: 14px;
+    align-items: start;
+    margin-inline: calc(50% - 50vw);
+    /* Room for the boarding card's brass outline, which sits outside it. */
+    padding: 10px calc(50vw - 50%) 12px;
+    scroll-padding-inline: calc(50vw - 50%);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .gala-trips:has(.gala-trip.is-compact)::-webkit-scrollbar {
+    display: none;
+  }
+
+  .gala-trips:has(.gala-trip.is-compact) > .gala-trip {
+    scroll-snap-align: start;
   }
 
   .gala-trip.is-compact .gala-trip-body {
-    padding: 16px 20px 22px;
+    padding: 16px 18px 20px;
+  }
+
+  /* The photo already has its own Play film button; on a phone the second,
+     larger one only adds height. */
+  .gala-trip.is-compact .gala-trip-watch {
+    display: none;
+  }
+
+  .gala-trips:has(.gala-trip.is-compact) + .gala-trips-pager {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas:
+      'prev dots next'
+      'prev count next';
+    align-items: center;
+    gap: 6px 12px;
+    margin-top: 14px;
+  }
+
+  .gala-trips-pager-step {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    color: var(--gala-brass-light);
+    background: transparent;
+    border: 1px solid rgba(217, 181, 106, 0.5);
+    border-radius: 50%;
+    cursor: pointer;
+  }
+
+  .gala-trips-pager-step:first-child {
+    grid-area: prev;
+  }
+
+  .gala-trips-pager-step:last-child {
+    grid-area: next;
+  }
+
+  .gala-trips-pager-step:disabled {
+    opacity: 0.3;
+    cursor: default;
+  }
+
+  .gala-trips-pager-dots {
+    grid-area: dots;
+    display: flex;
+    justify-content: center;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* 24px targets around 8px dots; the current trip's dot stretches into a bar. */
+  .gala-trips-pager-dots button {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+  }
+
+  .gala-trips-pager-dots button::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 4px;
+    background: rgba(217, 181, 106, 0.4);
+    transition: width 0.25s ease, background-color 0.25s ease;
+  }
+
+  .gala-trips-pager-dots button[aria-current='true']::before {
+    width: 20px;
+    background: var(--gala-brass);
+  }
+
+  .gala-trips-pager-count {
+    grid-area: count;
+    margin: 0;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-align: center;
+    text-transform: uppercase;
+    color: rgba(247, 241, 229, 0.7);
+  }
+
+  .gala-trips-pager-count span {
+    color: var(--gala-brass-light);
+  }
+}
+
+@media (max-width: 760px) and (prefers-reduced-motion: reduce) {
+  .gala-trips-pager-dots button::before {
+    transition: none;
   }
 }
 
@@ -6758,8 +6887,8 @@ html.reduce-motion .gala-lastdec-print {
 }
 
 /* 1c — The parking drawing (GalaParkingDrawing.tsx): an ivory band between the
-   night of the evening and the routes. The sign is a Deco parking sign drawn in
-   CSS (decorative); the copy beside it carries the meaning. */
+   night of the evening and the closing tickets. Beside the copy, the prize hang
+   tag in 3D (decorative); the copy carries the meaning. */
 .gala-parking {
   padding: 96px 0;
   color: var(--gala-ink);
@@ -6773,82 +6902,49 @@ html.reduce-motion .gala-lastdec-print {
   gap: 64px;
 }
 
-.gala-parking-sign {
+/* The prize itself: the winner's two-sided mirror hang tag, in 3D
+   (galaParkingTag/). A still of its front shows until three.js is ready. */
+.gala-parking-sign-wrap {
+  justify-self: center;
+  width: 100%;
+  max-width: 300px;
+}
+
+.gala-parking-tag {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  padding: 34px 24px 30px;
-  color: var(--gala-ivory);
-  text-align: center;
-  background:
-    radial-gradient(ellipse at 50% 0%, rgba(241, 217, 160, 0.14), transparent 60%),
-    var(--gala-midnight-2);
-  /* The kit's double hairline, brass at 50% and 28%. */
-  outline: 1px solid rgba(217, 181, 106, 0.5);
-  outline-offset: -10px;
-  box-shadow:
-    inset 0 0 0 16px var(--gala-midnight-2),
-    inset 0 0 0 17px rgba(217, 181, 106, 0.28),
-    0 24px 50px rgba(11, 19, 34, 0.22);
-  transform: rotate(-2deg);
+  width: 100%;
+  aspect-ratio: 300 / 560;
 }
 
-.gala-parking-sign-p {
-  display: grid;
-  place-items: center;
-  width: 92px;
-  height: 92px;
-  border: 2px solid var(--gala-brass);
-  font-family: var(--gala-display);
-  font-size: 4rem;
-  font-weight: 700;
-  line-height: 1;
-  color: var(--gala-brass-light);
-  padding-top: 8px;
+.gala-parking-tag-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.5s ease;
 }
 
-.gala-parking-sign-reserved {
-  margin-top: 6px;
-  font-family: var(--gala-display);
-  font-size: 1.5rem;
-  font-weight: 600;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  padding-left: 0.3em;
+.gala-parking-tag-still {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 63%;
+  transform: translate(-50%, -50%) rotate(-3deg);
+  border-radius: 7% / 3.5%;
+  /* The mirror hole, punched where the print file has it. */
+  -webkit-mask: radial-gradient(17.6% 8.8% at 50% 15.6%, transparent 97%, #000 100%);
+  mask: radial-gradient(17.6% 8.8% at 50% 15.6%, transparent 97%, #000 100%);
+  box-shadow: 0 24px 50px rgba(11, 19, 34, 0.22);
+  transition: opacity 0.5s ease;
 }
 
-.gala-parking-sign-rule {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  width: 80%;
-  color: var(--gala-brass);
+.gala-parking-tag.is-live .gala-parking-tag-canvas {
+  opacity: 1;
 }
 
-.gala-parking-sign-rule::before,
-.gala-parking-sign-rule::after {
-  content: '';
-  flex: 1;
-  height: 1px;
-  background: rgba(217, 181, 106, 0.6);
-}
-
-.gala-parking-sign-name {
-  font-family: var(--gala-display);
-  font-size: 1.05rem;
-  font-style: italic;
-  font-weight: 300;
-  color: var(--gala-brass-light);
-}
-
-.gala-parking-sign-year {
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: rgba(247, 241, 229, 0.72);
+.gala-parking-tag.is-live .gala-parking-tag-still {
+  opacity: 0;
 }
 
 .gala-parking-copy {
@@ -6989,8 +7085,7 @@ html.reduce-motion .gala-lastdec-print {
     gap: 44px;
   }
 
-  .gala-parking-sign {
-    width: min(100%, 280px);
-    margin-inline: auto;
+  .gala-parking-sign-wrap {
+    max-width: 240px;
   }
 }

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
-import { Pause, Play } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
 import { Link } from 'react-router';
 import { Sparkmark } from '../components/Sparkmark';
 import { markReturn, type JoinMeReturn } from './galaJoinMe/returnTo';
@@ -523,7 +523,10 @@ export function GalaTrips() {
       let bestDistance = Infinity;
       inBand.forEach((el) => {
         const rect = el.getBoundingClientRect();
-        const distance = Math.abs(rect.top + rect.height / 2 - mid);
+        // Across as well as down: on phones the cards sit side by side in a
+        // swipeable row, so the one in view (not the peeking next one) boards.
+        const distance =
+          Math.abs(rect.top + rect.height / 2 - mid) + Math.abs(rect.left + rect.width / 2 - window.innerWidth / 2);
         if (distance < bestDistance) {
           bestDistance = distance;
           best = el;
@@ -566,6 +569,26 @@ export function GalaTrips() {
 
   const boardingId = env.hover ? hovered : hovered ?? centred;
 
+  // The phone carousel: which card is in view, and stepping to another.
+  const rail = useRef<HTMLOListElement>(null);
+  const [slide, setSlide] = useState(0);
+  const onRailScroll = useCallback(() => {
+    const el = rail.current;
+    const first = el?.firstElementChild as HTMLElement | null;
+    if (!el || !first || el.scrollWidth <= el.clientWidth) return;
+    const step = first.offsetWidth + parseFloat(getComputedStyle(el).columnGap || '0');
+    setSlide(Math.max(0, Math.min(GALA_TRIPS_IN_ORDER.length - 1, Math.round(el.scrollLeft / step))));
+  }, []);
+  const goTo = useCallback(
+    (index: number) => {
+      const el = rail.current;
+      const card = el?.children[index] as HTMLElement | undefined;
+      if (!el || !card) return;
+      el.scrollTo({ left: card.offsetLeft - parseFloat(getComputedStyle(el).paddingLeft || '0'), behavior: env.motion ? 'smooth' : 'auto' });
+    },
+    [env.motion]
+  );
+
   const onBoard = useCallback((id: string | null) => setHovered(id), []);
   const onTogglePause = useCallback(() => setPaused((p) => !p), []);
   // The film floats out of the card's photo (from either button), then the
@@ -590,7 +613,7 @@ export function GalaTrips() {
 
   return (
     <>
-      <ol className={`gala-trips${env.motion && env.data ? '' : ' is-still'}`}>
+      <ol ref={rail} className={`gala-trips${env.motion && env.data ? '' : ' is-still'}`} onScroll={onRailScroll}>
         {GALA_TRIPS_IN_ORDER.map((trip) => (
           <TripCard
             key={trip.id}
@@ -607,6 +630,37 @@ export function GalaTrips() {
           />
         ))}
       </ol>
+      {/* Phones only (CSS): the trips swipe side by side, one at a time, so the
+          section is one card tall instead of eight (Jeff, 2026-12-02). */}
+      <nav className="gala-trips-pager" aria-label="Browse the trips">
+        <button type="button" className="gala-trips-pager-step" onClick={() => goTo(slide - 1)} disabled={slide === 0} aria-label="Previous trip">
+          <ChevronLeft aria-hidden="true" size={18} />
+        </button>
+        <ol className="gala-trips-pager-dots">
+          {GALA_TRIPS_IN_ORDER.map((trip, index) => (
+            <li key={trip.id}>
+              <button
+                type="button"
+                onClick={() => goTo(index)}
+                aria-label={`Trip ${index + 1} of ${GALA_TRIPS_IN_ORDER.length}: ${trip.name}`}
+                aria-current={index === slide ? 'true' : undefined}
+              />
+            </li>
+          ))}
+        </ol>
+        <p className="gala-trips-pager-count" aria-live="polite">
+          <span>{GALA_TRIPS_IN_ORDER[slide]?.name}</span> {slide + 1} / {GALA_TRIPS_IN_ORDER.length}
+        </p>
+        <button
+          type="button"
+          className="gala-trips-pager-step"
+          onClick={() => goTo(slide + 1)}
+          disabled={slide === GALA_TRIPS_IN_ORDER.length - 1}
+          aria-label="Next trip"
+        >
+          <ChevronRight aria-hidden="true" size={18} />
+        </button>
+      </nav>
       {film && Player ? <Player trip={film} onClose={onCloseFilm} /> : null}
     </>
   );
