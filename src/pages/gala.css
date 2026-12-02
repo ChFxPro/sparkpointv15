@@ -1305,6 +1305,89 @@ html.reduce-motion .gala-trailer-more {
   grid-row: 2;
 }
 
+/* Compact cards (Jeff, 2026-12-02): all eight trips as one even grid, two
+   across on computers and one on phones, photo on top in a 16:9 frame, the
+   highlights folded behind "What's included". Same motion, film and stamp. */
+.gala-trips:has(.gala-trip.is-compact) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px 30px;
+  margin-top: 40px;
+}
+
+.gala-trip.is-compact .gala-trip-art {
+  aspect-ratio: 16 / 9;
+}
+
+.gala-trip.is-compact .gala-trip-body {
+  padding: 18px 26px 24px;
+}
+
+.gala-trip.is-compact .gala-trip-fare-price {
+  font-size: 1.55rem;
+}
+
+.gala-trip-details {
+  margin-top: 16px;
+  border-top: 1px solid rgba(140, 120, 80, 0.3);
+}
+
+.gala-trip-details > summary.gala-trip-included-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  padding: 12px 0 2px;
+  border-top: 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+.gala-trip-details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.gala-trip-details > summary:hover {
+  color: #8e2a5c;
+}
+
+.gala-trip-details > summary:focus-visible {
+  outline: 2px solid #8e2a5c;
+  outline-offset: 3px;
+}
+
+/* A small Deco chevron that turns when the list opens. */
+.gala-trip-details-caret {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  rotate: 45deg;
+  translate: 0 -2px;
+  transition: rotate 200ms ease, translate 200ms ease;
+}
+
+.gala-trip-details[open] .gala-trip-details-caret {
+  rotate: 225deg;
+  translate: 0 2px;
+}
+
+.gala-trip-details .gala-trip-included {
+  margin-bottom: 4px;
+}
+
+@media (max-width: 760px) {
+  .gala-trips:has(.gala-trip.is-compact) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+  }
+
+  .gala-trip.is-compact .gala-trip-body {
+    padding: 16px 20px 22px;
+  }
+}
+
 /* Boarding: the card that's hovered, focused, or (on touch) nearest the middle. */
 .gala-trip.is-boarding {
   outline-color: var(--gala-brass);
@@ -2148,6 +2231,56 @@ html.reduce-motion .gala-trailer-more {
 
   .gala-amfund-facts div:nth-child(odd) {
     padding-right: 12px;
+  }
+}
+
+/* The slim partner line (2026-12-02): logo beside two lines of copy. */
+.gala-amfund.is-slim {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  margin-top: 48px;
+  padding: 28px 36px;
+}
+
+.gala-amfund.is-slim .gala-amfund-logo {
+  flex: none;
+  margin: 0;
+}
+
+.gala-amfund.is-slim .gala-amfund-logo img {
+  width: 170px;
+}
+
+.gala-amfund.is-slim .gala-amfund-intro h3 {
+  margin: 6px 0 8px;
+  font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+}
+
+.gala-amfund.is-slim .gala-amfund-intro p:not(.gala-label) {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.gala-amfund.is-slim .gala-amfund-intro a {
+  color: var(--gala-brass-light);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+
+@media (max-width: 700px) {
+  .gala-amfund.is-slim {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 24px 22px;
+  }
+
+  .gala-amfund.is-slim .gala-amfund-logo img {
+    width: 150px;
   }
 }
 
@@ -3276,6 +3409,7 @@ html.reduce-motion .gala-film-bar {
 
 .gala-faq-item {
   border-bottom: 1px solid rgba(169, 133, 62, 0.4);
+  scroll-margin-top: 140px;
 }
 
 .gala-faq-item summary {
@@ -6742,6 +6876,47 @@ html.reduce-motion .gala-lastdec-print {
 .gala-parking-copy p strong {
   color: var(--gala-midnight);
   font-weight: 600;
+}
+
+/* Sarah's headline line: a touch larger, the first thing read under the title. */
+.gala-parking-copy p.gala-parking-lede {
+  color: var(--gala-midnight);
+  font-size: 1.18rem;
+  line-height: 1.55;
+}
+
+/* Hero (2026-12-02): the ticket button sits right under the facts, and what the
+   evening holds follows it. */
+.gala-hero-facts + .gala-actions {
+  margin-top: 28px;
+}
+
+.gala-actions + .gala-evening {
+  margin-top: 36px;
+}
+
+/* A little tighter above the button, so it clears the first screen on a laptop. */
+@media (min-width: 900px) {
+  .gala-hero-copy .gala-hero-tagline {
+    margin-top: 30px;
+  }
+
+  .gala-hero-copy .gala-hero-lede {
+    max-width: 620px;
+  }
+
+  .gala-hero-copy {
+    max-width: 880px;
+  }
+
+  .gala-hero-copy .gala-hero-host {
+    max-width: 780px;
+  }
+
+  .gala-hero-copy .gala-hero-facts {
+    gap: 12px 24px;
+    margin-top: 24px;
+  }
 }
 
 .gala-parking-copy .gala-actions {

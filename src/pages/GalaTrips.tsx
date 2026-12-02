@@ -356,7 +356,9 @@ function TripCard({ trip, boarding, near, videoAllowed, paused, onTogglePause, o
   return (
     <li
       ref={(el) => register(trip.id, el)}
-      className={`gala-trip ${trip.featured ? 'is-featured' : 'is-tall'}${boarding ? ' is-boarding' : ''}`}
+      // One compact card for all eight (Jeff, 2026-12-02: the page was getting busy);
+      // the featured five keep their place first and their stage flag.
+      className={`gala-trip is-compact${trip.featured ? ' is-on-stage' : ''}${boarding ? ' is-boarding' : ''}`}
       id={tripAnchor(trip)}
       data-trip={trip.id}
       aria-labelledby={headingId}
@@ -414,12 +416,19 @@ function TripCard({ trip, boarding, near, videoAllowed, paused, onTogglePause, o
           </span>
         </p>
         <p className="gala-trip-summary">{trip.summary}</p>
-        <h4 className="gala-trip-included-title">Highlights</h4>
-        <ul className="gala-trip-included">
-          {trip.included.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
+        {/* The highlights fold behind a native toggle, so the cards stay short and
+            the list still works without JavaScript and for search. */}
+        <details className="gala-trip-details">
+          <summary className="gala-trip-included-title">
+            What’s included
+            <span className="gala-trip-details-caret" aria-hidden="true" />
+          </summary>
+          <ul className="gala-trip-included">
+            {trip.included.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </details>
         <div className="gala-trip-actions">
           {film ? (
             <button

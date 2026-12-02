@@ -1,5 +1,6 @@
-// The parking drawing band (#parking-drawing), between the evening (GalaBand) and the
-// routes: every paid ticket is an entry to win a reserved, signed space in the lot
+// The parking drawing band (#parking-drawing), just before the closing ticket
+// section (moved 2026-12-02 from between the band and the routes: a reason to buy,
+// placed where the buying happens): every guest on a paid ticket is an entry to win a reserved, signed space in the lot
 // where SparkPoint runs downtown festival parking, at every event it parks in 2027. Data and rules: src/data/galaParkingDrawing.ts,
 // which also holds the one switch that shows it. The sign is drawn in CSS and is
 // decorative (aria-hidden); the copy beside it carries the meaning. The rules are a
@@ -9,6 +10,7 @@ import { motion, useReducedMotion } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
 import { GALA_TICKETS_URL, GALA_TICKET_PRICE } from '../data/events';
 import {
+  PARKING_EVENTS_LIST,
   PARKING_LOT,
   PARKING_RULES,
   PARKING_RULES_ANCHOR,
@@ -46,16 +48,18 @@ export function GalaParkingDrawing() {
           <h2 id="parking-title">
             A year of parking, <em>on us.</em>
           </h2>
-          <p>
-            Every paid Gala ticket enters you in a drawing for your own reserved parking space,
-            with your name on the sign, in the {PARKING_LOT.short} lot at every downtown festival
-            SparkPoint runs parking for in 2027: White Squirrel, July 4th, HalloweenFest, the
-            Christmas Parade and more. We’ll draw the winner on stage on December 11, and you don’t need to be
-            there to win.
+          {/* Sarah's line from the Dec 1 email, then the details the team asked for. */}
+          <p className="gala-parking-lede">
+            <strong>Every Gala guest is automatically entered</strong> to win a free, prime parking
+            spot for every major downtown Brevard event in 2027!
           </p>
           <p>
-            <strong>Already have your ticket? You’re already in:</strong> one entry for every
-            ticket.
+            Your own reserved space, with your name on the sign, in the {PARKING_LOT.short} lot
+            (thanks to {PARKING_LOT.owner}) at the {PARKING_EVENTS_LIST}. Santa draws the winner on
+            stage on December 11, and you must be there to win.
+          </p>
+          <p>
+            <strong>Already have your ticket? You’re in.</strong> Just check in at the door.
           </p>
           {GALA_TICKETS_URL ? (
             <div className="gala-actions">

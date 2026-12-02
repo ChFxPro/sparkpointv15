@@ -8,11 +8,11 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { GALA_TICKETS_URL } from '../data/events';
 
-// `from` is where a section starts lighting: the trips start at the route map,
-// whose trailer opens them.
+// `from` is where a section starts lighting: the trips start at the trailer,
+// which opens them (the route map now sits inside #trips).
 const SECTIONS = [
   { id: 'music', label: 'The evening' },
-  { id: 'trips', label: 'The trips', from: 'routes' },
+  { id: 'trips', label: 'The trips', from: 'trailer' },
   { id: 'passport', label: 'How it works' },
   { id: 'faq', label: 'Questions' },
   { id: 'getting-there', label: 'Getting there' },

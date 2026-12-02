@@ -405,8 +405,12 @@ function Desk({
   );
 }
 
-export function GalaPostcardJourney({ children }: { children?: ReactNode }) {
-  const { motion: animate } = useTripLoungeEnv();
+export function GalaPostcardJourney({ children, still = false }: { children?: ReactNode; still?: boolean }) {
+  // `still` (Jeff, 2026-12-02: "really distill this section, it's a bit much")
+  // shows the written card on its own, as under reduced motion, with no scroll
+  // story. The desk journey stays here, unused, in case it comes back.
+  const { motion: motionAllowed } = useTripLoungeEnv();
+  const animate = motionAllowed && !still;
   const track = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const sceneRef = useRef<HTMLDivElement>(null);
