@@ -382,11 +382,15 @@ function TripCard({ trip, boarding, near, videoAllowed, paused, onTogglePause, o
         aria-controls={panelId}
         onClick={() => onToggleOpen(trip.id)}
       >
-        {trip.image ? (
-          <img className="gala-trip-row-thumb" src={tripImageSrc(trip.image.file, 800)} alt="" loading="lazy" decoding="async" />
-        ) : (
-          <span className="gala-trip-row-thumb" aria-hidden="true" />
-        )}
+        {/* The trip's own ink stamp, not its photo: the photos are CC-licensed and
+            their credits sit in the card, which stays closed until opened. */}
+        <img
+          className="gala-trip-row-thumb"
+          src={`${import.meta.env.BASE_URL}assets/events/gala/stamps/${trip.id}.webp`}
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
         <span className="gala-trip-row-text">
           <span className="gala-trip-row-label">
             {trip.connection} · {trip.name}

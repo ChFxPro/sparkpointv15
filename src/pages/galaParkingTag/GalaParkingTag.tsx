@@ -6,6 +6,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { useReducedMotion } from 'motion/react';
+import { useAccessibility } from '../../context/AccessibilityContext';
 import type { TagHandle } from './scene';
 
 const base = `${import.meta.env.BASE_URL}assets/events/gala/parking-tag/`;
@@ -14,7 +15,10 @@ const TEXTURES = { front: `${base}tag-front.webp`, back: `${base}tag-back.webp` 
 export function GalaParkingTag() {
   const wrap = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
-  const reduceMotion = useReducedMotion() ?? false;
+  // Still under the OS setting or the site's own reduce-motion toggle.
+  const systemReduced = useReducedMotion();
+  const { motionPreference } = useAccessibility();
+  const reduceMotion = Boolean(systemReduced) || motionPreference === 'reduce';
   const [live, setLive] = useState(false);
 
   useEffect(() => {

@@ -1434,8 +1434,8 @@ html.reduce-motion .gala-trailer-more {
     display: block;
     width: 72px;
     height: 64px;
-    object-fit: cover;
-    background: var(--gala-midnight-2);
+    object-fit: contain;
+    transform: rotate(-4deg);
   }
 
   .gala-trip-row-text {
