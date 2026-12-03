@@ -1,6 +1,6 @@
-// The parking drawing band (#parking-drawing), just before the closing ticket
-// section (moved 2026-12-02 from between the band and the routes: a reason to buy,
-// placed where the buying happens): every guest on a paid ticket is an entry to win a reserved, signed space in the lot
+// The parking drawing band (#parking-drawing), between the passport and the FAQ
+// (Jeff, 2026-12-03; it sat before the closing tickets on 2026-12-02, and between
+// the band and the routes before that): every guest on a paid ticket is an entry to win a reserved, signed space in the lot
 // where SparkPoint runs downtown festival parking, at every event it parks in 2027. Data and rules: src/data/galaParkingDrawing.ts,
 // which also holds the one switch that shows it. Beside the copy is the prize
 // itself: the winner's mirror hang tag in 3D, turning as the page scrolls

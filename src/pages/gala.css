@@ -7089,3 +7089,21 @@ html.reduce-motion .gala-lastdec-print {
     max-width: 240px;
   }
 }
+
+/* The parking band and the FAQ are both ivory (parking moved above the FAQ,
+   Jeff 2026-12-03), so a brass double hairline marks where one ends. */
+.gala-parking + .gala-faq {
+  position: relative;
+}
+
+.gala-parking + .gala-faq::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(100% - 48px, 1180px);
+  height: 5px;
+  transform: translateX(-50%);
+  border-top: 1px solid rgba(217, 181, 106, 0.55);
+  border-bottom: 1px solid rgba(217, 181, 106, 0.3);
+}

@@ -514,6 +514,10 @@ export default function GalaPage() {
         </div>
       </section>
 
+      {/* The parking drawing (GalaParkingDrawing.tsx), off until Jeff approves:
+          right after the passport and just above the FAQ (Jeff, 2026-12-03). */}
+      <GalaParkingDrawing />
+
       {/* 4b — Questions, answered (GalaFaq.tsx) */}
       <GalaFaq />
 
@@ -613,10 +617,6 @@ export default function GalaPage() {
         </div>
       </section>
       ) : null}
-
-      {/* The parking drawing (GalaParkingDrawing.tsx), off until Jeff approves: just
-          before the closing tickets, as a reason to buy (moved here 2026-12-02). */}
-      <GalaParkingDrawing />
 
       {/* 8 — Boarding pass */}
       <section className="gala-close" aria-labelledby="close-title">
