@@ -8,7 +8,7 @@
 // - Who sends the tax acknowledgment. Say only that part of the price is a
 //   tax-deductible gift until Jeff confirms who issues it.
 // Local taxes and fees (hotel, tourist, port) aren't in the prices: say so, but
-// not when or how much, and keep "by credit card" until checks are confirmed.
+// not when or how much. Checks are accepted as well as cards (Jeff, 2026-12-03).
 // Native <details> so every answer works without JavaScript and with a keyboard.
 
 import { motion, useReducedMotion } from 'motion/react';
@@ -80,7 +80,7 @@ const FAQS: Faq[] = [
   },
   {
     q: 'When and how do I pay?',
-    a: 'In full, at the Gala or by the following week at the latest. Payment is by credit card, and you can split it across more than one card.',
+    a: 'In full, at the Gala or by the following week at the latest. You can pay by credit card or check, and a card payment can be split across more than one card.',
   },
   {
     q: 'What isn’t included?',
