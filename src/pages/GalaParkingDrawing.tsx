@@ -1,20 +1,24 @@
-// The parking drawing band (#parking-drawing), between the evening (GalaBand) and the
-// routes: every paid ticket is an entry to win a reserved, signed space in the lot
+// The parking drawing band (#parking-drawing), between the passport and the FAQ
+// (Jeff, 2026-12-03; it sat before the closing tickets on 2026-12-02, and between
+// the band and the routes before that): every guest on a paid ticket is an entry to win a reserved, signed space in the lot
 // where SparkPoint runs downtown festival parking, at every event it parks in 2027. Data and rules: src/data/galaParkingDrawing.ts,
-// which also holds the one switch that shows it. The sign is drawn in CSS and is
-// decorative (aria-hidden); the copy beside it carries the meaning. The rules are a
+// which also holds the one switch that shows it. Beside the copy is the prize
+// itself: the winner's mirror hang tag in 3D, turning as the page scrolls
+// (galaParkingTag/, 2026-12-02; it replaced a CSS-drawn sign). It is decorative
+// (aria-hidden); the copy carries the meaning. The rules are a
 // native <details>, so they work without JavaScript and with a keyboard.
 
 import { motion, useReducedMotion } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
 import { GALA_TICKETS_URL, GALA_TICKET_PRICE } from '../data/events';
 import {
+  PARKING_EVENTS_LIST,
   PARKING_LOT,
   PARKING_RULES,
   PARKING_RULES_ANCHOR,
   SHOW_PARKING_DRAWING,
 } from '../data/galaParkingDrawing';
-import { Sparkmark } from '../components/Sparkmark';
+import { GalaParkingTag } from './galaParkingTag/GalaParkingTag';
 
 export function GalaParkingDrawing() {
   const reduced = useReducedMotion();
@@ -32,30 +36,26 @@ export function GalaParkingDrawing() {
   return (
     <section id={PARKING_RULES_ANCHOR} className="gala-parking" aria-labelledby="parking-title">
       <div className="gala-shell gala-parking-grid">
-        <motion.div className="gala-parking-sign" aria-hidden="true" {...reveal}>
-          <span className="gala-parking-sign-p">P</span>
-          <span className="gala-parking-sign-reserved">Reserved</span>
-          <span className="gala-parking-sign-rule">
-            <Sparkmark variant="ink" size="14px" />
-          </span>
-          <span className="gala-parking-sign-name">Your name here</span>
-          <span className="gala-parking-sign-year">Festival parking · 2027</span>
+        <motion.div className="gala-parking-sign-wrap" {...reveal}>
+          <GalaParkingTag />
         </motion.div>
 
         <motion.div className="gala-parking-copy" {...reveal}>
           <h2 id="parking-title">
             A year of parking, <em>on us.</em>
           </h2>
-          <p>
-            Every paid Gala ticket enters you in a drawing for your own reserved parking space,
-            with your name on the sign, in the {PARKING_LOT.short} lot at every downtown festival
-            SparkPoint runs parking for in 2027: White Squirrel, July 4th, HalloweenFest, the
-            Christmas Parade and more. We’ll draw the winner on stage on December 11, and you don’t need to be
-            there to win.
+          {/* Sarah's line from the Dec 1 email, then the details the team asked for. */}
+          <p className="gala-parking-lede">
+            <strong>Every Gala guest is automatically entered</strong> to win a free, prime parking
+            spot for every major downtown Brevard event in 2027!
           </p>
           <p>
-            <strong>Already have your ticket? You’re already in:</strong> one entry for every
-            ticket.
+            Your own reserved space, with your name on the sign, in the {PARKING_LOT.short} lot
+            (thanks to {PARKING_LOT.owner}) at the {PARKING_EVENTS_LIST}. Santa draws the winner on
+            stage on December 11, and you must be there to win.
+          </p>
+          <p>
+            <strong>Already have your ticket? You’re in.</strong> Just check in at the door.
           </p>
           {GALA_TICKETS_URL ? (
             <div className="gala-actions">

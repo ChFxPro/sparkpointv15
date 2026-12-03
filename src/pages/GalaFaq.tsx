@@ -11,11 +11,15 @@
 // not when or how much. Checks are accepted as well as cards (Jeff, 2026-12-03).
 // Native <details> so every answer works without JavaScript and with a keyboard.
 
+import { useEffect } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { GALA_TRIP_COUNT_WORD } from '../data/galaTrips';
-import { PARKING_LOT, PARKING_RULES_ANCHOR, SHOW_PARKING_DRAWING } from '../data/galaParkingDrawing';
+import { AMFUND_URL } from './GalaTravelPartner';
+import { PARKING_EVENTS_LIST, PARKING_LOT, PARKING_RULES_ANCHOR, SHOW_PARKING_DRAWING } from '../data/galaParkingDrawing';
 
 interface Faq {
+  /** An anchor for links from elsewhere on the page; opening it opens the answer. */
+  id?: string;
   q: string;
   a: string;
   links?: { label: string; href: string }[];
@@ -48,7 +52,7 @@ const FAQS: Faq[] = [
     ? [
         {
           q: 'What’s the parking drawing?',
-          a: `Every paid ticket is one entry to win a reserved parking space, signed in your name, in the ${PARKING_LOT.short} lot at every downtown festival SparkPoint runs parking for in 2027. We draw on stage at the Gala, and you don’t need to be there to win. It’s separate from the trips.`,
+          a: `Every guest attending on a paid ticket is entered automatically to win a reserved parking space, signed in your name, in the ${PARKING_LOT.short} lot (thanks to ${PARKING_LOT.owner}) at every major downtown Brevard event SparkPoint runs parking for in 2027: the ${PARKING_EVENTS_LIST}. Santa draws on stage at the Gala, and you must be there to win. It’s separate from the trips.`,
           links: [{ label: 'Official rules', href: `#${PARKING_RULES_ANCHOR}` }],
         },
       ]
@@ -77,6 +81,15 @@ const FAQS: Faq[] = [
   {
     q: 'How do I choose a trip?',
     a: `At the Gala. Five trips are presented on stage and three more are offered at your table, ${GALA_TRIP_COUNT_WORD} in all. Every trip is available to every guest at a set price, and more than one guest can choose the same trip, so no one misses out.`,
+  },
+  // AmFund's story, figures and promises, moved here from the partner panel under
+  // the trips (2026-12-02). Facts from amfund.org, read 2026-11-12 (see
+  // GalaTravelPartner.tsx); no staff names, prices or SparkPoint's share.
+  {
+    id: 'faq-travel-partner',
+    q: 'Who arranges the travel?',
+    a: 'AmFund, the American Fundraising Foundation: a national 501(c)(3), founded in 1999, that turns travel into support for community causes and has raised more than $70 million for nonprofits. Its in-house travel specialists help you choose your dates, handle the booking and are on call while you’re away, and its team hosts the travel table at the Gala. SparkPoint pays nothing up front to offer the trips, and every trip chosen supports the Resilience Hub.',
+    links: [{ label: 'More about AmFund', href: AMFUND_URL }],
   },
   {
     q: 'When and how do I pay?',
@@ -124,6 +137,19 @@ const FAQS: Faq[] = [
 const HALF = Math.ceil(FAQS.length / 2);
 
 export function GalaFaq() {
+  // A link to an answer (#faq-travel-partner) opens it.
+  useEffect(() => {
+    const openFromHash = () => {
+      const id = window.location.hash.slice(1);
+      if (!id.startsWith('faq-')) return;
+      const item = document.getElementById(id);
+      if (item instanceof HTMLDetailsElement) item.open = true;
+    };
+    openFromHash();
+    window.addEventListener('hashchange', openFromHash);
+    return () => window.removeEventListener('hashchange', openFromHash);
+  }, []);
+
   // Same reveal as the rest of the page; still under reduced motion.
   const reveal = useReducedMotion()
     ? {}
@@ -147,7 +173,7 @@ export function GalaFaq() {
           {[FAQS.slice(0, HALF), FAQS.slice(HALF)].map((column, index) => (
             <div key={index} className="gala-faq-column">
               {column.map((item) => (
-                <details key={item.q} className="gala-faq-item">
+                <details key={item.q} id={item.id} className="gala-faq-item">
                   <summary>
                     <span>{item.q}</span>
                     <span className="gala-faq-mark" aria-hidden="true" />

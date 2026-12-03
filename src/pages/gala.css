@@ -1305,6 +1305,209 @@ html.reduce-motion .gala-trailer-more {
   grid-row: 2;
 }
 
+/* Compact cards (Jeff, 2026-12-02): all eight trips as one even grid, two
+   across on computers and one on phones, photo on top in a 16:9 frame, the
+   highlights folded behind "What's included". Same motion, film and stamp. */
+.gala-trips:has(.gala-trip.is-compact) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px 30px;
+  margin-top: 40px;
+}
+
+.gala-trip.is-compact .gala-trip-art {
+  aspect-ratio: 16 / 9;
+}
+
+.gala-trip.is-compact .gala-trip-body {
+  padding: 18px 26px 24px;
+}
+
+.gala-trip.is-compact .gala-trip-fare-price {
+  font-size: 1.55rem;
+}
+
+.gala-trip-details {
+  margin-top: 16px;
+  border-top: 1px solid rgba(140, 120, 80, 0.3);
+}
+
+.gala-trip-details > summary.gala-trip-included-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  padding: 12px 0 2px;
+  border-top: 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+.gala-trip-details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.gala-trip-details > summary:hover {
+  color: #8e2a5c;
+}
+
+.gala-trip-details > summary:focus-visible {
+  outline: 2px solid #8e2a5c;
+  outline-offset: 3px;
+}
+
+/* A small Deco chevron that turns when the list opens. */
+.gala-trip-details-caret {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  rotate: 45deg;
+  translate: 0 -2px;
+  transition: rotate 200ms ease, translate 200ms ease;
+}
+
+.gala-trip-details[open] .gala-trip-details-caret {
+  rotate: 225deg;
+  translate: 0 2px;
+}
+
+.gala-trip-details .gala-trip-included {
+  margin-bottom: 4px;
+}
+
+/* The trip row (phones only) and the panel holding the full card. On wider
+   screens the panel adds no box of its own, so the card lays out as before. */
+.gala-trip-row {
+  display: none;
+}
+
+.gala-trip-panel {
+  display: contents;
+}
+
+/* Phones: the eight trips are a departures board, one even row each (photo,
+   connection, title, nights and fare). Tapping a row opens its full card
+   beneath it, one at a time (Jeff, 2026-12-03: the side swipe felt clunky). */
+@media (max-width: 760px) {
+  .gala-trips:has(.gala-trip.is-compact) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .gala-trip.is-compact .gala-trip-body {
+    padding: 16px 18px 20px;
+  }
+
+  /* The photo already has its own Play film button. */
+  .gala-trip.is-compact .gala-trip-watch {
+    display: none;
+  }
+
+  .gala-trip.is-compact {
+    /* Clear of the sticky header and section bar when a row scrolls to the top. */
+    scroll-margin-top: 140px;
+  }
+
+  .gala-trip.is-compact .gala-trip-row {
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1fr) 20px;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    min-height: 84px;
+    padding: 10px 14px 10px 10px;
+    font: inherit;
+    color: var(--gala-ink);
+    text-align: left;
+    background: var(--gala-ivory);
+    border: 0;
+    cursor: pointer;
+  }
+
+  .gala-trip.is-compact.is-open .gala-trip-row {
+    border-bottom: 1px solid rgba(217, 181, 106, 0.45);
+  }
+
+  .gala-trip-row-thumb {
+    display: block;
+    width: 72px;
+    height: 64px;
+    object-fit: contain;
+    transform: rotate(-4deg);
+  }
+
+  .gala-trip-row-text {
+    display: grid;
+    gap: 3px;
+    min-width: 0;
+  }
+
+  .gala-trip-row-label {
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #8e2a5c;
+  }
+
+  .gala-trip-row-title {
+    font-size: 1.02rem;
+    font-weight: 600;
+    line-height: 1.2;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .gala-trip-row-meta {
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #6b5d40;
+  }
+
+  .gala-trip-row-caret {
+    justify-self: end;
+    width: 10px;
+    height: 10px;
+    margin-top: -5px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(45deg);
+    transition: transform 0.25s ease;
+  }
+
+  .gala-trip.is-open .gala-trip-row-caret {
+    margin-top: 5px;
+    transform: rotate(-135deg);
+  }
+
+  .gala-trip.is-compact:not(.is-open) .gala-trip-panel {
+    display: none;
+  }
+
+  .gala-trip.is-compact.is-open .gala-trip-panel {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* The row already names the connection and title; the open card skips them. */
+  .gala-trip.is-compact.is-open .gala-trip-connection,
+  .gala-trip.is-compact.is-open .gala-trip-body > h3,
+  .gala-trip.is-compact.is-open .gala-trip-meta {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) and (prefers-reduced-motion: reduce) {
+  .gala-trip-row-caret {
+    transition: none;
+  }
+}
+
 /* Boarding: the card that's hovered, focused, or (on touch) nearest the middle. */
 .gala-trip.is-boarding {
   outline-color: var(--gala-brass);
@@ -2148,6 +2351,56 @@ html.reduce-motion .gala-trailer-more {
 
   .gala-amfund-facts div:nth-child(odd) {
     padding-right: 12px;
+  }
+}
+
+/* The slim partner line (2026-12-02): logo beside two lines of copy. */
+.gala-amfund.is-slim {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  margin-top: 48px;
+  padding: 28px 36px;
+}
+
+.gala-amfund.is-slim .gala-amfund-logo {
+  flex: none;
+  margin: 0;
+}
+
+.gala-amfund.is-slim .gala-amfund-logo img {
+  width: 170px;
+}
+
+.gala-amfund.is-slim .gala-amfund-intro h3 {
+  margin: 6px 0 8px;
+  font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+}
+
+.gala-amfund.is-slim .gala-amfund-intro p:not(.gala-label) {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.gala-amfund.is-slim .gala-amfund-intro a {
+  color: var(--gala-brass-light);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+
+@media (max-width: 700px) {
+  .gala-amfund.is-slim {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 24px 22px;
+  }
+
+  .gala-amfund.is-slim .gala-amfund-logo img {
+    width: 150px;
   }
 }
 
@@ -3276,6 +3529,7 @@ html.reduce-motion .gala-film-bar {
 
 .gala-faq-item {
   border-bottom: 1px solid rgba(169, 133, 62, 0.4);
+  scroll-margin-top: 140px;
 }
 
 .gala-faq-item summary {
@@ -6624,8 +6878,8 @@ html.reduce-motion .gala-lastdec-print {
 }
 
 /* 1c — The parking drawing (GalaParkingDrawing.tsx): an ivory band between the
-   night of the evening and the routes. The sign is a Deco parking sign drawn in
-   CSS (decorative); the copy beside it carries the meaning. */
+   night of the evening and the closing tickets. Beside the copy, the prize hang
+   tag in 3D (decorative); the copy carries the meaning. */
 .gala-parking {
   padding: 96px 0;
   color: var(--gala-ink);
@@ -6639,82 +6893,49 @@ html.reduce-motion .gala-lastdec-print {
   gap: 64px;
 }
 
-.gala-parking-sign {
+/* The prize itself: the winner's two-sided mirror hang tag, in 3D
+   (galaParkingTag/). A still of its front shows until three.js is ready. */
+.gala-parking-sign-wrap {
+  justify-self: center;
+  width: 100%;
+  max-width: 300px;
+}
+
+.gala-parking-tag {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  padding: 34px 24px 30px;
-  color: var(--gala-ivory);
-  text-align: center;
-  background:
-    radial-gradient(ellipse at 50% 0%, rgba(241, 217, 160, 0.14), transparent 60%),
-    var(--gala-midnight-2);
-  /* The kit's double hairline, brass at 50% and 28%. */
-  outline: 1px solid rgba(217, 181, 106, 0.5);
-  outline-offset: -10px;
-  box-shadow:
-    inset 0 0 0 16px var(--gala-midnight-2),
-    inset 0 0 0 17px rgba(217, 181, 106, 0.28),
-    0 24px 50px rgba(11, 19, 34, 0.22);
-  transform: rotate(-2deg);
+  width: 100%;
+  aspect-ratio: 300 / 560;
 }
 
-.gala-parking-sign-p {
-  display: grid;
-  place-items: center;
-  width: 92px;
-  height: 92px;
-  border: 2px solid var(--gala-brass);
-  font-family: var(--gala-display);
-  font-size: 4rem;
-  font-weight: 700;
-  line-height: 1;
-  color: var(--gala-brass-light);
-  padding-top: 8px;
+.gala-parking-tag-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.5s ease;
 }
 
-.gala-parking-sign-reserved {
-  margin-top: 6px;
-  font-family: var(--gala-display);
-  font-size: 1.5rem;
-  font-weight: 600;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  padding-left: 0.3em;
+.gala-parking-tag-still {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 63%;
+  transform: translate(-50%, -50%) rotate(-3deg);
+  border-radius: 7% / 3.5%;
+  /* The mirror hole, punched where the print file has it. */
+  -webkit-mask: radial-gradient(17.6% 8.8% at 50% 15.6%, transparent 97%, #000 100%);
+  mask: radial-gradient(17.6% 8.8% at 50% 15.6%, transparent 97%, #000 100%);
+  box-shadow: 0 24px 50px rgba(11, 19, 34, 0.22);
+  transition: opacity 0.5s ease;
 }
 
-.gala-parking-sign-rule {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  width: 80%;
-  color: var(--gala-brass);
+.gala-parking-tag.is-live .gala-parking-tag-canvas {
+  opacity: 1;
 }
 
-.gala-parking-sign-rule::before,
-.gala-parking-sign-rule::after {
-  content: '';
-  flex: 1;
-  height: 1px;
-  background: rgba(217, 181, 106, 0.6);
-}
-
-.gala-parking-sign-name {
-  font-family: var(--gala-display);
-  font-size: 1.05rem;
-  font-style: italic;
-  font-weight: 300;
-  color: var(--gala-brass-light);
-}
-
-.gala-parking-sign-year {
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: rgba(247, 241, 229, 0.72);
+.gala-parking-tag.is-live .gala-parking-tag-still {
+  opacity: 0;
 }
 
 .gala-parking-copy {
@@ -6742,6 +6963,47 @@ html.reduce-motion .gala-lastdec-print {
 .gala-parking-copy p strong {
   color: var(--gala-midnight);
   font-weight: 600;
+}
+
+/* Sarah's headline line: a touch larger, the first thing read under the title. */
+.gala-parking-copy p.gala-parking-lede {
+  color: var(--gala-midnight);
+  font-size: 1.18rem;
+  line-height: 1.55;
+}
+
+/* Hero (2026-12-02): the ticket button sits right under the facts, and what the
+   evening holds follows it. */
+.gala-hero-facts + .gala-actions {
+  margin-top: 28px;
+}
+
+.gala-actions + .gala-evening {
+  margin-top: 36px;
+}
+
+/* A little tighter above the button, so it clears the first screen on a laptop. */
+@media (min-width: 900px) {
+  .gala-hero-copy .gala-hero-tagline {
+    margin-top: 30px;
+  }
+
+  .gala-hero-copy .gala-hero-lede {
+    max-width: 620px;
+  }
+
+  .gala-hero-copy {
+    max-width: 880px;
+  }
+
+  .gala-hero-copy .gala-hero-host {
+    max-width: 780px;
+  }
+
+  .gala-hero-copy .gala-hero-facts {
+    gap: 12px 24px;
+    margin-top: 24px;
+  }
 }
 
 .gala-parking-copy .gala-actions {
@@ -6814,8 +7076,25 @@ html.reduce-motion .gala-lastdec-print {
     gap: 44px;
   }
 
-  .gala-parking-sign {
-    width: min(100%, 280px);
-    margin-inline: auto;
+  .gala-parking-sign-wrap {
+    max-width: 240px;
   }
+}
+
+/* The parking band and the FAQ are both ivory (parking moved above the FAQ,
+   Jeff 2026-12-03), so a brass double hairline marks where one ends. */
+.gala-parking + .gala-faq {
+  position: relative;
+}
+
+.gala-parking + .gala-faq::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(100% - 48px, 1180px);
+  height: 5px;
+  transform: translateX(-50%);
+  border-top: 1px solid rgba(217, 181, 106, 0.55);
+  border-bottom: 1px solid rgba(217, 181, 106, 0.3);
 }
