@@ -345,18 +345,24 @@ interface TripCardProps {
   hover: boolean;
   onWatch: (trip: GalaTrip, from: HTMLButtonElement) => void;
   register: (id: string, el: HTMLLIElement | null) => void;
+  /** Phones only: whether this trip's row is opened to its full card. */
+  open: boolean;
+  onToggleOpen: (id: string) => void;
 }
 
-function TripCard({ trip, boarding, near, videoAllowed, paused, onTogglePause, onBoard, hover, onWatch, register }: TripCardProps) {
+function TripCard({ trip, boarding, near, videoAllowed, paused, onTogglePause, onBoard, hover, onWatch, register, open, onToggleOpen }: TripCardProps) {
   const price = tripPrice(trip);
   const headingId = `${tripAnchor(trip)}-title`;
+  const panelId = `${tripAnchor(trip)}-card`;
   const film = tripMedia(trip.id)?.film;
   const stops = cardStops(trip).map((stop) => stop.name);
 
   return (
     <li
       ref={(el) => register(trip.id, el)}
-      className={`gala-trip ${trip.featured ? 'is-featured' : 'is-tall'}${boarding ? ' is-boarding' : ''}`}
+      // One compact card for all eight (Jeff, 2026-12-02: the page was getting busy);
+      // the featured five keep their place first and their stage flag.
+      className={`gala-trip is-compact${trip.featured ? ' is-on-stage' : ''}${boarding ? ' is-boarding' : ''}${open ? ' is-open' : ''}`}
       id={tripAnchor(trip)}
       data-trip={trip.id}
       aria-labelledby={headingId}
@@ -367,6 +373,36 @@ function TripCard({ trip, boarding, near, videoAllowed, paused, onTogglePause, o
         if (!event.currentTarget.contains(event.relatedTarget as Node | null)) onBoard(null);
       }}
     >
+      {/* Phones only (CSS): the trip as one row, like a line on a departures
+          board, that opens to the full card below it (Jeff, 2026-12-03). */}
+      <button
+        type="button"
+        className="gala-trip-row"
+        aria-expanded={open}
+        aria-controls={panelId}
+        onClick={() => onToggleOpen(trip.id)}
+      >
+        {/* The trip's own ink stamp, not its photo: the photos are CC-licensed and
+            their credits sit in the card, which stays closed until opened. */}
+        <img
+          className="gala-trip-row-thumb"
+          src={`${import.meta.env.BASE_URL}assets/events/gala/stamps/${trip.id}.webp`}
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+        <span className="gala-trip-row-text">
+          <span className="gala-trip-row-label">
+            {trip.connection} · {trip.name}
+          </span>
+          <span className="gala-trip-row-title">{trip.title}</span>
+          <span className="gala-trip-row-meta">
+            {trip.nights} nights{price ? ` · ${price}` : ''}
+          </span>
+        </span>
+        <span className="gala-trip-row-caret" aria-hidden="true" />
+      </button>
+      <div id={panelId} className="gala-trip-panel">
       <TripArt
         trip={trip}
         boarding={boarding}
@@ -414,12 +450,19 @@ function TripCard({ trip, boarding, near, videoAllowed, paused, onTogglePause, o
           </span>
         </p>
         <p className="gala-trip-summary">{trip.summary}</p>
-        <h4 className="gala-trip-included-title">Highlights</h4>
-        <ul className="gala-trip-included">
-          {trip.included.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
+        {/* The highlights fold behind a native toggle, so the cards stay short and
+            the list still works without JavaScript and for search. */}
+        <details className="gala-trip-details">
+          <summary className="gala-trip-included-title">
+            What’s included
+            <span className="gala-trip-details-caret" aria-hidden="true" />
+          </summary>
+          <ul className="gala-trip-included">
+            {trip.included.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </details>
         <div className="gala-trip-actions">
           {film ? (
             <button
@@ -457,8 +500,22 @@ function TripCard({ trip, boarding, near, videoAllowed, paused, onTogglePause, o
         </div>
       </div>
       <TripCredits trip={trip} />
+      </div>
     </li>
   );
+}
+
+/** True while a CSS media query matches (false before the first render). */
+function useMediaQuery(query: string) {
+  const [matches, setMatches] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia(query);
+    const update = () => setMatches(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, [query]);
+  return matches;
 }
 
 // The card photo a film floats out of (and back into), from either of its buttons.
@@ -557,6 +614,35 @@ export function GalaTrips() {
 
   const boardingId = env.hover ? hovered : hovered ?? centred;
 
+
+  // Phones: the trips are a compact list of rows; tapping one opens its full
+  // card (one at a time). A link to a trip (#trip-greece) opens it too.
+  const phone = useMediaQuery('(max-width: 760px)');
+  const [openTrip, setOpenTrip] = useState<string | null>(null);
+  const onToggleOpen = useCallback(
+    (id: string) => {
+      setOpenTrip((cur) => (cur === id ? null : id));
+      // Opening a row closes the one above it, so bring the new one to the top.
+      window.requestAnimationFrame(() => {
+        const el = cards.current.get(id);
+        if (el && el.classList.contains('is-open') && el.getBoundingClientRect().top < 0) {
+          el.scrollIntoView({ block: 'start', behavior: env.motion ? 'smooth' : 'auto' });
+        }
+      });
+    },
+    [env.motion]
+  );
+  useEffect(() => {
+    const fromHash = () => {
+      const hash = window.location.hash.slice(1);
+      const trip = GALA_TRIPS_IN_ORDER.find((t) => tripAnchor(t) === hash);
+      if (trip) setOpenTrip(trip.id);
+    };
+    fromHash();
+    window.addEventListener('hashchange', fromHash);
+    return () => window.removeEventListener('hashchange', fromHash);
+  }, []);
+
   const onBoard = useCallback((id: string | null) => setHovered(id), []);
   const onTogglePause = useCallback(() => setPaused((p) => !p), []);
   // The film floats out of the card's photo (from either button), then the
@@ -587,7 +673,10 @@ export function GalaTrips() {
             key={trip.id}
             trip={trip}
             boarding={boardingId === trip.id}
-            near={near.has(trip.id)}
+            // A closed row on a phone shows no photo, so it loads no film loop.
+            near={near.has(trip.id) && (!phone || openTrip === trip.id)}
+            open={openTrip === trip.id}
+            onToggleOpen={onToggleOpen}
             videoAllowed={env.video}
             paused={paused}
             onTogglePause={onTogglePause}

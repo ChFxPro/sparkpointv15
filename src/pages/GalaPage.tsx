@@ -18,7 +18,6 @@ import { canonicalUrl } from '../lib/siteOrigin';
 import { GALA_TRIP_COUNT, GALA_TRIP_COUNT_WORD, GALA_TRIP_NAMES, GALA_TRIPS } from '../data/galaTrips';
 import { GalaBoardingPass } from './GalaBoardingPass';
 import { GalaChapterMark } from './GalaChapterMark';
-import { GalaDepartureBoard } from './GalaDepartureBoard';
 import { GalaBand } from './GalaBand';
 import { GalaJumpNav } from './GalaJumpNav';
 import { GalaFaq } from './GalaFaq';
@@ -273,6 +272,31 @@ export default function GalaPage() {
                 </dd>
               </div>
             </dl>
+            {/* The ticket button sits right under the facts, on the first screen
+                (Jeff, 2026-12-02: the page was getting busy). The dress code lives
+                in the FAQ ("What should I wear?"). */}
+            <div className="gala-actions">
+              {GALA_TICKETS_URL ? (
+                <a
+                  className="gala-button gala-button-gold"
+                  href={GALA_TICKETS_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Get tickets · ${GALA_TICKET_PRICE} <ArrowRight aria-hidden="true" />
+                </a>
+              ) : (
+                <Link className="gala-button gala-button-gold" to="/newsletter">
+                  Get boarding updates <ArrowRight aria-hidden="true" />
+                </Link>
+              )}
+              <a className="gala-button gala-button-ghost" href="#trips">
+                See the eight trips
+              </a>
+              <Link className="gala-button gala-button-ghost gala-hero-invite" to={JOIN_ME_PATH}>
+                <PassportIcon /> Invite a friend
+              </Link>
+            </div>
             {/* What the evening holds (Jeff, 2026-11-20): untimed, since the run of show
                 isn't confirmed. The trips come last, as the night's optional fundraiser. */}
             <ul className="gala-evening" aria-label="What the evening holds">
@@ -296,36 +320,11 @@ export default function GalaPage() {
             </p>
             {SHOW_PARKING_DRAWING ? (
               <p className="gala-evening-note gala-evening-parking">
-                <strong>Every ticket is also an entry</strong> to win a year of reserved parking at
-                Brevard’s downtown festivals. <a href={`#${PARKING_RULES_ANCHOR}`}>See how it works</a>
+                <strong>Every Gala guest is automatically entered</strong> to win a free, prime
+                parking spot for every major downtown Brevard event in 2027!{' '}
+                <a href={`#${PARKING_RULES_ANCHOR}`}>See how it works</a>
               </p>
             ) : null}
-            <p className="gala-evening-note">Dress: festive cocktail attire, your holiday best.</p>
-            <div className="gala-actions">
-              {GALA_TICKETS_URL ? (
-                <a
-                  className="gala-button gala-button-gold"
-                  href={GALA_TICKETS_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Get tickets · ${GALA_TICKET_PRICE} <ArrowRight aria-hidden="true" />
-                </a>
-              ) : (
-                <Link className="gala-button gala-button-gold" to="/newsletter">
-                  Get boarding updates <ArrowRight aria-hidden="true" />
-                </Link>
-              )}
-              <a className="gala-button gala-button-ghost" href="#trips">
-                See the eight trips
-              </a>
-              <Link className="gala-button gala-button-ghost gala-hero-invite" to={JOIN_ME_PATH}>
-                <PassportIcon /> Invite a friend
-              </Link>
-            </div>
-          </motion.div>
-          <motion.div {...revealLate}>
-            <GalaDepartureBoard />
           </motion.div>
         </div>
       </section>
@@ -335,26 +334,6 @@ export default function GalaPage() {
 
       {/* 1b — The evening: live music and last December (GalaBand.tsx) */}
       <GalaBand />
-
-      {/* 1c — The parking drawing (GalaParkingDrawing.tsx); off until Jeff approves */}
-      <GalaParkingDrawing />
-
-      {/* 2 — Routes */}
-      <section id="routes" className="gala-routes" aria-labelledby="routes-title">
-        <div className="gala-shell">
-          <motion.div className="gala-routes-head" {...reveal}>
-            <h2 id="routes-title">
-              Eight connections. <em>One home base.</em>
-            </h2>
-            <p>
-              Every trip leaves from here, and every ticket and trip comes home: together they help
-              complete the Resilience Hub, fund SparkPoint’s programs, and keep this community
-              connected. That’s what changes lives.
-            </p>
-          </motion.div>
-          <GalaRouteMap />
-        </div>
-      </section>
 
       {/* The all-trips trailer (#trailer, linked from the newsletter), full screen,
           as the opening of the trips; renders only once imported. */}
@@ -374,6 +353,9 @@ export default function GalaPage() {
               trip’s price is a tax-deductible gift to SparkPoint.
             </p>
           </motion.div>
+          {/* The route map opens the trips (Jeff, 2026-12-02: merged from its own
+              section to calm the page); its chips jump to each trip's card. */}
+          <GalaRouteMap />
           <GalaTrips />
           <p className="gala-fine-print gala-trips-fine">
             Prices don’t include airfare or local taxes and fees, such as hotel, tourist or port
@@ -532,6 +514,10 @@ export default function GalaPage() {
         </div>
       </section>
 
+      {/* The parking drawing (GalaParkingDrawing.tsx), on since 2026-12-03 (Jeff):
+          right after the passport and just above the FAQ (Jeff, 2026-12-03). */}
+      <GalaParkingDrawing />
+
       {/* 4b — Questions, answered (GalaFaq.tsx) */}
       <GalaFaq />
 
@@ -548,9 +534,10 @@ export default function GalaPage() {
             </h2>
           </motion.div>
 
-          {/* The return trip on the travel desk (Jeff's new version, 2026-11-13): it
-              renders the still, fully written card itself under reduced motion. */}
-          <GalaPostcardJourney />
+          {/* The return trip: the written postcard, still (Jeff, 2026-12-02: the
+              scroll-driven travel desk of 2026-11-13 was "a bit much"; it stays in
+              GalaPostcard.tsx behind the `still` prop). */}
+          <GalaPostcardJourney still />
 
           <ol className="gala-gives">
             {GIVES_BACK.map((item, index) => (

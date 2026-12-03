@@ -1,4 +1,7 @@
-// The Gala parking drawing (Jeff, 2026-11-30): every paid Gala ticket is one entry
+// The Gala parking drawing (Jeff, 2026-11-30; updated 2026-12-02 from the team's
+// Dec 1–2 emails: every guest attending on a paid ticket is entered, the winner
+// must be there, Santa draws, the events are named, the lot is 90 S. Caldwell).
+// Originally: every paid Gala ticket is one entry
 // to win a reserved, signed parking space in the downtown lot where SparkPoint runs
 // festival parking (property partner: Hendersonville Pediatrics, who agreed), at
 // every event SparkPoint parks there in calendar 2027. Run as a nonprofit raffle under N.C. Gen. Stat. § 14-309.15 (a
@@ -7,19 +10,37 @@
 // wording anywhere, and the rules say the trips aren't part of it.
 //
 // One switch shows it everywhere (the hero line, the #parking-drawing section and
-// the FAQ answer). Keep it false until Jeff approves the rules and the copy.
+// the FAQ answer). On since Jeff approved the rules and the copy (2026-12-03).
 // The entry list is personal data: it lives only in the private output/ folder,
 // never in this repo.
 
-export const SHOW_PARKING_DRAWING = false;
+export const SHOW_PARKING_DRAWING = true;
 
-/** Where the lot is, as the rules and the copy name it. */
+/** Where the lot is, as the rules and the copy name it. The team's Dec 1, 2026
+ *  emails: the lot is Hendersonville Pediatrics' at 90 South Caldwell Street
+ *  (SparkPoint is next door at 94; keep the "South"), credited to them. */
 export const PARKING_LOT = {
   /** Short form for sentences: "in the ___ lot". */
-  short: '96 Caldwell Street',
+  short: '90 South Caldwell Street',
   /** Full form for the rules: an address or plain description. */
-  full: '96 Caldwell Street, Brevard, NC',
+  full: '90 South Caldwell Street, Brevard, NC (courtesy of Hendersonville Pediatrics)',
+  /** Who lends the lot, credited wherever the prize is described. */
+  owner: 'Hendersonville Pediatrics',
 };
+
+/** The 2027 events, named (Charlotte and Jenny, Dec 1–2: "valid at events where
+ *  SparkPoint…" was too vague). SparkPoint has to run parking at each. */
+export const PARKING_EVENTS = [
+  'White Squirrel Festival',
+  'July 4th',
+  'Plein Air',
+  'HalloweenFest',
+  'downtown Trick-or-Treating',
+  'the Christmas Parade',
+];
+
+/** "A, B, … and Z" */
+export const PARKING_EVENTS_LIST = `${PARKING_EVENTS.slice(0, -1).join(', ')} and ${PARKING_EVENTS[PARKING_EVENTS.length - 1]}`;
 
 /** Approximate retail value, stated in the rules. */
 export const PARKING_PRIZE_VALUE = 'about $100';
@@ -37,31 +58,31 @@ export const PARKING_RULES: { title: string; text: string }[] = [
   },
   {
     title: 'How to enter',
-    text: `Buy a paid ticket to A World of Connections, the SparkPoint Gala (Friday, December 11, 2026, Connestee Falls Clubhouse) from SparkPoint’s online store. Each paid ticket is one entry. There’s no separate charge and nothing else to do. Every paid ticket sold since tickets went on sale on October 19, 2026 counts, through ${PARKING_CUTOFF}.`,
+    text: `Come to A World of Connections, the SparkPoint Gala (Friday, December 11, 2026, Connestee Falls Clubhouse), on a paid ticket from SparkPoint’s online store. Every guest attending on a paid ticket is entered automatically, once, when they check in at the door. There’s no separate charge and nothing else to do. Paid tickets sold through ${PARKING_CUTOFF} count.`,
   },
   {
     title: 'Whose entry it is',
-    text: 'Each ticket’s entry is in the name of the guest it’s for. If SparkPoint doesn’t have a guest’s name by the cutoff, that ticket’s entry is in the name of the person who bought it.',
+    text: 'Each entry is in the name of the guest who checks in. If SparkPoint doesn’t have a guest’s name before the Gala, it’s taken at the door.',
   },
   {
     title: 'Who can’t enter',
-    text: 'Complimentary tickets, refunded tickets, and tickets held by SparkPoint staff, board members and their households don’t count. Entrants must be 18 or older.',
+    text: 'Guests on complimentary or refunded tickets, guests who don’t attend, and SparkPoint staff, board members and their households. Entrants must be 18 or older.',
   },
   {
     title: 'The drawing',
-    text: 'Held on stage at the Gala on December 11, 2026, during the evening program. Before the Gala, SparkPoint prints a numbered list of every entry. One number is drawn at random, with two witnesses, and matched to the list. You don’t need to be there to win.',
+    text: 'Held on stage at the Gala on December 11, 2026, during the evening program. SparkPoint prints a numbered list of every guest checked in. Santa draws one number at random, with two witnesses, and it’s matched to the list.',
+  },
+  {
+    title: 'You must be there to win',
+    text: 'The winner must be at the Gala when their number is drawn. If the guest drawn has already left, Santa draws again until a guest who is there is chosen.',
   },
   {
     title: 'The prize',
-    text: `One reserved parking space, signed in the winner’s name, in the event parking lot at ${PARKING_LOT.full}, at every event where SparkPoint runs parking there from January 1 through December 31, 2027 (in 2026 these were the White Squirrel Festival, July 4th, HalloweenFest and the Christmas Parade), plus a matching hang tag or windshield sticker. One vehicle at a time. Approximate value: ${PARKING_PRIZE_VALUE}. The number and dates of events are set by SparkPoint, and no particular number is promised. The prize may be given to someone else by letting SparkPoint know. It has no cash value and can’t be exchanged for cash.`,
-  },
-  {
-    title: 'The winner',
-    text: 'The winner is announced at the Gala. A winner who isn’t there is contacted by email or phone within two days. If the winner can’t be reached or doesn’t accept within 14 days, SparkPoint draws again from the same list.',
+    text: `One reserved parking space, signed in the winner’s name, in the event parking lot at ${PARKING_LOT.full}, at every major downtown Brevard event where SparkPoint runs parking there from January 1 through December 31, 2027: the ${PARKING_EVENTS_LIST}. The winner also gets a mirror hang tag, or a car sticker if they’d rather, so the parking crew can wave them in. One vehicle at a time. Approximate value: ${PARKING_PRIZE_VALUE}. The events and their dates are set by their organizers and SparkPoint; if one doesn’t happen, or SparkPoint doesn’t run its parking, that event isn’t part of the prize. The prize may be given to someone else by letting SparkPoint know. It has no cash value and can’t be exchanged for cash.`,
   },
   {
     title: 'Odds',
-    text: 'They depend on how many paid tickets are sold (no more than 150).',
+    text: 'They depend on how many guests attend on paid tickets (no more than 150).',
   },
   {
     title: 'Separate from the trips',
@@ -69,6 +90,6 @@ export const PARKING_RULES: { title: string; text: string }[] = [
   },
   {
     title: 'Fine print',
-    text: 'The winner is responsible for any taxes. SparkPoint may change or cancel the drawing if something outside its control prevents it from running fairly. Questions: info@yoursparkpoint.org.',
+    text: 'SparkPoint may change or cancel the drawing if something outside its control prevents it from running fairly. Questions: info@yoursparkpoint.org.',
   },
 ];
