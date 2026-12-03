@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
+import { Pause, Play } from 'lucide-react';
 import { Link } from 'react-router';
 import { Sparkmark } from '../components/Sparkmark';
 import { markReturn, type JoinMeReturn } from './galaJoinMe/returnTo';
@@ -345,11 +345,15 @@ interface TripCardProps {
   hover: boolean;
   onWatch: (trip: GalaTrip, from: HTMLButtonElement) => void;
   register: (id: string, el: HTMLLIElement | null) => void;
+  /** Phones only: whether this trip's row is opened to its full card. */
+  open: boolean;
+  onToggleOpen: (id: string) => void;
 }
 
-function TripCard({ trip, boarding, near, videoAllowed, paused, onTogglePause, onBoard, hover, onWatch, register }: TripCardProps) {
+function TripCard({ trip, boarding, near, videoAllowed, paused, onTogglePause, onBoard, hover, onWatch, register, open, onToggleOpen }: TripCardProps) {
   const price = tripPrice(trip);
   const headingId = `${tripAnchor(trip)}-title`;
+  const panelId = `${tripAnchor(trip)}-card`;
   const film = tripMedia(trip.id)?.film;
   const stops = cardStops(trip).map((stop) => stop.name);
 
@@ -358,7 +362,7 @@ function TripCard({ trip, boarding, near, videoAllowed, paused, onTogglePause, o
       ref={(el) => register(trip.id, el)}
       // One compact card for all eight (Jeff, 2026-12-02: the page was getting busy);
       // the featured five keep their place first and their stage flag.
-      className={`gala-trip is-compact${trip.featured ? ' is-on-stage' : ''}${boarding ? ' is-boarding' : ''}`}
+      className={`gala-trip is-compact${trip.featured ? ' is-on-stage' : ''}${boarding ? ' is-boarding' : ''}${open ? ' is-open' : ''}`}
       id={tripAnchor(trip)}
       data-trip={trip.id}
       aria-labelledby={headingId}
@@ -369,6 +373,32 @@ function TripCard({ trip, boarding, near, videoAllowed, paused, onTogglePause, o
         if (!event.currentTarget.contains(event.relatedTarget as Node | null)) onBoard(null);
       }}
     >
+      {/* Phones only (CSS): the trip as one row, like a line on a departures
+          board, that opens to the full card below it (Jeff, 2026-12-03). */}
+      <button
+        type="button"
+        className="gala-trip-row"
+        aria-expanded={open}
+        aria-controls={panelId}
+        onClick={() => onToggleOpen(trip.id)}
+      >
+        {trip.image ? (
+          <img className="gala-trip-row-thumb" src={tripImageSrc(trip.image.file, 800)} alt="" loading="lazy" decoding="async" />
+        ) : (
+          <span className="gala-trip-row-thumb" aria-hidden="true" />
+        )}
+        <span className="gala-trip-row-text">
+          <span className="gala-trip-row-label">
+            {trip.connection} · {trip.name}
+          </span>
+          <span className="gala-trip-row-title">{trip.title}</span>
+          <span className="gala-trip-row-meta">
+            {trip.nights} nights{price ? ` · ${price}` : ''}
+          </span>
+        </span>
+        <span className="gala-trip-row-caret" aria-hidden="true" />
+      </button>
+      <div id={panelId} className="gala-trip-panel">
       <TripArt
         trip={trip}
         boarding={boarding}
@@ -466,8 +496,22 @@ function TripCard({ trip, boarding, near, videoAllowed, paused, onTogglePause, o
         </div>
       </div>
       <TripCredits trip={trip} />
+      </div>
     </li>
   );
+}
+
+/** True while a CSS media query matches (false before the first render). */
+function useMediaQuery(query: string) {
+  const [matches, setMatches] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia(query);
+    const update = () => setMatches(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, [query]);
+  return matches;
 }
 
 // The card photo a film floats out of (and back into), from either of its buttons.
@@ -523,10 +567,7 @@ export function GalaTrips() {
       let bestDistance = Infinity;
       inBand.forEach((el) => {
         const rect = el.getBoundingClientRect();
-        // Across as well as down: on phones the cards sit side by side in a
-        // swipeable row, so the one in view (not the peeking next one) boards.
-        const distance =
-          Math.abs(rect.top + rect.height / 2 - mid) + Math.abs(rect.left + rect.width / 2 - window.innerWidth / 2);
+        const distance = Math.abs(rect.top + rect.height / 2 - mid);
         if (distance < bestDistance) {
           bestDistance = distance;
           best = el;
@@ -569,25 +610,34 @@ export function GalaTrips() {
 
   const boardingId = env.hover ? hovered : hovered ?? centred;
 
-  // The phone carousel: which card is in view, and stepping to another.
-  const rail = useRef<HTMLOListElement>(null);
-  const [slide, setSlide] = useState(0);
-  const onRailScroll = useCallback(() => {
-    const el = rail.current;
-    const first = el?.firstElementChild as HTMLElement | null;
-    if (!el || !first || el.scrollWidth <= el.clientWidth) return;
-    const step = first.offsetWidth + parseFloat(getComputedStyle(el).columnGap || '0');
-    setSlide(Math.max(0, Math.min(GALA_TRIPS_IN_ORDER.length - 1, Math.round(el.scrollLeft / step))));
-  }, []);
-  const goTo = useCallback(
-    (index: number) => {
-      const el = rail.current;
-      const card = el?.children[index] as HTMLElement | undefined;
-      if (!el || !card) return;
-      el.scrollTo({ left: card.offsetLeft - parseFloat(getComputedStyle(el).paddingLeft || '0'), behavior: env.motion ? 'smooth' : 'auto' });
+
+  // Phones: the trips are a compact list of rows; tapping one opens its full
+  // card (one at a time). A link to a trip (#trip-greece) opens it too.
+  const phone = useMediaQuery('(max-width: 760px)');
+  const [openTrip, setOpenTrip] = useState<string | null>(null);
+  const onToggleOpen = useCallback(
+    (id: string) => {
+      setOpenTrip((cur) => (cur === id ? null : id));
+      // Opening a row closes the one above it, so bring the new one to the top.
+      window.requestAnimationFrame(() => {
+        const el = cards.current.get(id);
+        if (el && el.classList.contains('is-open') && el.getBoundingClientRect().top < 0) {
+          el.scrollIntoView({ block: 'start', behavior: env.motion ? 'smooth' : 'auto' });
+        }
+      });
     },
     [env.motion]
   );
+  useEffect(() => {
+    const fromHash = () => {
+      const hash = window.location.hash.slice(1);
+      const trip = GALA_TRIPS_IN_ORDER.find((t) => tripAnchor(t) === hash);
+      if (trip) setOpenTrip(trip.id);
+    };
+    fromHash();
+    window.addEventListener('hashchange', fromHash);
+    return () => window.removeEventListener('hashchange', fromHash);
+  }, []);
 
   const onBoard = useCallback((id: string | null) => setHovered(id), []);
   const onTogglePause = useCallback(() => setPaused((p) => !p), []);
@@ -613,13 +663,16 @@ export function GalaTrips() {
 
   return (
     <>
-      <ol ref={rail} className={`gala-trips${env.motion && env.data ? '' : ' is-still'}`} onScroll={onRailScroll}>
+      <ol className={`gala-trips${env.motion && env.data ? '' : ' is-still'}`}>
         {GALA_TRIPS_IN_ORDER.map((trip) => (
           <TripCard
             key={trip.id}
             trip={trip}
             boarding={boardingId === trip.id}
-            near={near.has(trip.id)}
+            // A closed row on a phone shows no photo, so it loads no film loop.
+            near={near.has(trip.id) && (!phone || openTrip === trip.id)}
+            open={openTrip === trip.id}
+            onToggleOpen={onToggleOpen}
             videoAllowed={env.video}
             paused={paused}
             onTogglePause={onTogglePause}
@@ -630,37 +683,6 @@ export function GalaTrips() {
           />
         ))}
       </ol>
-      {/* Phones only (CSS): the trips swipe side by side, one at a time, so the
-          section is one card tall instead of eight (Jeff, 2026-12-02). */}
-      <nav className="gala-trips-pager" aria-label="Browse the trips">
-        <button type="button" className="gala-trips-pager-step" onClick={() => goTo(slide - 1)} disabled={slide === 0} aria-label="Previous trip">
-          <ChevronLeft aria-hidden="true" size={18} />
-        </button>
-        <ol className="gala-trips-pager-dots">
-          {GALA_TRIPS_IN_ORDER.map((trip, index) => (
-            <li key={trip.id}>
-              <button
-                type="button"
-                onClick={() => goTo(index)}
-                aria-label={`Trip ${index + 1} of ${GALA_TRIPS_IN_ORDER.length}: ${trip.name}`}
-                aria-current={index === slide ? 'true' : undefined}
-              />
-            </li>
-          ))}
-        </ol>
-        <p className="gala-trips-pager-count" aria-live="polite">
-          <span>{GALA_TRIPS_IN_ORDER[slide]?.name}</span> {slide + 1} / {GALA_TRIPS_IN_ORDER.length}
-        </p>
-        <button
-          type="button"
-          className="gala-trips-pager-step"
-          onClick={() => goTo(slide + 1)}
-          disabled={slide === GALA_TRIPS_IN_ORDER.length - 1}
-          aria-label="Next trip"
-        >
-          <ChevronRight aria-hidden="true" size={18} />
-        </button>
-      </nav>
       {film && Player ? <Player trip={film} onClose={onCloseFilm} /> : null}
     </>
   );

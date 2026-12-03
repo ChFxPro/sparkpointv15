@@ -1377,142 +1377,133 @@ html.reduce-motion .gala-trailer-more {
   margin-bottom: 4px;
 }
 
-/* The pager under the trips shows on phones only. */
-.gala-trips-pager {
+/* The trip row (phones only) and the panel holding the full card. On wider
+   screens the panel adds no box of its own, so the card lays out as before. */
+.gala-trip-row {
   display: none;
 }
 
-/* Phones: the eight trips swipe side by side, one card at a time with the next
-   one peeking in, so the section is one card tall instead of eight
-   (Jeff, 2026-12-02). The row bleeds to the screen's edges; the pager below
-   steps through it and says which trip is showing. */
+.gala-trip-panel {
+  display: contents;
+}
+
+/* Phones: the eight trips are a departures board, one even row each (photo,
+   connection, title, nights and fare). Tapping a row opens its full card
+   beneath it, one at a time (Jeff, 2026-12-03: the side swipe felt clunky). */
 @media (max-width: 760px) {
   .gala-trips:has(.gala-trip.is-compact) {
-    position: relative;
-    display: grid;
-    grid-auto-flow: column;
-    grid-template-columns: none;
-    grid-auto-columns: min(84%, 420px);
-    gap: 14px;
-    align-items: start;
-    margin-inline: calc(50% - 50vw);
-    /* Room for the boarding card's brass outline, which sits outside it. */
-    padding: 10px calc(50vw - 50%) 12px;
-    scroll-padding-inline: calc(50vw - 50%);
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-  }
-
-  .gala-trips:has(.gala-trip.is-compact)::-webkit-scrollbar {
-    display: none;
-  }
-
-  .gala-trips:has(.gala-trip.is-compact) > .gala-trip {
-    scroll-snap-align: start;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
   }
 
   .gala-trip.is-compact .gala-trip-body {
     padding: 16px 18px 20px;
   }
 
-  /* The photo already has its own Play film button; on a phone the second,
-     larger one only adds height. */
+  /* The photo already has its own Play film button. */
   .gala-trip.is-compact .gala-trip-watch {
     display: none;
   }
 
-  .gala-trips:has(.gala-trip.is-compact) + .gala-trips-pager {
+  .gala-trip.is-compact {
+    /* Clear of the sticky header and section bar when a row scrolls to the top. */
+    scroll-margin-top: 140px;
+  }
+
+  .gala-trip.is-compact .gala-trip-row {
     display: grid;
-    grid-template-columns: auto 1fr auto;
-    grid-template-areas:
-      'prev dots next'
-      'prev count next';
+    grid-template-columns: 72px minmax(0, 1fr) 20px;
     align-items: center;
-    gap: 6px 12px;
-    margin-top: 14px;
-  }
-
-  .gala-trips-pager-step {
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    color: var(--gala-brass-light);
-    background: transparent;
-    border: 1px solid rgba(217, 181, 106, 0.5);
-    border-radius: 50%;
-    cursor: pointer;
-  }
-
-  .gala-trips-pager-step:first-child {
-    grid-area: prev;
-  }
-
-  .gala-trips-pager-step:last-child {
-    grid-area: next;
-  }
-
-  .gala-trips-pager-step:disabled {
-    opacity: 0.3;
-    cursor: default;
-  }
-
-  .gala-trips-pager-dots {
-    grid-area: dots;
-    display: flex;
-    justify-content: center;
-    gap: 2px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  /* 24px targets around 8px dots; the current trip's dot stretches into a bar. */
-  .gala-trips-pager-dots button {
-    display: grid;
-    place-items: center;
-    width: 24px;
-    height: 24px;
-    padding: 0;
-    background: transparent;
+    gap: 14px;
+    width: 100%;
+    min-height: 84px;
+    padding: 10px 14px 10px 10px;
+    font: inherit;
+    color: var(--gala-ink);
+    text-align: left;
+    background: var(--gala-ivory);
     border: 0;
     cursor: pointer;
   }
 
-  .gala-trips-pager-dots button::before {
-    content: '';
-    width: 7px;
-    height: 7px;
-    border-radius: 4px;
-    background: rgba(217, 181, 106, 0.4);
-    transition: width 0.25s ease, background-color 0.25s ease;
+  .gala-trip.is-compact.is-open .gala-trip-row {
+    border-bottom: 1px solid rgba(217, 181, 106, 0.45);
   }
 
-  .gala-trips-pager-dots button[aria-current='true']::before {
-    width: 20px;
-    background: var(--gala-brass);
+  .gala-trip-row-thumb {
+    display: block;
+    width: 72px;
+    height: 64px;
+    object-fit: cover;
+    background: var(--gala-midnight-2);
   }
 
-  .gala-trips-pager-count {
-    grid-area: count;
-    margin: 0;
-    font-size: 0.72rem;
-    font-weight: 600;
+  .gala-trip-row-text {
+    display: grid;
+    gap: 3px;
+    min-width: 0;
+  }
+
+  .gala-trip-row-label {
+    font-size: 0.66rem;
+    font-weight: 700;
     letter-spacing: 0.2em;
-    text-align: center;
     text-transform: uppercase;
-    color: rgba(247, 241, 229, 0.7);
+    color: #8e2a5c;
   }
 
-  .gala-trips-pager-count span {
-    color: var(--gala-brass-light);
+  .gala-trip-row-title {
+    font-size: 1.02rem;
+    font-weight: 600;
+    line-height: 1.2;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .gala-trip-row-meta {
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #6b5d40;
+  }
+
+  .gala-trip-row-caret {
+    justify-self: end;
+    width: 10px;
+    height: 10px;
+    margin-top: -5px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(45deg);
+    transition: transform 0.25s ease;
+  }
+
+  .gala-trip.is-open .gala-trip-row-caret {
+    margin-top: 5px;
+    transform: rotate(-135deg);
+  }
+
+  .gala-trip.is-compact:not(.is-open) .gala-trip-panel {
+    display: none;
+  }
+
+  .gala-trip.is-compact.is-open .gala-trip-panel {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* The row already names the connection and title; the open card skips them. */
+  .gala-trip.is-compact.is-open .gala-trip-connection,
+  .gala-trip.is-compact.is-open .gala-trip-body > h3,
+  .gala-trip.is-compact.is-open .gala-trip-meta {
+    display: none;
   }
 }
 
 @media (max-width: 760px) and (prefers-reduced-motion: reduce) {
-  .gala-trips-pager-dots button::before {
+  .gala-trip-row-caret {
     transition: none;
   }
 }
