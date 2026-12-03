@@ -90,6 +90,6 @@ export const PARKING_RULES: { title: string; text: string }[] = [
   },
   {
     title: 'Fine print',
-    text: 'The winner is responsible for any taxes. SparkPoint may change or cancel the drawing if something outside its control prevents it from running fairly. Questions: info@yoursparkpoint.org.',
+    text: 'SparkPoint may change or cancel the drawing if something outside its control prevents it from running fairly. Questions: info@yoursparkpoint.org.',
   },
 ];
