@@ -10,11 +10,11 @@
 // wording anywhere, and the rules say the trips aren't part of it.
 //
 // One switch shows it everywhere (the hero line, the #parking-drawing section and
-// the FAQ answer). Keep it false until Jeff approves the rules and the copy.
+// the FAQ answer). On since Jeff approved the rules and the copy (2026-12-03).
 // The entry list is personal data: it lives only in the private output/ folder,
 // never in this repo.
 
-export const SHOW_PARKING_DRAWING = false;
+export const SHOW_PARKING_DRAWING = true;
 
 /** Where the lot is, as the rules and the copy name it. The team's Dec 1, 2026
  *  emails: the lot is Hendersonville Pediatrics' at 90 South Caldwell Street
