@@ -514,7 +514,7 @@ export default function GalaPage() {
         </div>
       </section>
 
-      {/* The parking drawing (GalaParkingDrawing.tsx), off until Jeff approves:
+      {/* The parking drawing (GalaParkingDrawing.tsx), on since 2026-12-03 (Jeff):
           right after the passport and just above the FAQ (Jeff, 2026-12-03). */}
       <GalaParkingDrawing />
 
