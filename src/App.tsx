@@ -283,6 +283,8 @@ function AppContent() {
         <Route path="/backporch/:slug" element={<BackPorchPostPage />} />
         <Route path="/back-porch" element={<Navigate to="/backporch" replace />} />
         {/* Short addresses for flyers, QR codes, and Facebook posts: /p/gala -> /backporch/gala */}
+        {/* Printed in the Gala promo video: straight to the Gala page, not a BackPorch post. */}
+        <Route path="/p/gala" element={<Navigate to="/events/sparkpoint-gala" replace />} />
         <Route path="/p/:slug" element={<ShortLinkRedirect />} />
         <Route path="/internal/backporch" element={<InternalBackPorchPage />} />
         <Route path="/internal/lab" element={<InternalLabPage />} />

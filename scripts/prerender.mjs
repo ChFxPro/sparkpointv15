@@ -85,6 +85,10 @@ for (const post of PORCH_POSTS) {
   REDIRECTS[`/p/${post.slug}`] = `${ORIGIN}/backporch/${post.slug}`;
   SHORT_META[`/p/${post.slug}`] = post;
 }
+// /p/gala is printed in the Gala promo video (2026-12-09). It isn't a BackPorch post: it
+// goes straight to the Gala page. Set after the loop so a post can never take it over.
+REDIRECTS['/p/gala'] = `${ORIGIN}/events/sparkpoint-gala`;
+delete SHORT_META['/p/gala'];
 const escAttr = (v) => String(v).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 function shortLinkMeta(post, target) {
   const image = post.image_path
