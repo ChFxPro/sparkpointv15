@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Holiday Movie Trivia answer card</title>
+<style>
+  {{INCLUDE:shared/lockup.css}}
+
+  /* The table's answer card for the Gala's holiday movie trivia: a passport "visa page",
+     5.5 x 8.5 in on cream, two to a letter landscape sheet (cut down the middle).
+     body.single prints one card on a 5.5 x 8.5 in page. Light on ink, written on with pens. */
+  @page { size: 11in 8.5in; margin: 0; }
+  :root {
+    --paper: #fbf6ea; --ink: #1b1a1f; --soft: #5b5650; --label: #8a7754; --line: rgba(138,119,84,.55);
+    --plum: #8e2a5c; --pink: #e03694;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 11in; height: 8.5in; background: var(--paper); font-family: 'Josefin Sans', sans-serif; color: var(--ink); }
+  .sheet { display: flex; width: 11in; height: 8.5in; }
+  body.single, body.single .sheet { width: 5.5in; }
+  body.single .card + .card { display: none; }
+
+  .card { position: relative; width: 5.5in; height: 8.5in; overflow: hidden; background: var(--paper); }
+  .card + .card { border-left: 1px dashed rgba(138,119,84,.35); }
+  .card .deco-frame { --frame-inset: 0.2in; --frame: rgba(138,119,84,.5); --frame2: rgba(138,119,84,.25); }
+  .content { position: absolute; inset: 0.42in 0.44in 0.4in; display: flex; flex-direction: column; }
+
+  .head { display: flex; align-items: center; gap: 0.16in; padding-bottom: 0.1in; border-bottom: 1px solid var(--line); }
+  .head .lk { font-size: 15px; flex: none; margin: -2px 0 -6px; --by2-min: 0px; }
+  .titles { flex: 1; }
+  .kicker { color: var(--label); font-size: 7pt; font-weight: 700; letter-spacing: .24em; text-transform: uppercase; }
+  .title { margin-top: 0.03in; font-size: 19pt; font-weight: 700; letter-spacing: .06em; line-height: 1; text-transform: uppercase; }
+  .title em { font-style: normal; font-weight: 300; }
+  .table { display: flex; align-items: flex-end; gap: 0.08in; margin-top: 0.1in; font-size: 8.5pt; font-weight: 600; color: var(--soft); }
+  .table span.fill { flex: 1; border-bottom: 1px solid var(--ink); height: 0.2in; }
+
+  .rules { margin: 0.08in 0 0.04in; color: var(--soft); font-size: 7.6pt; line-height: 1.35; text-align: center; }
+  .rules b { color: var(--ink); }
+
+  .rows { flex: 1; display: grid; grid-template-rows: repeat(10, 1fr); }
+  .row { display: grid; grid-template-columns: 0.54in 1fr 0.42in; align-items: center; gap: 0.12in; border-bottom: 1px solid rgba(138,119,84,.25); }
+  .stamp { position: relative; width: 0.46in; height: 0.46in; border: 1.4px solid var(--plum); border-radius: 50%; display: grid; place-items: center; color: var(--plum); rotate: -8deg; }
+  .stamp::before { content: ''; position: absolute; inset: 3px; border: 1px dashed rgba(142,42,92,.55); border-radius: 50%; }
+  .stamp b { font-size: 12pt; font-weight: 700; letter-spacing: .02em; line-height: 1; margin-top: 3px; }
+  .stamp small { position: absolute; bottom: 6px; font-size: 4.2pt; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+  .row:nth-child(even) .stamp { rotate: 6deg; }
+  .fields { display: grid; gap: 0.04in; }
+  .field { display: flex; align-items: flex-end; gap: 0.07in; font-size: 7pt; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--label); }
+  .field span.fill { flex: 1; border-bottom: 1px solid rgba(27,26,31,.7); height: 0.15in; }
+  .tag { display: inline-block; margin-left: 0.06in; padding: 1px 5px 0; border: 1px solid var(--plum); color: var(--plum); font-size: 5.6pt; letter-spacing: .16em; }
+  .pts { display: grid; justify-items: center; gap: 2px; color: var(--label); font-size: 5.6pt; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+  .pts i { display: block; width: 0.32in; height: 0.26in; border: 1px solid rgba(27,26,31,.6); }
+  .row.finale .stamp { border-color: var(--pink); color: var(--pink); }
+  .row.finale .stamp::before { border-color: rgba(224,54,148,.55); }
+
+  .foot { display: grid; grid-template-columns: 1fr auto; gap: 0.16in; align-items: end; padding-top: 0.1in; }
+  .tie { display: flex; align-items: flex-end; gap: 0.07in; font-size: 7pt; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--label); }
+  .tie span.fill { flex: 1; border-bottom: 1px solid rgba(27,26,31,.7); height: 0.17in; }
+  .total { display: grid; justify-items: center; gap: 3px; color: var(--ink); font-size: 6.5pt; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+  .total i { display: grid; place-items: end; width: 0.78in; height: 0.44in; border: 1.6px solid var(--ink); padding: 0 5px 3px; font-style: normal; font-size: 8pt; font-weight: 600; color: var(--soft); letter-spacing: 0; }
+</style>
+</head>
+<body>
+<div class="sheet"></div>
+<template id="card">
+  <section class="card">
+    <div class="deco-frame"></div>
+    <div class="content">
+      <div class="head">
+        <div class="lk-slot light no-by2"></div>
+        <div class="titles">
+          <div class="kicker">Visa pages</div>
+          <div class="title">Holiday <em>Movie</em><br />Trivia</div>
+          <div class="table">Table <span class="fill"></span></div>
+        </div>
+      </div>
+      <p class="rules">Work it out together. Two-part questions take <b>two answers</b>. Every answer comes <b>at the end</b>: then mark your own card, <b>a point a line</b> (the finale&rsquo;s first part counts <b>two</b>), and add it up.</p>
+      <div class="rows"></div>
+      <div class="foot">
+        <div class="tie">Tiebreak · your number <span class="fill"></span></div>
+        <div class="total">Total<i>/ 17</i></div>
+      </div>
+    </div>
+  </section>
+</template>
+<script>
+  // Rows follow the final slide deck: two-part questions get two lines. Section tags only:
+  // no film titles or answers here.
+  const ROWS = [
+    { n: '01', tag: 'The opener', f: ['Part 1', 'Part 2'] },
+    { n: '02', tag: 'Pun intended', f: ['Film', 'New title'] },
+    { n: '03', tag: 'Pun intended', f: ['Film', 'New title'] },
+    { n: '04', tag: 'Pun intended', f: ['Film', 'New title'] },
+    { n: '05', tag: 'Holiday classics', f: ['Answer'] },
+    { n: '06', tag: 'Holiday classics', f: ['Answer'] },
+    { n: '07', tag: 'Holiday classics', f: ['Answer'] },
+    { n: '08', tag: 'Holiday classics', f: ['Answer'] },
+    { n: '09', tag: 'Showstopper', f: ['Part 1', 'Part 2'] },
+    { n: '10', tag: 'Finale · part 1 ×2', f: ['Part 1', 'Part 2'], finale: true },
+  ];
+  const tpl = document.getElementById('card');
+  const sheet = document.querySelector('.sheet');
+  for (let k = 0; k < 2; k++) {
+    const card = tpl.content.cloneNode(true);
+    card.querySelector('.rows').innerHTML = ROWS.map((r) => `
+      <div class="row${r.finale ? ' finale' : ''}">
+        <div class="stamp"><b>${r.n}</b><small>${r.finale ? 'Finale' : 'Entry'}</small></div>
+        <div class="fields">${r.f.map((lab, i) => `
+          <div class="field">${lab}${i === 0 && r.tag ? `<span class="tag">${r.tag}</span>` : ''}<span class="fill"></span></div>`).join('')}
+        </div>
+        <div class="pts"><i></i>Pts</div>
+      </div>`).join('');
+    sheet.append(card);
+  }
+</script>
+<script>{{INCLUDE:shared/lockup.js}}</script>
+</body>
+</html>
