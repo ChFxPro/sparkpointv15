@@ -189,7 +189,7 @@ window.SHOW = {
       "title": "Question 2",
       "video": "trivia/question_q02.mp4",
       "autoAdvance": false,
-      "notes": "Two parts, a point each: \"Name the film. Then, what's its new title? One letter changes.\" About 40 seconds."
+      "notes": "Two parts, a point each: \"Which holiday film is this scene from? And retitled for its new star, what's it called now? Remember, one letter changes.\" About 40 seconds."
     },
     {
       "id": "trv-08",
@@ -197,7 +197,7 @@ window.SHOW = {
       "title": "Question 3",
       "video": "trivia/quiz_q03_dove.mp4",
       "autoAdvance": false,
-      "notes": "Plays with sound, 28 s. When it ends, go on to the question."
+      "notes": "Plays with sound, 14 s. When it ends, go on to the question."
     },
     {
       "id": "trv-09",
@@ -205,7 +205,7 @@ window.SHOW = {
       "title": "Question 3",
       "video": "trivia/question_q03.mp4",
       "autoAdvance": false,
-      "notes": "Two parts, a point each: \"Name the film. Then, what's its new title? One letter changes.\" About 40 seconds."
+      "notes": "Two parts, a point each: \"Which holiday film is this scene from? And retitled for its new star, what's it called now? Remember, one letter changes.\" About 40 seconds."
     },
     {
       "id": "trv-10",
@@ -221,7 +221,7 @@ window.SHOW = {
       "title": "Question 4",
       "video": "trivia/question_q04.mp4",
       "autoAdvance": false,
-      "notes": "Two parts, a point each: \"Name the film. Then, what's its new title? One letter changes.\" About 40 seconds."
+      "notes": "Two parts, a point each: \"Which holiday film is this scene from? And retitled for its new star, what's it called now? Remember, one letter changes.\" About 40 seconds."
     },
     {
       "id": "trv-12",
