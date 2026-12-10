@@ -7,7 +7,7 @@
 //   npm run print:gala                 # everything
 //   npm run print:gala -- invite social  # just some groups
 //
-// Groups: logo, invite, social, tickets, share, trips, campaign, guide. Output goes to
+// Groups: logo, invite, social, tickets, share, trips, campaign, trivia, guide. Output goes to
 // output/gala-print/ (git-ignored).
 
 import { createRequire } from 'node:module';
@@ -327,6 +327,30 @@ const groups = {
     }
   },
 
+  // Holiday movie trivia (Gala_Trivia_2026/QUIZ_RUNDOWN.md): the table answer card,
+  // two to a letter sheet and one per 5.5 x 8.5 page, and the emcee's one-page cue card.
+  async trivia(page) {
+    const dir = join(OUT, 'trivia');
+    await mkdir(dir, { recursive: true });
+    await open(page, 'trivia-card.html', 1056, 816, 2);
+    const over = await page.evaluate(() => [...document.querySelectorAll('.card .content')].some((c) => c.scrollHeight > c.clientHeight + 1));
+    if (over) console.warn('  ! trivia card: content runs past its frame');
+    await page.screenshot({ path: join(dir, 'gala-trivia-answer-card-2up-preview.png'), type: 'png' });
+    await page.pdf({ path: join(dir, 'gala-trivia-answer-card-2up-letter.pdf'), width: '11in', height: '8.5in', printBackground: true, preferCSSPageSize: true });
+    console.log('trivia/gala-trivia-answer-card-2up-letter.pdf');
+    await page.addStyleTag({ content: '@page { size: 5.5in 8.5in; margin: 0; } html, body { width: 5.5in !important; }' });
+    await page.evaluate(() => document.body.classList.add('single'));
+    await page.setViewport({ width: 528, height: 816, deviceScaleFactor: 2 });
+    await page.pdf({ path: join(dir, 'gala-trivia-answer-card-5.5x8.5.pdf'), width: '5.5in', height: '8.5in', printBackground: true, preferCSSPageSize: true });
+    console.log('trivia/gala-trivia-answer-card-5.5x8.5.pdf');
+    await open(page, 'trivia-cue.html', 816, 1056, 2);
+    const overCue = await page.evaluate(() => { const c = document.querySelector('.content'); return c.scrollHeight > c.clientHeight + 1; });
+    if (overCue) console.warn('  ! trivia cue card: content runs past the page');
+    await page.screenshot({ path: join(dir, 'gala-trivia-emcee-cue-card-preview.png'), type: 'png' });
+    await page.pdf({ path: join(dir, 'gala-trivia-emcee-cue-card-letter.pdf'), format: 'letter', printBackground: true, preferCSSPageSize: true });
+    console.log('trivia/gala-trivia-emcee-cue-card-letter.pdf');
+  },
+
   // The "00 Start here" guide for the Drive folder. Its thumbnails are the
   // other groups' output (and the email's, from npm run invite:gala), so run
   // it after them.
@@ -340,7 +364,7 @@ const groups = {
   },
 };
 
-const order = ['logo', 'invite', 'social', 'tickets', 'share', 'trips', 'campaign', 'guide'];
+const order = ['logo', 'invite', 'social', 'tickets', 'share', 'trips', 'campaign', 'trivia', 'guide'];
 const asked = process.argv.slice(2);
 for (const name of asked) {
   if (!order.includes(name)) throw new Error(`Unknown group "${name}". Use: ${order.join(', ')}`);

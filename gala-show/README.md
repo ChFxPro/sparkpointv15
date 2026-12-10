@@ -8,6 +8,14 @@ double-hairline rule, a double frame round each page, and trips numbered as
 connections ("Connection 01").
 It runs the room: the holding loop, the welcome, the year in review, staff and board
 recognition, the travel experience, and the thank-you with a QR code for giving.
+Just before the travel experience sits **Holiday Movie Trivia** (38 pages, about 18
+minutes): ten questions played by table on a printed answer card, every answer at the
+end, then a stand-up count for the winner. Its pages are dividers plus video pages whose
+files live in `show/media/trivia/` (31 MP4s, about 230 MB, kept out of git like the rest
+of the media). They're built in `Gala_Trivia_2026/quiz/` (question, answer and scoring
+slides by `render_slides.mjs`; the scene clips from the trivia packages), and the emcee's
+words are in each page's notes and on the printed cue card
+(`npm run print:gala -- trivia` at the repo root).
 
 The travel experience follows the trip kit in
 `Branding/Gala/WorldOfConnections/trips/` (`README.md` for the rules, `trips.json` for
@@ -32,7 +40,7 @@ Chrome. No install, no internet.
 
 ## On the night
 
-1. Copy `show/` to the show laptop, with the videos in `show/media/` (see the README there).
+1. Copy `show/` to the show laptop, with the videos in `show/media/` (see the README there), including `show/media/trivia/`.
 2. Open `show/index.html` in **Chrome**. Press **F** for full screen.
 3. In the editor (**E**), click **Check media files**. Then press **E** again to close it.
 4. Turn off sleep and notifications on the laptop; set sound to the room's speakers.
