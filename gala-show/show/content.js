@@ -429,7 +429,7 @@ window.SHOW = {
       "title": "And the winner is…",
       "video": "trivia/card_stand_up.mp4",
       "autoAdvance": false,
-      "notes": "\"Stand up if your table has 8 or more… 10… 12… 14… 16… 17.\" Count up until one table is left standing. If the last tables all sit at once, the ones standing before tie: read their tiebreak numbers, and closest to 25,000 wins."
+      "notes": "\"Stand up if your table has 8 or more… 10… 12… 14… 16… 17.\" Count up until one table is left standing. The count goes up in twos, so when the last tables sit at once, ask each for its exact score: highest wins. Only if they’re level, read their tiebreak numbers, and closest to 25,000 wins."
     },
     {
       "id": "trv-38",
