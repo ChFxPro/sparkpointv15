@@ -141,7 +141,7 @@ window.SHOW = {
       "number": "",
       "title": "Holiday Movie Trivia",
       "subtitle": "Ten questions · one card per table\nEvery answer at the end",
-      "notes": "Say: \"Time for Holiday Movie Trivia! Ten questions in three rounds and a finale. Every scene is a famous holiday movie, recast with our Western North Carolina neighbors. One card per table: work it out together, and we give every answer at the end. Seventeen points are up for grabs.\" About 18 minutes in all. Cards and pens are on the tables."
+      "notes": "Say: \"Time for Holiday Movie Trivia! Ten questions in three rounds and a finale. Every scene is a famous holiday movie, recast with our Western North Carolina neighbors. One card per table: work it out together, and we give every answer at the end. Seventeen points are up for grabs.\" About 20 minutes in all. Cards and pens are on the tables."
     },
     {
       "id": "trv-02",

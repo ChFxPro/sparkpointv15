@@ -8,7 +8,7 @@ double-hairline rule, a double frame round each page, and trips numbered as
 connections ("Connection 01").
 It runs the room: the holding loop, the welcome, the year in review, staff and board
 recognition, the travel experience, and the thank-you with a QR code for giving.
-Just before the travel experience sits **Holiday Movie Trivia** (38 pages, about 18
+Just before the travel experience sits **Holiday Movie Trivia** (38 pages, about 20
 minutes): ten questions played by table on a printed answer card, every answer at the
 end, then a stand-up count for the winner. Its pages are dividers plus video pages whose
 files live in `show/media/trivia/` (31 MP4s, about 230 MB, kept out of git like the rest
