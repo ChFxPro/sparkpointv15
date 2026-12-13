@@ -1,0 +1,149 @@
+/* The event kit's preview page (EventKitPreviewPage.tsx). Every colour and the
+   display face come from the event's source through custom properties. */
+.ekp {
+  min-height: 100vh;
+  background: var(--ekp-bg);
+  color: var(--ekp-text);
+  font-family: var(--ekp-display);
+}
+
+.ekp-empty {
+  padding: 4rem 1.5rem;
+  font-family: system-ui, sans-serif;
+}
+
+.ekp-flag {
+  margin: 0;
+  padding: 0.6rem 1rem;
+  background: var(--ekp-highlight);
+  color: var(--ekp-surface);
+  font: 600 0.8rem/1.3 system-ui, sans-serif;
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+
+.ekp-hero {
+  display: grid;
+  justify-items: center;
+  gap: 2rem;
+  padding: clamp(4rem, 10vw, 8rem) 1.5rem clamp(3rem, 7vw, 5rem);
+  text-align: center;
+}
+
+.ekp-lockup {
+  margin-top: 0.4em;
+  font-size: calc(clamp(64px, 11vw, 136px) * var(--ekp-lockup-scale, 1));
+}
+
+.ekp-tagline {
+  margin: 0;
+  font-size: clamp(1.25rem, 2.6vw, 1.9rem);
+  font-weight: 300;
+}
+
+.ekp-tagline em {
+  color: var(--ekp-accent);
+  font-weight: 600;
+}
+
+.ekp-facts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem 3rem;
+  margin: 0;
+  padding: 1.25rem 2rem;
+  border-block: 1px solid color-mix(in srgb, var(--ekp-accent) 55%, transparent);
+}
+
+.ekp-facts dt {
+  color: var(--ekp-accent);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.ekp-facts dd {
+  display: grid;
+  gap: 0.2rem;
+  margin: 0.35rem 0 0;
+  font-size: 1.15rem;
+}
+
+.ekp-facts dd span {
+  opacity: 0.8;
+  font-size: 0.95rem;
+}
+
+.ekp-summary {
+  max-width: 38rem;
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  opacity: 0.9;
+}
+
+.ekp-items {
+  padding: clamp(3rem, 7vw, 5rem) 1.5rem;
+  background: var(--ekp-surface);
+  color: var(--ekp-ink);
+}
+
+.ekp-items h2 {
+  margin: 0 auto 2rem;
+  max-width: 68rem;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 600;
+}
+
+.ekp-items ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1.25rem;
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.ekp-items ol > li {
+  padding: 1.5rem;
+  border: 1px solid color-mix(in srgb, var(--ekp-ink) 16%, transparent);
+  border-top: 3px solid var(--ekp-accent);
+  background: color-mix(in srgb, var(--ekp-surface) 85%, white);
+}
+
+.ekp-num {
+  margin: 0;
+  color: var(--ekp-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.ekp-items h3 {
+  margin: 0.5rem 0 0.75rem;
+  font-size: 1.35rem;
+  line-height: 1.2;
+}
+
+.ekp-items ol > li > p {
+  margin: 0 0 0.75rem;
+  line-height: 1.55;
+}
+
+.ekp-items ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  color: var(--ekp-muted);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.ekp-price {
+  margin-top: 1rem;
+  color: var(--ekp-ink);
+  font-weight: 700;
+}

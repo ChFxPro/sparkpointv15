@@ -1,3 +1,5 @@
+import { GALA_2026 } from './events/gala-2026.generated';
+
 export type EventCategory =
   | 'Convening'
   | 'Workshop'
@@ -19,19 +21,19 @@ export const GALA_PARTNER_FORM_URL =
 // the Events listing. Tickets aren't on sale yet: set GALA_TICKETS_URL to the
 // purchase link and every ticket button switches from "on sale soon" to
 // "Get tickets".
+// These come from the Gala's event source, events/gala-2026/event.json, through
+// the event kit's generated module (`npm run event -- build gala-2026`).
 export const GALA_VENUE = {
-  name: 'Connestee Falls Clubhouse',
-  street: '98 Overlook Clubhouse Dr',
-  city: 'Brevard',
-  region: 'NC',
-  postalCode: '28712',
-  mapUrl:
-    'https://www.google.com/maps/search/?api=1&query=Connestee+Falls+Clubhouse+98+Overlook+Clubhouse+Dr+Brevard+NC+28712',
+  name: GALA_2026.venue.name,
+  street: GALA_2026.venue.street,
+  city: GALA_2026.venue.city,
+  region: GALA_2026.venue.region,
+  postalCode: GALA_2026.venue.postalCode,
+  mapUrl: GALA_2026.venue.mapUrl,
 };
-export const GALA_TICKET_PRICE = 100;
+export const GALA_TICKET_PRICE: number = GALA_2026.tickets.price;
 export const GALA_TICKET_PRICE_LABEL = `$${GALA_TICKET_PRICE} per person`;
-export const GALA_TICKETS_URL: string | null =
-  'https://secure.yoursparkpoint.org/store/p/2026-sparkpoint-gala';
+export const GALA_TICKETS_URL: string | null = GALA_2026.tickets.url;
 
 export interface SparkPointEvent {
   id: string;
@@ -80,11 +82,11 @@ export const EVENTS: SparkPointEvent[] = [
     presenter: 'The SparkPoint Gala',
     galaLockup: true,
     category: 'Fundraiser',
-    startDate: '2026-12-11T18:00:00-05:00',
-    // 6:00–9:00 p.m., as on the Gala page (#275).
-    endDate: '2026-12-11T21:00:00-05:00',
-    dateLabel: 'Friday, December 11, 2026',
-    timeLabel: '6:00–9:00 p.m.',
+    // Date and time from the source (6:00–9:00 p.m., as on the Gala page, #275).
+    startDate: GALA_2026.date.start,
+    endDate: GALA_2026.date.end,
+    dateLabel: GALA_2026.derived.dateLong,
+    timeLabel: GALA_2026.derived.timeRange,
     locationName: GALA_VENUE.name,
     locationLabel: `${GALA_VENUE.street}, ${GALA_VENUE.city}, ${GALA_VENUE.region} ${GALA_VENUE.postalCode}`,
     // Matches the Gala page's lead (#275): the evening first, the trips as its

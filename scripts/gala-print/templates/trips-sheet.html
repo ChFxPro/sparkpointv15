@@ -181,8 +181,8 @@
       <div class="foot">
         <div>
           <p class="divider"><i></i><b></b><img src="{{PUBLIC}}/assets/brand/sparkmark-256.webp" alt="" /><b></b><i></i></p>
-          <p class="when">Friday, December 11, 2026 · 6 p.m.</p>
-          <p class="where">Connestee Falls Clubhouse · Brevard, NC</p>
+          <p class="when">{{EV:dateLong}} · {{EV:startTime}}</p>
+          <p class="where">{{EV:venue.name}} · {{EV:venuePlace}}</p>
         </div>
       </div>
       <p class="credits cover-credits" id="cover-credits"></p>
@@ -224,14 +224,14 @@
             <li>Prices are for the whole package, for two (Cortona for four). Airfare and local taxes aren’t included; taxes are paid when you set your travel dates.</li>
             <li>Travel any time within three years, with no blackout dates.</li>
             <li>Part of every trip’s price is a tax-deductible gift to SparkPoint, and a portion helps bring the Transylvania Resilience Hub to life.</li>
-            <li>Guests choose their trip at the Gala on Friday, December 11. Tickets are $100 per person.</li>
+            <li>Guests choose their trip at the Gala on {{EV:dateWeekday}}. Tickets are {{EV:ticketPriceLabel}}.</li>
           </ul>
         </section>
         <section>
           <h2>Good to keep in mind</h2>
           <ul class="dia">
             <li><b>Keep the photo credits.</b> Each card names its photographer, as the photo’s licence requires, so please don’t crop it off.</li>
-            <li><b>Talk about choosing at the Gala</b> on December 11: that’s the night to choose.</li>
+            <li><b>Talk about choosing at the Gala</b> on {{EV:dateMonthDay}}: that’s the night to choose.</li>
             <li><b>Not sure of an answer?</b> Note the question and pass it to the SparkPoint team rather than guessing.</li>
           </ul>
         </section>
@@ -261,10 +261,10 @@
       <p class="fine">Prices are for the whole package. Part of every trip’s price is a tax-deductible gift to SparkPoint. Airfare and local taxes aren’t included; taxes are paid when you set your travel dates. Each trip covers hotels, tours and transfers on the ground.</p>
       <div class="foot">
         <div>
-          <p class="when">Friday, December 11, 2026 · 6 p.m.</p>
-          <p class="where">Connestee Falls Clubhouse · 98 Overlook Clubhouse Dr, Brevard, NC<br />Gala tickets $100 per person</p>
+          <p class="when">{{EV:dateLong}} · {{EV:startTime}}</p>
+          <p class="where">{{EV:venue.name}} · {{EV:venue.street}}, {{EV:venuePlace}}<br />Gala tickets {{EV:ticketPriceLabel}}</p>
         </div>
-        <div class="qr"><p>See every trip<br />and its film<br /><span class="lt"></span></p><div class="code"><img src="{{ASSETS}}/trips-qr.svg" alt="" /></div></div>
+        <div class="qr"><p>See every trip<br />and its film<br /><span class="lt"></span></p><div class="code"><img src="{{BUILD}}/qr-items.svg" alt="" /></div></div>
       </div>
     </div>
   </section>
@@ -290,11 +290,11 @@
       <div class="gala">
         <div class="lk-slot"></div>
         <div class="d">
-          <p class="when">Friday, December 11, 2026 · 6 p.m.</p>
-          <p>Connestee Falls Clubhouse<br />98 Overlook Clubhouse Dr, Brevard, NC 28712<br />Gala tickets $100 per person</p>
+          <p class="when">{{EV:dateLong}} · {{EV:startTime}}</p>
+          <p>{{EV:venue.name}}<br />{{EV:venueAddress}}<br />Gala tickets {{EV:ticketPriceLabel}}</p>
           <p class="give">A portion of every trip comes home to help bring the Transylvania Resilience Hub to life. Part of every trip’s price is a tax-deductible gift to SparkPoint.</p>
         </div>
-        <div class="qr"><div class="code"><img src="{{ASSETS}}/trips-qr.svg" alt="" /></div><p class="lt"></p></div>
+        <div class="qr"><div class="code"><img src="{{BUILD}}/qr-items.svg" alt="" /></div><p class="lt"></p></div>
       </div>
       <p class="credits" id="credits"></p>
     </div>

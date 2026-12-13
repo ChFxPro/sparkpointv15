@@ -1,0 +1,47 @@
+/* The kit's print styles. Colours and the face come from the event's source. */
+@page { margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: {{EV:colors.background}};
+  color: {{EV:colors.text}};
+  font-family: {{EV:raw:fonts.display.stack}};
+  -webkit-font-smoothing: antialiased;
+}
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  text-align: center;
+}
+.frame {
+  position: absolute;
+  inset: var(--inset, 22px);
+  border: 1px solid color-mix(in srgb, {{EV:colors.accent}} 60%, transparent);
+  outline: 1px solid color-mix(in srgb, {{EV:colors.accent}} 35%, transparent);
+  outline-offset: 6px;
+  pointer-events: none;
+}
+.kicker {
+  margin: 0;
+  color: {{EV:colors.accent}};
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+.rule { display: flex; align-items: center; gap: 12px; }
+.rule span {
+  width: 90px; height: 5px;
+  border-top: 1px solid {{EV:colors.accent}};
+  border-bottom: 1px solid {{EV:colors.accent}};
+}
+.rule i { width: 10px; height: 10px; rotate: 45deg; background: {{EV:colors.highlight}}; }
+.tagline { margin: 0; font-weight: 300; font-style: italic; }
+.tagline em { color: {{EV:colors.accent}}; font-style: normal; font-weight: 600; }
+.facts { margin: 0; line-height: 1.5; }
+.facts b { color: {{EV:colors.accent}}; font-weight: 600; }
+.qr { background: {{EV:colors.surface}}; padding: 10px; border-radius: 4px; line-height: 0; }
+.qr img { width: 100%; height: auto; }

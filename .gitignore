@@ -49,3 +49,8 @@ public/assets/backporch/dev-unfurl/
 
 # BackPorch backfill local preview (npm run porch:backfill:preview)
 .backfill-preview.json
+
+# Event kit: private numbers (list prices, margins) never go in git
+events/*/private.json
+# Event kit: filled template copies made during an invitation render
+scripts/gala-invitation/.build-*.html

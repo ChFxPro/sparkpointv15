@@ -1,0 +1,65 @@
+{
+  "$schema": "../../event-kit/schema/event.schema.json",
+  "kitVersion": "__KIT__",
+  "id": "__ID__",
+  "status": "planning",
+  "name": {
+    "full": "__NAME__",
+    "byline": "The SparkPoint __KIND__",
+    "subline": "",
+    "fullTitle": "__NAME__: SparkPoint __KIND__",
+    "label": "__NAME__, the SparkPoint __KIND__",
+    "casual": "the __KIND__",
+    "board": "SPARKPOINT",
+    "lockup": { "kicker": "", "hero": "__NAME__", "ribbon": "" }
+  },
+  "tagline": { "text": "", "lead": "", "accent": "" },
+  "category": "Community",
+  "date": { "start": "__START__", "end": "__END__", "timeZone": "America/New_York" },
+  "venue": {
+    "name": "Venue to be confirmed",
+    "shortName": "Venue",
+    "boardName": "VENUE",
+    "street": "",
+    "city": "Brevard",
+    "region": "NC",
+    "postalCode": "28712",
+    "mapUrl": ""
+  },
+  "home": { "name": "Brevard", "lat": 35.23, "lon": -82.73 },
+  "tickets": { "price": null, "currency": "USD", "url": null },
+  "links": { "site": "https://yoursparkpoint.org", "pagePath": "/events/__ID__", "shortPath": null, "itemsAnchor": "#items" },
+  "summary": "",
+  "palette": {
+    "night": "#1f1b26",
+    "plum": "#5b2a5e",
+    "pink": "#e03694",
+    "gold": "#fdb515",
+    "cream": "#f7f1e5",
+    "ink": "#1b1a1f",
+    "muted": "#5f5a52"
+  },
+  "roles": { "background": "night", "surface": "cream", "ink": "ink", "text": "cream", "accent": "gold", "highlight": "pink", "muted": "muted" },
+  "fonts": {
+    "display": { "family": "Josefin Sans", "stack": "'Josefin Sans Variable', 'Josefin Sans', sans-serif", "package": "@fontsource-variable/josefin-sans" }
+  },
+  "tokens": { "prefix": "ev-__ID__", "selectors": [".event-__ID__"] },
+  "lockup": {
+    "dark": { "face": "#f7f1e5", "gap": "#1f1b26", "edge": "#fdb515", "acc": "#fdb515", "by": "#f7f1e5", "line": "rgba(247, 241, 229, 0.22)", "ray": "rgba(253, 181, 21, 0.22)", "route": "rgba(253, 181, 21, 0.8)" },
+    "light": { "face": "#1f1b26", "gap": "#f7f1e5", "edge": "#e03694", "acc": "#5b2a5e", "by": "#5f5a52", "line": "rgba(27, 26, 31, 0.15)", "ray": "rgba(91, 42, 94, 0.2)", "route": "rgba(224, 54, 148, 0.7)" }
+  },
+  "items": {
+    "kind": "item",
+    "noun": { "one": "item", "many": "items", "numbered": "No." },
+    "showPrices": false,
+    "list": []
+  },
+  "rules": {
+    "bannedWords": ["auction", "bidding", "winning bid"],
+    "bannedFonts": [],
+    "privateFields": ["listPrice", "sparkpointShare", "buyers"],
+    "credit": { "required": ["CC BY", "CC BY-SA"], "never": ["Envato", "CC0"] },
+    "surfaces": ["src/data/events/__ID__.generated.ts"]
+  },
+  "deck": { "lockedSlide": "title" }
+}

@@ -19,6 +19,14 @@ const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '..', '..');
 const require = createRequire(join(root, 'package.json'));
 const puppeteer = require('puppeteer');
+const QRCode = require('qrcode');
+
+// The Gala's facts (date, venue, ticket price and links) come from its event
+// source, events/gala-2026/event.json, through the event kit: templates write
+// {{EV:dateLong}}, {{EV:venue.name}} and so on, never the facts themselves.
+const { loadEvent } = await import(pathToFileURL(join(root, 'event-kit', 'lib', 'load.mjs')).href);
+const { fillEvent } = await import(pathToFileURL(join(root, 'event-kit', 'lib', 'fill.mjs')).href);
+const EVENT = loadEvent('gala-2026');
 
 const OUT = join(root, 'output', 'gala-print');
 const BUILD = join(OUT, '.build');
@@ -33,7 +41,22 @@ const placeholders = {
   ASSETS: pathToFileURL(join(here, 'assets')).href,
   OUTPUT: pathToFileURL(OUT).href,
   INVITATION: pathToFileURL(join(root, 'output', 'gala-invitation')).href,
+  BUILD: pathToFileURL(BUILD).href,
 };
+
+// QR codes are made from the source's links on every render ({{BUILD}}/qr-*.svg),
+// with the settings that made the Gala's originals (qrcode package, level Q, no
+// margin, night ink), so they come out identical. The ticket QR is the one
+// exception: assets/ticket-qr.svg was made with bwip-js; the invite render
+// checks that it still decodes to the source's ticket link.
+async function writeQrCodes() {
+  await mkdir(BUILD, { recursive: true });
+  const codes = { short: EVENT.derived.shortUrl, items: EVENT.derived.itemsUrl };
+  for (const [name, url] of Object.entries(codes)) {
+    const svg = await QRCode.toString(url, { type: 'svg', errorCorrectionLevel: 'Q', margin: 0, color: { dark: '#0b1322', light: '#0000' } });
+    await writeFile(join(BUILD, `qr-${name}.svg`), svg);
+  }
+}
 
 async function prepare(template) {
   let html = await readFile(join(here, 'templates', template), 'utf8');
@@ -46,6 +69,7 @@ async function prepare(template) {
     if (!(key in placeholders)) throw new Error(`Unknown placeholder ${match} in ${template}`);
     return placeholders[key];
   });
+  html = fillEvent(html, EVENT, template);
   const file = join(BUILD, template);
   await writeFile(file, html);
   return pathToFileURL(file).href;
@@ -60,7 +84,7 @@ async function open(page, template, width, height, scale) {
   await new Promise((resolve) => setTimeout(resolve, 300));
 }
 
-const TICKET_URL = 'https://secure.yoursparkpoint.org/store/p/2026-sparkpoint-gala';
+const TICKET_URL = EVENT.tickets.url;
 
 // The board's trip promo: trip facts from src/data/galaTrips.ts (the site's port
 // of the trip kit), including the public prices, plus the lines and highlights in
@@ -97,7 +121,7 @@ async function loadPromoTrips() {
       creditShort: t.image.credit.replace(', via Wikimedia Commons', ''),
     };
   });
-  return { trips, link: promo.link, linkText: promo.linkText };
+  return { trips, link: EVENT.derived.itemsUrl, linkText: EVENT.derived.pageUrlBare };
 }
 
 async function openWith(page, template, width, height, scale, data) {
@@ -349,6 +373,7 @@ for (const name of asked) {
 const run = asked.length ? order.filter((name) => asked.includes(name) || (name === 'logo' && asked.includes('share'))) : order;
 
 await mkdir(BUILD, { recursive: true });
+await writeQrCodes();
 // Chromium refuses to start as root without --no-sandbox (root-based dev or CI
 // containers); the templates are local files, so dropping the sandbox there is fine.
 const args = ['--allow-file-access-from-files'];

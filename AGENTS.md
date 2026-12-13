@@ -18,6 +18,7 @@ SparkPoint's website: Vite + React, prerendered and deployed to GitHub Pages. Th
 | `docs/rules/collab-lab.md` | `/collaboration-lab/media` and `/b-roll`, `src/pages/collabLab/` |
 | `docs/rules/resilience-hub.md` | `/resilience-hub`, `src/pages/resilienceHub/` |
 | `docs/rules/programs-and-brands.md` | `/programs`, `/programs/:slug`, `/partners`, `/community-connectors`, program logos and brand kits, `Sparkmark.tsx` |
+| `docs/rules/event-kit.md` | `event-kit/`, `events/`, `src/data/events/`, `EventLockup`, `/internal/events/:id` |
 | `docs/rules/site.md` | intake, SEO and structured data, origin and sitemap, menu, events hub, press, internal tools, redirects, impact metrics, `supabase/functions/` |
 
 `docs/rules/CHANGES.md` lists what was fixed or cut when these files were split out of this one (2026-12-13).
@@ -52,6 +53,8 @@ SparkPoint's website: Vite + React, prerendered and deployed to GitHub Pages. Th
 - The parking-drawing entry list (buyers' personal data) never enters the repo.
 - After a Gala media sync (`npm run gala:trip-media` or `gala:trailer`), run `npm run gala:media-upload` before merging.
 
+- An event's facts live only in `events/<id>/event.json`; regenerate with `npm run event -- build <id>` and never edit a generated file (`npm run event -- check --all` runs in `prebuild`). Private numbers go only in the git-ignored `events/<id>/private.json`.
+
 ### Privacy and partners
 - No tracking parameters anywhere; YouTube and Vimeo load nothing until play; the passport maker never uploads, saves or tracks a photo.
 - No Zoom link anywhere on the site; don't name a host for the post-convening session.
@@ -74,6 +77,6 @@ Each route's detail is in the rule file named after it.
 - `/programs`, `/programs/:slug`, `/partners`, `/sponsors` → `/partners` (programs-and-brands)
 - `/resilience-hub` (resilience-hub) · `/directory`, `/directory/:id` (site)
 - `/rural-health-convening` (rural-health) · `/rural-health-convening/photos` (photo-share, unlisted) · `/collaboration-lab/media`, `/collaboration-lab/media/b-roll` (collab-lab)
-- `/internal`, `/internal/login`, `/internal/reports`, `/internal/reports/:reportType/:period`, `/internal/status` (site); `/internal/backporch`, `/internal/lab` (backporch)
+- `/internal`, `/internal/login`, `/internal/reports`, `/internal/reports/:reportType/:period`, `/internal/status` (site); `/internal/backporch`, `/internal/lab` (backporch); `/internal/events/:id`, dev server only (event-kit)
 - Redirects: `/gala`, `/p/gala` → `/events/sparkpoint-gala`; `/rh_tickets`, `/tickets/wncrrhc` → `/rural-health-convening`; `/pcr_collab` → `/events/thrive-at-five`; `/partner`, `/volunteer`, `/contact` → `/intake?intent=…`; `/newsletter`, `/donations` → Squarespace
 - `/intake` (`?intent=contact|volunteer|partner`) (site)

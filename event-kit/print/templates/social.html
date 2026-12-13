@@ -1,0 +1,21 @@
+<!doctype html>
+<!-- The kit's social square, 1080 × 1080, filled from the event source. -->
+<html lang="en"><head><meta charset="utf-8"><title>{{EV:name.full}} social</title>
+<style>{{FONTFACE}}
+{{INCLUDE:shared.css}}
+.card { width: 1080px; height: 1080px; gap: 40px; padding: 120px; --inset: 40px; }
+.lockup { font-size: calc(190px * {{EV:lockupScale}}); margin-top: 0.5em; }
+.kicker { font-size: 26px; }
+.tagline { font-size: 44px; }
+.facts { font-size: 34px; }
+</style></head>
+<body>
+<div class="card">
+  <div class="frame"></div>
+  <p class="kicker">Save the date</p>
+  {{LOCKUP}}
+  <div class="rule"><span></span><i></i><span></span></div>
+  <p class="facts"><b>{{EV:dateWeekday}}</b> · {{EV:startTime}}<br>{{EV:venue.name}} · {{EV:venuePlace}}</p>
+  <p class="tagline">{{EV:tagline.lead}} <em>{{EV:tagline.accent}}</em></p>
+</div>
+</body></html>

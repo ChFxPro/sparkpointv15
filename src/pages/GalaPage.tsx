@@ -31,6 +31,7 @@ import { GalaTrips } from './GalaTrips';
 import { GalaTrailer } from './GalaTrailer';
 import { GalaTravelPartner } from './GalaTravelPartner';
 import { markReturn, type JoinMeReturn } from './galaJoinMe/returnTo';
+import '../data/events/gala-2026.tokens.generated.css';
 import './gala.css';
 
 const BASE = import.meta.env.BASE_URL;
