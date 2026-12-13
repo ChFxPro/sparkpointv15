@@ -228,6 +228,7 @@ export function dateDrift(ev, files, root = ROOT) {
   const wantDay = String(Number(want.split(' ')[1]));
   const counts = new Map();
   for (const file of files) {
+    if (/\.generated\.(ts|css)$/.test(file)) continue;
     const text = stripComments(readFileSync(file, 'utf8'), extname(file));
     for (const m of text.matchAll(re)) {
       const month = m[1].toLowerCase().slice(0, 3);

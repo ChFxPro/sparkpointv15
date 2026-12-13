@@ -49,7 +49,7 @@ Edit `invitation.config.json`, then run the command again.
   `listPrice` here: the render stops if a trip has one, and warns whenever
   prices are on.
 - **Trip photos**: each card shows the trip's hero still (`01`) from
-  `trips/<id>/pack/stills/`, copied into `assets/trips/` at 1600 px, with
+  `trips/<id>/pack/stills/`, read from the site's own copy in `public/assets/events/gala/trips/` at 1600 px, with
   `photoAlt`, `photoPlace`, `photoCredit` and `photoSource` from that folder's
   `stills.json`. Most are CC BY or CC BY-SA, so the card prints the credit on
   the photo, and the email adds a credits text block (below). To swap a photo,
@@ -330,3 +330,14 @@ with eight trips around the world to choose from (Greece, Iceland, Cortona,
 Scotland, South Africa, Portugal, Costa Rica and an Alaska cruise), each one
 available to every guest at a set price, giving back to the Transylvania
 Resilience Hub. Tickets are on sale now, $100 per person.
+
+## Facts come from the event source
+
+Since the event kit (2026-12-13), `invitation.config.json` holds only the
+invitation's own choices: `showPrices`, `tickets.live`, each trip's short route
+line (`routes`) and two longer board names (`boards`). Everything else (date,
+venue, ticket price and link, page link, and the eight trips with their photos
+and credits) comes from the Gala's source, `events/gala-2026/event.json`, and the
+templates write `{{EV:…}}` placeholders instead of the date. The trip photos are
+read from `public/assets/events/gala/trips/` (the copies that used to sit in
+`assets/trips/` were byte-identical and are gone). See `event-kit/README.md`.

@@ -9,9 +9,11 @@
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
+const walk = (obj, path) => path.split('.').reduce((o, k) => (o == null ? undefined : o[k]), obj);
+
 export function lookup(ev, path) {
-  if (ev.derived && path in ev.derived) return ev.derived[path];
-  return path.split('.').reduce((o, k) => (o == null ? undefined : o[k]), ev);
+  const derived = ev.derived ? walk(ev.derived, path) : undefined;
+  return derived !== undefined ? derived : walk(ev, path);
 }
 
 export function fillEvent(text, ev, where = 'template') {

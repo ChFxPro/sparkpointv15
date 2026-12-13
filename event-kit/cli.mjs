@@ -7,7 +7,9 @@
 //   npm run event -- build <id> | --all        site data + tokens
 //   npm run event -- print <id> [group…]       kit print and invitation set
 //   npm run event -- deck slides <id>          item slides for the Slides deck
+//   npm run event -- deck project <id>         a starter Slides project (title, items, thanks)
 //   npm run event -- deck mirror <id> --project <dir> --assets <dir> [--media <json>] [--out <dir>]
+//   npm run event -- deck sheet <id>           screenshot every slide of the offline copy
 //   npm run event -- board <id>                Production House board lines
 
 import { relative } from 'node:path';
@@ -85,10 +87,13 @@ async function main() {
       } else if (sub === 'project') {
         const { writeStarterProject } = await import('./deck/slides.mjs');
         await writeStarterProject(id, flags);
+      } else if (sub === 'sheet') {
+        const { contactSheet } = await import('./deck/contact-sheet.mjs');
+        await contactSheet(id, flags);
       } else if (sub === 'mirror') {
         const { mirror } = await import('./deck/mirror.mjs');
         await mirror(id, flags);
-      } else fail('deck slides <id> | deck project <id> | deck mirror <id> --project <dir> --assets <dir>');
+      } else fail('deck slides <id> | deck project <id> | deck mirror <id> --project <dir> --assets <dir> | deck sheet <id>');
       return;
     }
     default:

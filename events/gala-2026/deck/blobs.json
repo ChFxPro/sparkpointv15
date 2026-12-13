@@ -1,0 +1,13 @@
+{
+  "_about": "Blob ids of pictures already uploaded to the Gala's Slides deck (https://claude.ai/artifact/F2frj1YN6W7RrQ1DGhVRiS), for `npm run event -- deck slides gala-2026`. Only Greece's were read from the live deck (2026-12-13); add the others from each trip slide when the deck is next pulled.",
+  "shared": {
+    "mark": "c8c88348b82b9f29ae49d06002ecdb73"
+  },
+  "items": {
+    "greece": {
+      "poster": "1e8b2297b9d6d20782f55095091a4a02",
+      "loop": "63f36d267c939a015a6147f1c13fb62f",
+      "stamp": "505b180155a971a873bc8608b7d35cdb"
+    }
+  }
+}

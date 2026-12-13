@@ -1,0 +1,99 @@
+/* The kit's starter slide styles. Colours and the display face come from the
+   event's source (roles resolved to colours by the kit). Slides are 1920×1080. */
+section {
+  background: {{EV:colors.background}};
+  color: {{EV:colors.text}};
+  font-family: {{EV:raw:fonts.display.stack}};
+}
+section .frame {
+  position: absolute;
+  inset: 40px;
+  border: 1px solid {{EV:colors.accent}};
+  outline: 1px solid {{EV:colors.accent}};
+  outline-offset: 8px;
+  opacity: 0.55;
+  pointer-events: none;
+}
+section .kicker {
+  color: {{EV:colors.accent}};
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+}
+section .rule {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 34px 0;
+}
+section .rule span {
+  width: 160px;
+  height: 6px;
+  border-top: 1px solid {{EV:colors.accent}};
+  border-bottom: 1px solid {{EV:colors.accent}};
+}
+section .rule i {
+  width: 14px;
+  height: 14px;
+  rotate: 45deg;
+  background: {{EV:colors.highlight}};
+}
+.kit-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.kit-title .name {
+  margin-top: 28px;
+  font-size: 150px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+.kit-title .tagline {
+  font-size: 46px;
+  font-weight: 300;
+  font-style: italic;
+}
+.kit-title .when {
+  margin-top: 60px;
+  font-size: 34px;
+  font-weight: 600;
+}
+.kit-title .where {
+  margin-top: 14px;
+  font-size: 30px;
+  opacity: 0.8;
+}
+.kit-item {
+  display: flex;
+  align-items: center;
+  padding: 0 200px;
+}
+.kit-item .item-title {
+  margin-top: 26px;
+  font-size: 104px;
+  font-weight: 700;
+  line-height: 1.02;
+}
+.kit-item .blurb {
+  max-width: 1200px;
+  font-size: 38px;
+  line-height: 1.4;
+}
+.kit-item .details {
+  margin-top: 34px;
+  padding-left: 34px;
+  font-size: 30px;
+  line-height: 1.6;
+  opacity: 0.85;
+}
+.kit-item .meta {
+  margin-top: 40px;
+  color: {{EV:colors.accent}};
+  font-size: 44px;
+  font-weight: 700;
+}

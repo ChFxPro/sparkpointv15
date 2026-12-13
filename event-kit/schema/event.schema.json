@@ -1,0 +1,155 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yoursparkpoint.org/event-kit/event.schema.json",
+  "title": "SparkPoint event source",
+  "description": "One event's source of truth: events/<id>/event.json. Read by the event kit (event-kit/README.md). Never put buyer lists, personal data or private numbers here; private numbers go in the git-ignored private.json.",
+  "type": "object",
+  "required": ["id", "kitVersion", "name", "date", "venue", "links", "palette", "roles", "fonts", "lockup", "items", "rules"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "kitVersion": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$", "description": "The kit version that made this event." },
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "Also the folder name." },
+    "status": { "type": "string", "enum": ["planning", "live", "past", "test"] },
+    "name": {
+      "type": "object",
+      "required": ["full", "byline", "label", "lockup"],
+      "properties": {
+        "full": { "type": "string" },
+        "byline": { "type": "string" },
+        "subline": { "type": "string" },
+        "fullTitle": { "type": "string", "description": "For page titles, search listings and press." },
+        "label": { "type": "string", "description": "The accessible name of the lockup when it is the h1." },
+        "casual": { "type": "string" },
+        "board": { "type": "string", "maxLength": 16, "description": "Split-flap board wording." },
+        "lockup": {
+          "type": "object",
+          "required": ["hero"],
+          "properties": { "kicker": { "type": "string" }, "hero": { "type": "string" }, "ribbon": { "type": "string" } }
+        }
+      }
+    },
+    "tagline": { "type": "object", "properties": { "text": { "type": "string" }, "lead": { "type": "string" }, "accent": { "type": "string" } } },
+    "category": { "type": "string", "enum": ["Convening", "Workshop", "Community", "Learning", "Fundraiser"] },
+    "date": {
+      "type": "object",
+      "required": ["start", "timeZone"],
+      "properties": {
+        "start": { "type": "string", "format": "date-time" },
+        "end": { "type": "string", "format": "date-time" },
+        "timeZone": { "type": "string", "examples": ["America/New_York"] }
+      }
+    },
+    "venue": {
+      "type": "object",
+      "required": ["name", "city", "region"],
+      "properties": {
+        "name": { "type": "string" },
+        "shortName": { "type": "string" },
+        "boardName": { "type": "string" },
+        "street": { "type": "string" },
+        "city": { "type": "string" },
+        "region": { "type": "string" },
+        "postalCode": { "type": "string" },
+        "mapUrl": { "type": "string" },
+        "entrance": { "type": "object" }
+      }
+    },
+    "home": { "type": "object", "properties": { "name": { "type": "string" }, "lat": { "type": "number" }, "lon": { "type": "number" } } },
+    "tickets": {
+      "type": "object",
+      "properties": { "price": { "type": ["number", "null"] }, "currency": { "type": "string" }, "url": { "type": ["string", "null"] } }
+    },
+    "links": {
+      "type": "object",
+      "required": ["site", "pagePath"],
+      "properties": {
+        "site": { "type": "string" },
+        "pagePath": { "type": "string" },
+        "shortPath": { "type": ["string", "null"] },
+        "itemsAnchor": { "type": "string" },
+        "partnerForm": { "type": "string" }
+      }
+    },
+    "summary": { "type": "string" },
+    "palette": { "type": "object", "additionalProperties": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" } },
+    "roles": {
+      "type": "object",
+      "required": ["background", "surface", "ink", "text", "accent", "highlight"],
+      "additionalProperties": { "type": "string", "description": "A palette name (or a colour)." }
+    },
+    "fonts": {
+      "type": "object",
+      "required": ["display"],
+      "properties": {
+        "display": {
+          "type": "object",
+          "required": ["family", "stack"],
+          "properties": { "family": { "type": "string" }, "stack": { "type": "string" }, "package": { "type": "string" } }
+        },
+        "machine": { "type": "object" }
+      }
+    },
+    "tokens": { "type": "object", "properties": { "prefix": { "type": "string" }, "selectors": { "type": "array", "items": { "type": "string" } } } },
+    "lockup": {
+      "type": "object",
+      "required": ["dark", "light"],
+      "properties": {
+        "master": { "type": "string" },
+        "dark": { "$ref": "#/$defs/lockupTokens" },
+        "light": { "$ref": "#/$defs/lockupTokens" }
+      }
+    },
+    "items": {
+      "type": "object",
+      "required": ["kind", "list"],
+      "properties": {
+        "kind": { "type": "string" },
+        "noun": { "type": "object", "properties": { "one": { "type": "string" }, "many": { "type": "string" }, "numbered": { "type": "string" } } },
+        "showPrices": { "type": "boolean" },
+        "countWord": { "type": "string" },
+        "kit": { "type": "string" },
+        "list": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "name"],
+            "not": { "anyOf": [{ "required": ["listPrice"] }, { "required": ["sparkpointShare"] }] },
+            "properties": {
+              "id": { "type": "string" },
+              "name": { "type": "string" },
+              "price": { "type": ["number", "null"], "description": "The PUBLIC price only." },
+              "image": {
+                "type": "object",
+                "properties": { "credit": { "type": "string", "description": "Only where a licence requires one (CC BY, CC BY-SA)." } }
+              }
+            }
+          }
+        }
+      }
+    },
+    "rules": {
+      "type": "object",
+      "required": ["bannedWords", "privateFields"],
+      "properties": {
+        "bannedWords": { "type": "array", "items": { "type": "string" } },
+        "bannedFonts": { "type": "array", "items": { "type": "string" } },
+        "privateFields": { "type": "array", "items": { "type": "string" } },
+        "credit": { "type": "object", "properties": { "required": { "type": "array" }, "never": { "type": "array" } } },
+        "surfaces": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "mirrors": { "type": "array", "items": { "type": "object", "required": ["path"] } },
+    "brandKit": { "type": "string" },
+    "deck": { "type": "object" }
+  },
+  "$defs": {
+    "lockupTokens": {
+      "type": "object",
+      "required": ["face", "gap", "edge", "acc", "by", "line", "ray", "route"],
+      "properties": {
+        "face": { "type": "string" }, "gap": { "type": "string" }, "edge": { "type": "string" }, "acc": { "type": "string" },
+        "by": { "type": "string" }, "line": { "type": "string" }, "ray": { "type": "string" }, "route": { "type": "string" }
+      }
+    }
+  }
+}

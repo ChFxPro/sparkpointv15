@@ -76,6 +76,15 @@ export const GALA_2026 = {
     "coral": "#f15f48",
     "evergreen": "#10241d"
   },
+  "roles": {
+    "background": "midnight",
+    "surface": "ivory",
+    "ink": "ink",
+    "text": "ivory",
+    "accent": "brass",
+    "highlight": "pink",
+    "muted": "muted"
+  },
   "fonts": {
     "display": {
       "family": "Josefin Sans",
@@ -648,7 +657,17 @@ export const GALA_2026 = {
     "venuePlace": "Brevard, NC",
     "itemCount": 8,
     "itemCountWord": "eight",
-    "itemNames": "Greece, Iceland, Cortona, Scotland, South Africa, Portugal, Costa Rica, and Alaska"
+    "itemNames": "Greece, Iceland, Cortona, Scotland, South Africa, Portugal, Costa Rica, and Alaska",
+    "lockupScale": "1",
+    "colors": {
+      "background": "#0b1322",
+      "surface": "#f7f1e5",
+      "ink": "#1b1a1f",
+      "text": "#f7f1e5",
+      "accent": "#d9b56a",
+      "highlight": "#e03694",
+      "muted": "#5f5a52"
+    }
   }
 };
 

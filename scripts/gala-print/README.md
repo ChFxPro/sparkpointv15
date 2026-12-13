@@ -23,7 +23,7 @@ Replace the Drive files after re-rendering.
 | `share` | `share.html` | `share/gala-share-world-of-connections.jpg`, 1200×630; copy it to `public/assets/events/gala/` to update the site |
 | `trips` | `trips-overview.html`, `trips-card.html`, `trips-sheet.html` | The board's trip promo, with prices. `trips/digital/`: an all-eight overview plus one card per trip, JPEG 2160×2700 (1080×1350 at 2x), to text or email. `trips/print/`: a two-sided letter leave-behind as `…-letter-bleed.pdf` (8.75×11.25 in, 0.125 in bleed, for a print shop) and `…-letter.pdf` (8.5×11 in), both with the night front, plus `…-letter-light.pdf` (8.5×11 in, cream paper on both sides: the easy one for a home or office printer), and PNG previews of each side. See "Trip promo" below |
 
-| `campaign` | `campaign.html` | The Thanksgiving-week invite, "Before 2026 ends, let's connect." (2026-11-20): the evening leads, the trips are its optional fundraiser, in three photo versions from the 2025 Gala, close shots rather than the room (that venue is no longer ours): `santa` (Santa greeting guests, the lead), `friends` (guests over drinks) `laughing` (two friends by the hors d'oeuvres) and `lights` (a guest in a necklace of Christmas lights), from the NAS (`Xmas Gala 25/Photos` IMG_2022, IMG_1962, IMG_2004; `Edits/SP_Gala-10.jpg`) into `assets/gala-2025-*.webp`. `campaign/gala-lets-connect-<photo>-…` JPEGs at 1080×1350, 1080×1080 and story 1080×1920 for each, a Connestee Falls version ("Right here at the Clubhouse"), and a printed 5.5×8.5 in card with a QR code to `yoursparkpoint.org/gala` (`assets/gala-short-qr.svg`, checked on render). Shared in Drive under "SP Gala 26 › 10 Thanksgiving invite kit" |
+| `campaign` | `campaign.html` | The Thanksgiving-week invite, "Before 2026 ends, let's connect." (2026-11-20): the evening leads, the trips are its optional fundraiser, in three photo versions from the 2025 Gala, close shots rather than the room (that venue is no longer ours): `santa` (Santa greeting guests, the lead), `friends` (guests over drinks) `laughing` (two friends by the hors d'oeuvres) and `lights` (a guest in a necklace of Christmas lights), from the NAS (`Xmas Gala 25/Photos` IMG_2022, IMG_1962, IMG_2004; `Edits/SP_Gala-10.jpg`) into `assets/gala-2025-*.webp`. `campaign/gala-lets-connect-<photo>-…` JPEGs at 1080×1350, 1080×1080 and story 1080×1920 for each, a Connestee Falls version ("Right here at the Clubhouse"), and a printed 5.5×8.5 in card with a QR code to `yoursparkpoint.org/gala` (`qr-short.svg`, made from the event source's short link on every render). Shared in Drive under "SP Gala 26 › 10 Thanksgiving invite kit" |
 | `guide` | `guide.html` | `00 Start here - A World of Connections asset guide.pdf`, the guide that sits at the top of the Drive folder. It uses the other groups' output (and `npm run invite:gala`'s) as thumbnails, so run it last |
 
 The `share` group uses the dark logo PNG, so it renders `logo` too.
@@ -95,7 +95,7 @@ says, and stops if a trip has no price. The short line under each name and the
 three highlights are in `trips-promo.json`. Prices are always for the whole package
 and read "$6,900 · for two · airfare not included", matching the site's trip cards.
 Never use the kit's internal `listPrice` or SparkPoint's share. The QR code
-(`assets/trips-qr.svg`, made with the `qrcode` package) and the printed link go to
+(`qr-items.svg`, made from the event source's trips link with the `qrcode` package on every render) and the printed link go to
 `yoursparkpoint.org/events/sparkpoint-gala#trips`. Alaska's shore-excursion
 credit is left off until the provider confirms it. Never write "land only" (travel-trade jargon; Jeff, 2026-11-16). A trip can set `priceNote` in `trips-promo.json` to replace "airfare not included" in its price line. Every photo carries its
 `stills.json` credit. The render warns if a card's text or a sheet side runs past
@@ -118,3 +118,16 @@ journey connects back home.", set with *connects back home.* in Josefin 600
 brass. Retired with Atlas: Fraunces, the atlas plates, and the "Atlas Gala"
 nickname. Keep internal notes off every piece: board-member bidding, the AmFund
 contact, and any unconfirmed giveback percentage.
+
+## Facts come from the event source
+
+Since the event kit (2026-12-13), the templates carry no typed date, time,
+venue, ticket price or link: they write `{{EV:dateLong}}`, `{{EV:venue.name}}`,
+`{{EV:ticketPriceLabel}}` and so on, filled from the Gala's source,
+`events/gala-2026/event.json` (see `event-kit/README.md`). Change a fact there,
+run `npm run event -- build gala-2026`, then re-render. The short-link and trips
+QR codes are made from the source's links on every render (`{{BUILD}}/qr-short.svg`,
+`{{BUILD}}/qr-items.svg`), identical to the files they replaced; the ticket QR is
+still `assets/ticket-qr.svg` (made with bwip-js), and the invite render checks
+that it decodes to the source's ticket link. The promo's link and printed link
+text come from the source too.

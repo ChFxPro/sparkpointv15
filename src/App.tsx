@@ -106,6 +106,10 @@ const InternalBackPorchDemoPage = lazy(() =>
 const InternalLabDemoPage = lazy(() =>
   import('./pages/backporch/InternalLabPage').then((m) => ({ default: m.InternalLabDemoPage })),
 );
+// The event kit's preview of any event source (events/<id>/event.json). Dev server
+// only: behind the DEV check the import is dropped from every build, so test events
+// never ship.
+const EventKitPreviewPage = import.meta.env.DEV ? lazy(() => import('./pages/EventKitPreviewPage')) : null;
 const CommunityChampionsArticle = lazy(() => import('./pages/CommunityChampionsArticle'));
 const HeleneOneYearArticle = lazy(() => import('./pages/HeleneOneYearArticle'));
 const HEALTHCARE_STORY_FORM_URL =
@@ -294,6 +298,7 @@ function AppContent() {
         {/* Staff portal: where staff sign-in lands; links to every internal tool. */}
         <Route path="/internal" element={<InternalPortalPage />} />
         {import.meta.env.DEV && <Route path="/internal/demo" element={<InternalPortalDemoPage />} />}
+        {import.meta.env.DEV && EventKitPreviewPage && <Route path="/internal/events/:id" element={<EventKitPreviewPage />} />}
         <Route path="/internal/login" element={<InternalLoginPage />} />
         <Route path="/internal/reports" element={<InternalReportsHomePage />} />
         <Route path="/internal/reports/:reportType/:period" element={<InternalReportDashboardPage />} />

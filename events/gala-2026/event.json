@@ -74,6 +74,15 @@
     "coral": "#f15f48",
     "evergreen": "#10241d"
   },
+  "roles": {
+    "background": "midnight",
+    "surface": "ivory",
+    "ink": "ink",
+    "text": "ivory",
+    "accent": "brass",
+    "highlight": "pink",
+    "muted": "muted"
+  },
   "fonts": {
     "display": {
       "family": "Josefin Sans",
@@ -624,9 +633,12 @@
       "src/pages/Gala",
       "src/pages/gala",
       "src/components/GalaLockup.tsx",
-      "src/components/galaLockup.css",
       "scripts/gala-print/templates",
-      "scripts/gala-invitation"
+      "scripts/gala-invitation",
+      "src/components/EventLockup.tsx",
+      "src/components/eventLockup.css",
+      "src/data/events/gala-2026.generated.ts",
+      "src/data/events/gala-2026.tokens.generated.css"
     ]
   },
   "brandKit": "/Users/jeffbannister/Code/sparkpoint/Branding/Gala/WorldOfConnections/",
@@ -663,6 +675,9 @@
   "deck": {
     "primary": "https://claude.ai/artifact/F2frj1YN6W7RrQ1DGhVRiS",
     "slug": "719ba1b5-dead-47f8-91a0-70eae4d56c03",
-    "showCopy": "/Volumes/NORTHBEND/Sparkpoint/2026/Gala 26/show-offline (open index.html in Chrome)"
+    "showCopy": "/Volumes/NORTHBEND/Sparkpoint/2026/Gala 26/show-offline (open index.html in Chrome)",
+    "accent": "#D9B56A",
+    "lockedSlide": "preshow",
+    "note": "The Slides deck is the one primary deck. The offline copy that played on Dec 11 is showCopy; it was made by the kit's deck mirror (then gala-show/slides-offline/build.py). The repo's gala-show/ deck is the Gala's record, no longer edited for future events."
   }
 }

@@ -1,0 +1,29 @@
+<!doctype html>
+<!-- The kit's email invitation image, 600 px wide (saved at 2x), filled from the source. -->
+<html lang="en"><head><meta charset="utf-8"><title>{{EV:name.full}} email invitation</title>
+<style>{{FONTFACE}}
+{{INCLUDE:shared.css}}
+.card { width: 600px; gap: 26px; padding: 70px 40px 56px; --inset: 16px; }
+.lockup { font-size: calc(104px * {{EV:lockupScale}}); margin-top: 0.5em; }
+.kicker { font-size: 12px; }
+.tagline { font-size: 22px; }
+.facts { font-size: 16px; }
+.items { width: 100%; margin: 6px 0 0; padding: 22px 26px; background: {{EV:colors.surface}}; color: {{EV:colors.ink}}; text-align: left; list-style: none; }
+.items li { padding: 10px 0; border-bottom: 1px solid color-mix(in srgb, {{EV:colors.ink}} 14%, transparent); }
+.items li:last-child { border: 0; }
+.items small { display: block; color: {{EV:colors.muted}}; font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; }
+.items b { font-size: 18px; }
+.items p { margin: 4px 0 0; font-size: 14px; line-height: 1.5; }
+</style></head>
+<body>
+<div class="card">
+  <div class="frame"></div>
+  <p class="kicker">You're invited</p>
+  {{LOCKUP}}
+  <p class="tagline">{{EV:tagline.lead}} <em>{{EV:tagline.accent}}</em></p>
+  <div class="rule"><span></span><i></i><span></span></div>
+  <p class="facts"><b>{{EV:dateLong}}</b> · {{EV:timeRange}}<br>{{EV:venue.name}}, {{EV:venueAddress}}<br>{{EV:ticketPriceLabel}}</p>
+  <ul class="items">{{ITEMS}}</ul>
+  <p class="facts">{{EV:pageUrlBare}}</p>
+</div>
+</body></html>

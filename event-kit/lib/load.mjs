@@ -18,7 +18,7 @@ export const KIT_VERSION = readFileSync(join(KIT, 'VERSION'), 'utf8').trim();
 const REQUIRED = [
   'id', 'kitVersion', 'name.full', 'name.lockup.hero', 'date.start', 'date.timeZone',
   'venue.name', 'venue.city', 'links.site', 'links.pagePath', 'palette', 'fonts.display.stack',
-  'lockup.dark', 'lockup.light', 'items.kind', 'items.list', 'rules.bannedWords', 'rules.privateFields',
+  'lockup.dark', 'lockup.light', 'roles.background', 'roles.surface', 'roles.ink', 'roles.text', 'roles.accent', 'roles.highlight', 'items.kind', 'items.list', 'rules.bannedWords', 'rules.privateFields',
 ];
 
 const get = (obj, path) => path.split('.').reduce((o, k) => (o == null ? undefined : o[k]), obj);
@@ -80,6 +80,12 @@ export function loadEvent(id) {
     itemCount: items.length,
     itemCountWord: ev.items.countWord ?? countWord(items.length),
     itemNames: listJoin(ordered.map((i) => i.name)),
+    // The lockup is sized for a five-letter hero word (WORLD); longer words scale
+    // down so they fit the same width. Templates multiply their size by this.
+    lockupScale: String(Math.min(1, +(5.4 / Math.max(1, (ev.name.lockup.hero ?? '').length)).toFixed(3))),
+    // Palette roles resolved to colours, for the kit's own templates (deck,
+    // print, the dev page): {{EV:colors.background}} and so on.
+    colors: Object.fromEntries(Object.entries(ev.roles ?? {}).map(([role, key]) => [role, ev.palette[key] ?? key])),
   };
   return ev;
 }

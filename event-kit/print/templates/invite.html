@@ -1,0 +1,24 @@
+<!doctype html>
+<!-- The kit's invitation card, 5 × 7 in, filled from the event source. -->
+<html lang="en"><head><meta charset="utf-8"><title>{{EV:name.full}} invitation</title>
+<style>{{FONTFACE}}
+{{INCLUDE:shared.css}}
+.card { width: 480px; height: 672px; gap: 26px; padding: 64px 48px; --inset: 18px; }
+.lockup { font-size: calc(92px * {{EV:lockupScale}}); margin-top: 0.5em; }
+.kicker { font-size: 13px; }
+.tagline { font-size: 22px; }
+.facts { font-size: 15px; }
+.qrwrap { display: flex; align-items: center; gap: 16px; font-size: 13px; text-align: left; }
+.qr { width: 92px; }
+</style></head>
+<body>
+<div class="card">
+  <div class="frame"></div>
+  <p class="kicker">You're invited</p>
+  {{LOCKUP}}
+  <p class="tagline">{{EV:tagline.lead}} <em>{{EV:tagline.accent}}</em></p>
+  <div class="rule"><span></span><i></i><span></span></div>
+  <p class="facts"><b>{{EV:dateLong}}</b><br>{{EV:timeRange}}<br>{{EV:venue.name}}<br>{{EV:venueAddress}}</p>
+  <div class="qrwrap"><div class="qr"><img src="{{QR:page}}" alt=""></div><p class="facts">{{EV:ticketPriceLabel}}<br>{{EV:pageUrlBare}}</p></div>
+</div>
+</body></html>
