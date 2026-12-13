@@ -13,7 +13,7 @@ export const SITE_DIR = join(ROOT, 'src', 'data', 'events');
 /** Keys that never go into anything the site ships, whatever the event says. */
 const ALWAYS_PRIVATE = ['listPrice', 'sparkpointShare', '_research', 'buyers', 'private'];
 /** Source keys the site has no use for (local paths, rules, deck links). */
-const NOT_FOR_SITE = ['$schema', 'rules', 'brandKit', 'deck', 'master', 'kit', 'status'];
+const NOT_FOR_SITE = ['$schema', 'rules', 'mirrors', 'brandKit', 'deck', 'master', 'kit', 'status'];
 
 function strip(value, drop) {
   if (Array.isArray(value)) return value.map((v) => strip(v, drop));

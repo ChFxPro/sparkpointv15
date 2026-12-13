@@ -599,33 +599,6 @@ export const GALA_2026 = {
       }
     ]
   },
-  "mirrors": [
-    {
-      "path": "/Users/jeffbannister/Code/sparkpoint/Branding/Gala/WorldOfConnections/trips/trips.json",
-      "note": "The trip kit: update it first, then the source. Its listPrice is read here only to check it never leaks.",
-      "itemsAt": "trips",
-      "fields": {
-        "order": "order",
-        "featured": "featured",
-        "connection": "connection",
-        "name": "name",
-        "title": "title",
-        "country": "country",
-        "nights": "nights",
-        "travelers": "travelers",
-        "price": "price",
-        "summary": "summary",
-        "included": "included"
-      }
-    },
-    {
-      "path": "scripts/gala-print/trips-promo.json",
-      "note": "Promo lines and highlights only; the facts come from the source.",
-      "itemsAt": "trips",
-      "keyed": true,
-      "fields": {}
-    }
-  ],
   "derived": {
     "dateLong": "Friday, December 11, 2026",
     "dateWeekday": "Friday, December 11",
