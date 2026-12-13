@@ -110,8 +110,12 @@ export function scanCredits(ev, files, root = ROOT) {
   for (const item of ev.items.list) {
     const credit = item.image?.credit;
     if (!item.image) continue;
-    if (!credit) problems.push(`item ${item.id}: photo has no credit line`);
-    else if (required.length && !required.some((l) => credit.includes(l))) problems.push(`item ${item.id}: credit "${credit}" names no licence that needs one (${required.join(', ')}); if none is needed, drop the credit`);
+    // A credit is required only where the licence needs one (CC BY, CC BY-SA, known
+    // from the image's licenseUrl). A CC0 or Envato photo with no credit is correct.
+    const needsCredit = /creativecommons\.org\/licenses\/by(-sa)?\//i.test(item.image.licenseUrl ?? '');
+    if (!credit) {
+      if (needsCredit) problems.push(`item ${item.id}: its photo's licence (${item.image.licenseUrl}) needs a credit line, and it has none`);
+    } else if (required.length && !required.some((l) => credit.includes(l))) problems.push(`item ${item.id}: credit "${credit}" names no licence that needs one (${required.join(', ')}); if none is needed, drop the credit`);
     if (credit && never.some((n) => credit.includes(n))) problems.push(`item ${item.id}: credit names ${never.find((n) => credit.includes(n))}, which is never credited`);
   }
   if (never.length) {

@@ -22,7 +22,7 @@
   {{LOCKUP}}
   <p class="tagline">{{EV:tagline.lead}} <em>{{EV:tagline.accent}}</em></p>
   <div class="rule"><span></span><i></i><span></span></div>
-  <p class="facts"><b>{{EV:dateLong}}</b> · {{EV:timeRange}}<br>{{EV:venue.name}}, {{EV:venueAddress}}<br>{{EV:ticketPriceLabel}}</p>
+  <p class="facts"><b>{{EV:dateLong}}</b> · {{EV:timeRange}}<br>{{EV:venue.name}}, {{EV:venueAddress}}{{IF:ticketPriceLabel}}<br>{{EV:ticketPriceLabel}}{{/IF}}</p>
   <ul class="items">{{ITEMS}}</ul>
   <p class="facts">{{EV:pageUrlBare}}</p>
 </div>

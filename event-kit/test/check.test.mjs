@@ -88,6 +88,41 @@ test('catches Fraunces and an uncredited licence', () => {
   }
 });
 
+test('credits: CC BY needs one, CC0 and Envato need none and must not have one', () => {
+  const ev = (image) => ({ ...event, items: { list: [{ id: 'x', image }] } });
+  const ccBy = 'https://creativecommons.org/licenses/by-sa/4.0';
+  // CC BY-SA with its credit: fine. Without one: an error.
+  assert.deepEqual(scanCredits(ev({ licenseUrl: ccBy, credit: 'A. Person / CC BY-SA 4.0, via Wikimedia Commons' }), []), []);
+  assert.ok(scanCredits(ev({ licenseUrl: ccBy }), []).some((c) => /needs a credit line/.test(c)));
+  // CC0 and Envato with no credit: fine.
+  assert.deepEqual(scanCredits(ev({ licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/' }), []), []);
+  assert.deepEqual(scanCredits(ev({ source: 'Envato Elements' }), []), []);
+  // A credit on CC0 or Envato work is still rejected.
+  assert.ok(scanCredits(ev({ licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/', credit: 'Photo: CC0' }), []).some((c) => /CC0, which is never credited/.test(c)));
+  assert.ok(scanCredits(ev({ credit: 'Envato Elements' }), []).some((c) => /Envato, which is never credited/.test(c)));
+});
+
+test('an optional line drops out when its value is not set', () => {
+  const ev = loadEvent('gala-2026');
+  const noPrice = { ...ev, tickets: { ...ev.tickets, price: null }, derived: { ...ev.derived, ticketPrice: null, ticketPriceLabel: null } };
+  const tpl = '<p>{{IF:ticketPriceLabel}}{{EV:ticketPriceLabel}}<br>{{/IF}}{{EV:pageUrlBare}}</p>';
+  assert.equal(fillEvent(tpl, noPrice), '<p>yoursparkpoint.org/events/sparkpoint-gala</p>');
+  assert.equal(fillEvent(tpl, ev), '<p>$100 per person<br>yoursparkpoint.org/events/sparkpoint-gala</p>');
+  // Outside an IF block, an unset value is still an error.
+  assert.throws(() => fillEvent('{{EV:ticketPriceLabel}}', noPrice), /has no value/);
+});
+
+test('the kit print templates fill for an event with no ticket price', async () => {
+  const { readFileSync } = await import('node:fs');
+  const ev = loadEvent('lantern-supper-test');
+  const noPrice = { ...ev, tickets: { ...ev.tickets, price: null }, derived: { ...ev.derived, ticketPrice: null, ticketPriceLabel: null } };
+  for (const name of ['invite.html', 'social.html', 'email.html']) {
+    const tpl = readFileSync(new URL(`../print/templates/${name}`, import.meta.url), 'utf8').replace(/\{\{(FONTFACE|LOCKUP|ITEMS|QR:page)\}\}/g, '');
+    const html = fillEvent(tpl.replace(/\{\{INCLUDE:[^}]+\}\}/g, ''), noPrice, name);
+    assert.equal(html.includes('per person'), false, name);
+  }
+});
+
 test('comments are ignored but URLs survive comment stripping', () => {
   const t = stripComments(`const u = 'https://example.org/auction'; // auction\n/* auction */`, '.ts');
   assert.match(t, /example\.org\/auction/);
