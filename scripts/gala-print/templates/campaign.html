@@ -85,14 +85,14 @@
     <p class="items"><span>Heavy hors d&rsquo;oeuvres &amp; cocktails</span><span>Live music</span><span>2026, together</span></p>
     <div class="rule"><i></i><img src="{{PUBLIC}}/assets/brand/sparkmark-256.webp" alt="" /><i></i></div>
     <div class="lk-slot no-by2"></div>
-    <p class="when">Friday, December 11<b>·</b>6&ndash;9 p.m.</p>
-    <p class="where">Connestee Falls Clubhouse, Brevard</p>
+    <p class="when">{{EV:dateWeekday}}<b>·</b>{{EV:timeRangeShort}}</p>
+    <p class="where">{{EV:venue.name}}, {{EV:venue.city}}</p>
     <div class="bottom">
       <div>
-        <p class="cta">$100 <i>·</i> yoursparkpoint.org/gala</p>
+        <p class="cta">{{EV:ticketPrice}} <i>·</i> {{EV:shortUrlBare}}</p>
         <p class="fine"><strong>Your ticket is all you need.</strong> Eight trips are the night&rsquo;s fundraiser, for anyone who&rsquo;d like one.</p>
       </div>
-      <div class="qr"><img src="{{ASSETS}}/gala-short-qr.svg" alt="" /><span>Tickets</span></div>
+      <div class="qr"><img src="{{BUILD}}/qr-short.svg" alt="" /><span>Tickets</span></div>
     </div>
   </div>
   <script>{{INCLUDE:shared/lockup.js}}</script>

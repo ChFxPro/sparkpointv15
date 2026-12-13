@@ -1,0 +1,23 @@
+// Fills {{EV:…}} placeholders in a template with an event's facts, so print,
+// invitation and deck templates carry no typed dates, venues or prices.
+//
+//   {{EV:dateLong}}        a derived wording (see load.mjs and format.mjs)
+//   {{EV:venue.name}}      any path into the source
+//   {{EV:raw:summary}}     the same, not HTML-escaped (for text the template trusts)
+//
+// An unknown placeholder stops the render: a template never prints a blank.
+
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+
+export function lookup(ev, path) {
+  if (ev.derived && path in ev.derived) return ev.derived[path];
+  return path.split('.').reduce((o, k) => (o == null ? undefined : o[k]), ev);
+}
+
+export function fillEvent(text, ev, where = 'template') {
+  return text.replace(/\{\{EV:(raw:)?([\w.-]+)\}\}/g, (match, raw, path) => {
+    const value = lookup(ev, path);
+    if (value == null || typeof value === 'object') throw new Error(`${where}: ${match} has no value in events/${ev.id}/event.json`);
+    return raw ? String(value) : esc(value);
+  });
+}

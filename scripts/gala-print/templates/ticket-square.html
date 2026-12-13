@@ -94,8 +94,8 @@
     <div class="copy">
     <div class="lk-slot"></div>
       <p class="msg">Admit <em>One</em></p>
-    <p class="when">Friday, December 11, 2026 <b>·</b> 6:00 p.m.</p>
-    <p class="where">Connestee Falls Clubhouse · Brevard, NC</p>
+    <p class="when">{{EV:dateLong}} <b>·</b> {{EV:startTimeFull}}</p>
+    <p class="where">{{EV:venue.name}} · {{EV:venuePlace}}</p>
     </div>
     <div class="spacer"></div>
 
@@ -119,12 +119,12 @@
               <div><strong>ANY</strong><span>Anywhere</span></div>
             </div>
             <dl class="fields">
-              <div><dt>Date</dt><dd>11 Dec 2026</dd></div>
-              <div><dt>Boarding</dt><dd>6:00 p.m.</dd></div>
-              <div><dt>Fare</dt><dd>$100</dd></div>
+              <div><dt>Date</dt><dd>{{EV:dateTicket}}</dd></div>
+              <div><dt>Boarding</dt><dd>{{EV:startTimeFull}}</dd></div>
+              <div><dt>Fare</dt><dd>{{EV:ticketPrice}}</dd></div>
               <div><dt>Seat</dt><dd>Yours</dd></div>
             </dl>
-            <p class="gate">Gate: Connestee Falls Clubhouse · 98 Overlook Clubhouse Dr, Brevard</p>
+            <p class="gate">Gate: {{EV:venue.name}} · {{EV:venue.street}}, {{EV:venue.city}}</p>
           </div>
         </div>
         <div class="pass-stub">
@@ -139,7 +139,7 @@
         <defs><path id="ring" d="M50 50 m-36 0 a36 36 0 1 1 72 0 a36 36 0 1 1 -72 0" /></defs>
         <circle cx="50" cy="50" r="46" /><circle cx="50" cy="50" r="28" />
         <text class="ring" style="text-anchor: start"><textPath href="#ring" startOffset="0" textLength="222" lengthAdjust="spacing">A WORLD OF CONNECTIONS · ADMITTED ·</textPath></text>
-        <text x="50" y="49" class="day">DEC 11</text><text x="50" y="62" class="yr">2026</text>
+        <text x="50" y="49" class="day">{{EV:dateBoard}}</text><text x="50" y="62" class="yr">{{EV:year}}</text>
       </svg>
     </div>
   </div>

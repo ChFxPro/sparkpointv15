@@ -1,37 +1,23 @@
-/* A World of Connections lockup (GalaLockup.tsx), ported value for value from
-   the approved kit: /Users/jeffbannister/Code/sparkpoint/Branding/Gala/
-   WorldOfConnections/lockup.html. The wrapper's font-size is the cap size of
-   WORLD; every other part is sized in em from it. The only additions are
-   pixel floors on the small lines, which only take effect when the lockup is
-   set small (under about 120px), so the byline stays legible on phones. */
-.gl {
-  --face: #f7f1e5;
-  --gap: #0b1322;
-  --edge: #d9b56a;
-  --acc: #d9b56a;
-  --by: #f1d9a0;
-  --line: rgba(241, 217, 160, 0.26);
-  --ray: rgba(217, 181, 106, 0.24);
-  --route: rgba(241, 217, 160, 0.85);
+/* The event lockup (EventLockup.tsx): the Gala's A World of Connections lockup,
+   ported value for value from the approved kit (/Users/jeffbannister/Code/
+   sparkpoint/Branding/Gala/WorldOfConnections/lockup.html), made general by the
+   event kit. The wrapper's font-size is the cap size of the hero word; every other
+   part is sized in em from it. The only additions are pixel floors on the small
+   lines, which only take effect when the lockup is set small (under about 120px),
+   so the byline stays legible on phones.
 
+   Colours are not set here: EventLockup puts the event's `lockup.dark` or
+   `lockup.light` tokens (--face, --gap, --edge, --acc, --by, --line, --ray,
+   --route) on the element from its event source, and --lockup-font when the
+   event's display face isn't Josefin Sans. */
+.gl {
   position: relative;
   display: inline-grid;
   justify-items: center;
   padding: 0.34em 0.3em 0;
-  font-family: 'Josefin Sans Variable', 'Josefin Sans', sans-serif;
+  font-family: var(--lockup-font, 'Josefin Sans Variable', 'Josefin Sans', sans-serif);
   line-height: 1;
   text-align: center;
-}
-
-.gl-light {
-  --face: #0b1322;
-  --gap: #f7f1e5;
-  --edge: #c25a8e;
-  --acc: #8e2a5c;
-  --by: #8a7754;
-  --line: rgba(27, 26, 31, 0.15);
-  --ray: rgba(138, 119, 84, 0.24);
-  --route: rgba(142, 42, 92, 0.72);
 }
 
 .gl > :not(.gl-art) {

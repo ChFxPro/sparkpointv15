@@ -3,25 +3,13 @@
    brass for the journey, ivory paper for travel documents, evergreen for home.
    SparkPoint pink marks the giveback and the buttons. No Fraunces on the Gala. */
 
-/* The palette also goes on the film dialog, which renders outside .gala-page (in a portal). */
-.gala-page,
-.gala-film {
-  --gala-midnight: #0b1322;
-  --gala-midnight-2: #14213a;
-  --gala-brass: #d9b56a;
-  --gala-brass-light: #f1d9a0;
-  --gala-ivory: #f7f1e5;
-  --gala-paper: #efe5cf;
-  --gala-ink: #1b1a1f;
-  --gala-muted: #5f5a52;
-  --gala-pink: #e03694;
-  --gala-coral: #f15f48;
-  --gala-evergreen: #10241d;
-  --gala-display: 'Josefin Sans Variable', 'Josefin Sans', sans-serif;
-  /* Machine type, kept only where the page imitates a machine: the split-flap
-     tiles and the passport's machine-readable line. Everything else is Josefin. */
-  --gala-machine: ui-monospace, 'SF Mono', 'Menlo', 'Consolas', monospace;
-}
+/* The palette (--gala-midnight … --gala-evergreen), the display face (--gala-display)
+   and the machine type (--gala-machine, kept only where the page imitates a machine:
+   the split-flap tiles and the passport's machine-readable line) come from the
+   Gala's event source, events/gala-2026/event.json, as
+   src/data/events/gala-2026.tokens.generated.css, imported just before this file
+   in GalaPage.tsx. They go on .gala-page and on the film dialog, which renders
+   outside .gala-page (in a portal). */
 
 .gala-page {
   color: var(--gala-ink);

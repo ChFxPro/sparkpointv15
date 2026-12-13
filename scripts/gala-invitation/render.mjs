@@ -6,9 +6,9 @@
 // The invitation is laid out at 600 CSS px (what email clients show) and
 // captured at 2x, so it stays sharp on phones and retina screens. It's saved
 // as a progressive JPEG to keep the email light.
-import { readFile, mkdir } from 'node:fs/promises';
+import { readFile, mkdir, writeFile, unlink } from 'node:fs/promises';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import puppeteer from 'puppeteer';
 import sharp from 'sharp';
 
@@ -19,7 +19,48 @@ const root = path.resolve(here, '../..');
 // update) and `--out dir` writes somewhere other than output/gala-invitation/.
 const arg = (name) => { const i = process.argv.indexOf(name); return i > -1 ? process.argv[i + 1] : undefined; };
 const configPath = arg('--config') ? path.resolve(arg('--config')) : path.join(here, 'invitation.config.json');
-const config = JSON.parse(await readFile(configPath, 'utf8'));
+const settings = JSON.parse(await readFile(configPath, 'utf8'));
+
+// Facts from the Gala's event source (events/gala-2026/event.json) through the
+// event kit; the config adds only the invitation's own choices.
+const { loadEvent } = await import(pathToFileURL(path.join(root, 'event-kit', 'lib', 'load.mjs')).href);
+const { fillEvent } = await import(pathToFileURL(path.join(root, 'event-kit', 'lib', 'fill.mjs')).href);
+const EVENT = loadEvent('gala-2026');
+const dollars = (n) => `$${n.toLocaleString('en-US')}`;
+const config = {
+  showPrices: settings.showPrices === true,
+  tickets: { live: settings.tickets?.live === true, price: EVENT.derived.ticketPriceLabel, url: EVENT.derived.ticketUrlBare },
+  venue: { name: EVENT.venue.name, short: EVENT.venue.boardName, place: EVENT.derived.venuePlace },
+  pageUrl: EVENT.derived.pageUrlBare,
+  trips: EVENT.items.list.map((t) => ({
+    id: t.id,
+    connection: t.connection,
+    name: t.name,
+    title: t.title,
+    board: settings.boards?.[t.id] ?? t.board,
+    nights: t.nights,
+    travelers: t.travelers,
+    stops: settings.routes?.[t.id] ?? t.stops.filter((s) => !s.routeOnly).map((s) => s.name),
+    summary: t.summary,
+    featured: t.featured,
+    photo: t.image ? `../../public/assets/events/gala/trips/${t.image.file}-1600.webp` : null,
+    price: t.price != null ? dollars(t.price) : null,
+    photoAlt: t.image?.alt,
+    photoPlace: t.image?.place,
+    photoCredit: t.image?.credit,
+    photoSource: t.image?.sourceUrl,
+  })),
+};
+
+// The templates write {{EV:…}} for the date and other facts; fill them into
+// copies beside the originals (so their relative links still work), then remove
+// the copies when the render is done.
+const prepared = {};
+for (const name of ['template.html', 'newsletter.html']) {
+  const file = path.join(here, `.build-${name}`);
+  await writeFile(file, fillEvent(await readFile(path.join(here, name), 'utf8'), EVENT, name));
+  prepared[name] = file;
+}
 const trips = (config.trips || []).length;
 if (trips > 8) console.warn(`⚠ ${trips} trips listed; only the first 8 fit on the board.`);
 // Trip prices are internal until Jeff sets public ones (2026-11-10): refuse a
@@ -35,7 +76,7 @@ try {
   const page = await browser.newPage();
   await page.setViewport({ width: 600, height: 1000, deviceScaleFactor: 2 });
   await page.evaluateOnNewDocument((cfg) => { window.__INVITE__ = cfg; }, config);
-  await page.goto('file://' + path.join(here, 'template.html'), { waitUntil: 'networkidle0' });
+  await page.goto('file://' + prepared['template.html'], { waitUntil: 'networkidle0' });
   await page.evaluate(() => document.fonts.ready);
   const fontsOk = await page.evaluate(() => document.fonts.check('700 40px "Josefin Sans"') && document.fonts.check('300 16px "Josefin Sans"'));
   if (!fontsOk) throw new Error('Fonts failed to load; run `npm install` first.');
@@ -52,7 +93,7 @@ try {
   // (desktop Outlook shows only that frame).
   const sliceDir = path.join(outDir, 'newsletter');
   await mkdir(sliceDir, { recursive: true });
-  await page.goto('file://' + path.join(here, 'newsletter.html'), { waitUntil: 'networkidle0' });
+  await page.goto('file://' + prepared['newsletter.html'], { waitUntil: 'networkidle0' });
   await page.evaluate(() => document.fonts.ready);
   const frameCounts = await page.evaluate(() => window.__frames);
   let total = 0;
@@ -85,4 +126,5 @@ try {
   console.log(`  newsletter total ${Math.round(total / 102.4) / 10} MB${total > 2560 ? '  ⚠ over 2.5 MB' : ''}`);
 } finally {
   await browser.close();
+  for (const file of Object.values(prepared)) await unlink(file).catch(() => {});
 }
