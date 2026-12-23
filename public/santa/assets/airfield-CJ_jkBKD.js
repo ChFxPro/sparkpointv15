@@ -1,4 +1,4 @@
-import{C as e,D as t,F as n,H as r,K as i,L as a,M as o,O as s,P as c,R as l,S as u,T as d,W as ee,_ as f,b as te,f as p,i as ne,k as re,m as ie,o as ae,q as oe,r as se,t as ce,u as le,w as ue,x as m,z as de}from"./GLTFLoader-BoxQsuJp.js";import{a as h,i as fe,n as g,o as pe,r as _,s as me}from"./index-DLvz-q3O.js";var he=`
+import{C as e,D as t,F as n,H as r,K as i,L as a,M as o,O as s,P as c,R as l,S as u,T as d,W as ee,_ as f,b as te,f as p,i as ne,k as re,m as ie,o as ae,q as oe,r as se,t as ce,u as le,w as ue,x as m,z as de}from"./GLTFLoader-BoxQsuJp.js";import{a as h,i as fe,n as g,o as pe,r as _,s as me}from"./index-BAgsK5aW.js";var he=`
 varying vec3 P,N;
 void main(){
  vec4 local=vec4(position,1.);
