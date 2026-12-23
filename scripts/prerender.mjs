@@ -106,10 +106,9 @@ function shortLinkMeta(post, target) {
   ].join('');
 }
 
-// Client-side redirect aliases with no static stub yet: leave to the SPA fallback.
-// (Empty for now — keep as a hook for any future alias that shouldn't get a stub,
-// e.g. a route intentionally left unindexable.)
-const SKIP = new Set();
+// The seasonal tracker has its own public/santa/index.html. The SPA
+// crawler must never replace that page or add it to the sitemap.
+const SKIP = new Set(['/santa', '/santa/index.html']);
 // Unlisted pages: prerendered, so a shared direct link gets a real 200 with its own
 // preview image instead of GitHub Pages' 404.html, but left out of sitemap.xml. They
 // must also set `noindex` themselves and must not be linked from any listed page.

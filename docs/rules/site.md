@@ -28,6 +28,13 @@
 
 ## SEO, origin and navigation
 
+### Christmas 2026 tracker
+
+Serve `/santa/` as a static directory from `public/santa/`, outside the React router. Use a full page navigation if linking later. Keep it out of the sitemap and prerender queue. The unlisted page uses noindex and is public to anyone with the URL once deployed. Keep analytics, third-party scripts and personal destinations out. Location is optional and processed in the browser.
+
+The source is the standalone XMAS26 `sparkpoint-tracker/`. Verify each snapshot with its `scripts/review-site.py` after the full website build. Check phone audio, permissions, the town search, media rights and hosting privacy before publishing. The proposed closing screen activates January 2, 2027 at midnight Eastern by device clock. Retire the folder and prerender exclusions through a reviewed follow-up change. The screen alone leaves the static media accessible.
+
+
 - SEO metadata is standardized through `src/components/SEOHead.tsx` across route pages.
 - Structured data now includes Organization/NGO, WebSite, WebPage, and BreadcrumbList globally, plus page-level Article/Event schema where applicable.
 - Canonical site origin defaults to the apex `https://yoursparkpoint.org` (see `src/lib/siteOrigin.ts` and `vite.config.mts`). `www.` 301-redirects to the apex, and canonical tags, `og:url`, and the sitemap all emit apex URLs — keep them that way, or the canonical will point at a URL that redirects.

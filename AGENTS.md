@@ -71,6 +71,7 @@ SparkPoint's website: Vite + React, prerendered and deployed to GitHub Pages. Th
 
 ## Routes
 Each route's detail is in the rule file named after it.
+- `/santa/` is a temporary standalone page in `public/santa/`. See `docs/rules/site.md` for review and retirement.
 - `/` (homepage) · `/about` · `/mission` · `/impact` · `/get-involved` · `/news-media` · `/press`, `/press/:slug` · `/resources/know-your-numbers` (site)
 - `/events` (events hub) · `/events/sparkpoint-gala`, `/events/sparkpoint-gala/join-me` (gala) · `/events/thrive-at-five` (site)
 - `/backporch`, `/backporch/:slug`, `/p/:slug`, `/back-porch` → `/backporch` (backporch)
