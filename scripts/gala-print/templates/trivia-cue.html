@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Holiday Movie Trivia emcee cue card</title>
+<style>
+  {{INCLUDE:shared/lockup.css}}
+
+  /* The emcee's one-page cue card for the holiday movie trivia: letter portrait, cream,
+     large enough to read at a podium in low light. Follows the final Holiday Movie Trivia slide deck (order, wording, emcee notes). */
+  @page { size: 8.5in 11in; margin: 0; }
+  :root { --paper: #fbf6ea; --ink: #1b1a1f; --soft: #514c46; --label: #8a7754; --line: rgba(138,119,84,.4); --plum: #8e2a5c; --pink: #e03694;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 8.5in; height: 11in; background: var(--paper); color: var(--ink); font-family: 'Josefin Sans', sans-serif; }
+  .page { position: relative; width: 8.5in; height: 11in; overflow: hidden; }
+  .page .deco-frame { --frame-inset: 0.22in; --frame: rgba(138,119,84,.5); --frame2: rgba(138,119,84,.25); }
+  .content { position: absolute; inset: 0.44in 0.46in 0.4in; display: flex; flex-direction: column; gap: 0.08in; }
+
+  .head { display: flex; align-items: center; gap: 0.2in; padding-bottom: 0.1in; border-bottom: 1px solid var(--line); }
+  .head .lk { font-size: 17px; flex: none; margin: -2px 0 -6px; }
+  .kicker { color: var(--label); font-size: 8pt; font-weight: 700; letter-spacing: .24em; text-transform: uppercase; }
+  h1 { margin-top: 0.03in; font-size: 20pt; font-weight: 700; letter-spacing: .05em; line-height: 1; text-transform: uppercase; }
+  h1 em { font-style: normal; font-weight: 300; }
+  .meta { margin-top: 0.04in; color: var(--soft); font-size: 8.6pt; line-height: 1.3; }
+  .meta b { color: var(--ink); }
+
+  .say { padding: 0.06in 0.04in 0.05in; border-top: 3px double rgba(138,119,84,.7); border-bottom: 3px double rgba(138,119,84,.7); font-size: 9.2pt; line-height: 1.26; }
+  .say b { display: block; margin-top: 1px; color: var(--label); font-size: 7.5pt; letter-spacing: .2em; text-transform: uppercase; margin-bottom: 2px; }
+
+  .flow { color: var(--soft); font-size: 9pt; line-height: 1.4; }
+  .flow b { color: var(--ink); }
+
+  table { width: 100%; border-collapse: collapse; font-size: 8.4pt; line-height: 1.2; }
+  th { color: var(--label); font-size: 7pt; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; text-align: left; padding: 0 0.06in 0.04in; border-bottom: 1px solid var(--ink); }
+  td { padding: 0.028in 0.05in; vertical-align: top; border-bottom: 1px solid var(--line); }
+  td.n { width: 0.32in; font-size: 12pt; font-weight: 700; color: var(--plum); padding-top: 0.03in; }
+  td.ask { width: 2.75in; }
+  td.ask small { display: block; color: var(--soft); font-size: 7.4pt; margin-top: 1px; }
+  td.ans { font-weight: 700; }
+  td.clip { width: 0.7in; color: var(--soft); font-size: 7.2pt; line-height: 1.15; }
+  td.clip b { display: block; color: var(--ink); font-size: 8.4pt; }
+  td.ask p, td.ans p { margin: 0; }
+  td.ask p + p, td.ans p + p { margin-top: 1px; }
+  td.ans small { display: block; color: var(--soft); font-size: 7.2pt; font-weight: 400; margin-top: 1px; line-height: 1.18; }
+  .pn { display: inline-block; width: 0.13in; color: var(--plum); font-weight: 700; }
+  tr.round td { padding: 0.035in 0.05in 0.025in; background: rgba(138,119,84,.09); font-size: 8pt; color: var(--soft); border-bottom: 1px solid var(--line); }
+  tr.round td .sec { margin: 0 0.06in 0 0; vertical-align: 1px; }
+  tr.round.tie td { background: rgba(224,54,148,.07); }
+  tr.round.tie .sec { border-color: var(--pink); color: var(--pink); }
+  td.pts { width: 0.42in; text-align: right; font-weight: 700; white-space: nowrap; }
+  tr.finale td.n { color: var(--pink); }
+  .sec { display: inline-block; margin-bottom: 2px; padding: 1px 5px 0; border: 1px solid var(--plum); color: var(--plum); font-size: 6.5pt; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0.14in; }
+  .box { border: 1px solid var(--line); padding: 0.05in 0.1in; font-size: 8.6pt; line-height: 1.3; }
+  .box b.h { display: block; color: var(--label); font-size: 7.5pt; letter-spacing: .2em; text-transform: uppercase; margin-bottom: 3px; }
+  .box strong { font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="deco-frame"></div>
+  <div class="content">
+    <div class="head">
+      <div class="lk-slot light no-by2"></div>
+      <div>
+        <div class="kicker">Emcee cue card</div>
+        <h1>Holiday <em>Movie</em> Trivia</h1>
+        <div class="meta">About 20 minutes · ten questions in three rounds and a finale · one card per table · 17 points · every answer at the end.<br><b>Each question:</b> the scene plays on arrival with sound (Q1 holds on the aftershave bottle until you click); when it ends, click to the question. <b>Don&rsquo;t name a film</b> while asking, except where the question does (5, 6, 8).</div>
+      </div>
+    </div>
+
+    <div class="say"><b>Open (cover)</b>&ldquo;Time for Holiday Movie Trivia! Ten questions in three rounds and a finale. Every scene is a famous holiday movie, recast with our Western North Carolina neighbors. One card per table: work it out together, and we give every answer at the end. Seventeen points are up for grabs.&rdquo; Cards and pens are on the tables.
+    <b style="margin-top:3px">How to play (rules)</b>&ldquo;Work it out together and write it on your table&rsquo;s card. Some questions have two parts: that&rsquo;s two answers, a point each. We&rsquo;ll give every answer at the end.&rdquo;</div>
+
+
+    <table>
+      <thead><tr><th></th><th>Scene</th><th>Ask</th><th>Answer · accept</th><th>Pts</th></tr></thead>
+      <tbody></tbody>
+    </table>
+
+    <div class="two">
+      <div class="box"><b class="h">The answers</b>&ldquo;Pens down for good. Mark your own card: a point for each line right, and the finale&rsquo;s first part counts two.&rdquo; Run Answers 1&ndash;10 (the tiles flip on 2&ndash;4), then the <strong>tiebreak answer: 25,000</strong>. Use it only if tables tie.</div>
+      <div class="box"><b class="h">The winner</b>&ldquo;Stand up if your table has <strong>8</strong> or more&hellip; <strong>10</strong>&hellip; <strong>12</strong>&hellip; <strong>14</strong>&hellip; <strong>16</strong>&hellip; <strong>17</strong>.&rdquo; Count up until one table is left standing. The count goes up in twos, so when the last tables sit at once, ask each for its exact score: highest wins. Only if they’re level, read their tiebreak numbers; closest to 25,000 wins.<br><strong>Then:</strong> thank the tables, hand over the prize, and move on to the travel experience. <i>(Before the show: confirm what the prize is and who holds it.)</i></div>
+    </div>
+
+  </div>
+</div>
+<script>{{INCLUDE:shared/lockup.js}}</script>
+<script>
+  // One row per question, in the deck's order: the scene first, then the question slide.
+  // Round rows carry what the emcee says on each round's title slide.
+  const R = (tag, say, cls = '') => ({ round: true, tag, say, cls });
+  const Q = [
+    { n: '01', clip: ['10 s', 'click to play; ask ~45 s'], ask: ["What&rsquo;s this character&rsquo;s full name?", 'Name the black-and-white gangster movie he watches.'], time: 'Read both parts as written.',
+      ans: ['Kevin McCallister', 'Angels with Filthy Souls'], acc: 'Home Alone (1990); the film is made up for it. Accept small misspellings, and Angels with Even Filthier Souls (the sequel&rsquo;s). Not Angels with Dirty Faces.', pts: '1+1' },
+    R('Round one · Pun Intended', '&ldquo;Three films, new stars, new titles. Each new title changes just one letter to fit its new star. Name the film, then give me its new title.&rdquo;'),
+    { n: '02', clip: ['12 s', 'ask ~40 s'], ask: ['Which holiday film is this?', 'Its new title? One letter changes.'], ans: ['Elf', 'Elk'], acc: 'Small spelling slips are fine.', pts: '1+1' },
+    { n: '03', clip: ['14 s', 'ask ~40 s'], ask: ['Which holiday film is this?', 'Its new title? One letter changes.'], ans: ['Love Actually', 'Dove Actually'], acc: 'Coo Actually doesn&rsquo;t score: it isn&rsquo;t one letter.', pts: '1+1' },
+    { n: '04', clip: ['22 s', 'ask ~40 s'], ask: ['Which holiday film is this?', 'Its new title? One letter changes.'], ans: ['Die Hard', 'Doe Hard'], acc: 'Die Hart also changes one letter and is a deer: accept it.', pts: '1+1' },
+    R('Round two · Holiday Classics', '&ldquo;Round two: four classics, one question each.&rdquo; Read each question aloud, then move on.'),
+    { n: '05', clip: ['14 s', 'ask ~20 s'], ask: ['In <i>A Christmas Story</i>, what does Ralphie want for Christmas?'], ans: ['A Red Ryder BB gun'], acc: 'Accept &ldquo;BB gun&rdquo;, &ldquo;air rifle&rdquo; or &ldquo;Red Ryder&rdquo;.', pts: '1' },
+    { n: '06', clip: ['18 s', 'ask ~20 s'], ask: ["In <i>It&rsquo;s a Wonderful Life</i>, what&rsquo;s the name of George Bailey&rsquo;s town?"], ans: ['Bedford Falls'], acc: 'Not Pottersville.', pts: '1' },
+    { n: '07', clip: ['12 s', 'ask ~20 s'], ask: ['How many sizes did the Grinch&rsquo;s heart grow that day?'], ans: ['Three sizes'], acc: '', pts: '1' },
+    { n: '08', clip: ['12 s', 'ask ~20 s'], ask: ['In <i>The Polar Express</i>, what&rsquo;s the first gift of Christmas?'], ans: ['A bell from Santa&rsquo;s sleigh'], acc: 'Accept any bell from the sleigh or a reindeer&rsquo;s harness.', pts: '1' },
+    R('Round three · The Showstopper', '&ldquo;Round three, the Showstopper. Watch closely, and listen even closer.&rdquo; The scene plays as soon as you click.'),
+    { n: '09', clip: ['28 s', 'ask ~40 s'], ask: ['Name the movie.', 'What does the dad get instead of his Christmas bonus?'], time: 'Let the scene run: the dub is the laugh.',
+      ans: ['National Lampoon&rsquo;s Christmas Vacation', 'A year in the Jelly of the Month Club'], acc: 'Accept &ldquo;Christmas Vacation&rdquo;, and the club without &ldquo;a year&rdquo;.', pts: '1+1' },
+    R('The Finale', '&ldquo;Last one. Name it right and it&rsquo;s worth two.&rdquo;'),
+    { n: '10', finale: true, clip: ['20 s', 'ask ~40 s'], ask: ['Name the special. <b>Worth double.</b>', 'Finish the line about the tree: &ldquo;Maybe it just needs a little&hellip;&rdquo;'],
+      ans: ['A Charlie Brown Christmas', 'love'], acc: 'Accept it without the &ldquo;A&rdquo;. Seventeen points in all.', pts: '2+1' },
+    R('Pens down on 1 to 10 · Tiebreak', '&ldquo;Pens down on questions one to ten. One last number, on the tiebreak line only: how many lights did Clark Griswold hang on his house? Closest wins a tie.&rdquo; About 20 s, then go to the answers. <b>25,000.</b>', 'tie'),
+  ];
+  const parts = (xs) => xs.length > 1 ? xs.map((x, i) => `<p><span class="pn">${i + 1}</span>${x}</p>`).join('') : `<p>${xs[0]}</p>`;
+  document.querySelector('tbody').innerHTML = Q.map((q) => q.round ? `
+    <tr class="round ${q.cls}"><td colspan="5"><span class="sec">${q.tag}</span>${q.say}</td></tr>` : `
+    <tr${q.finale ? ' class="finale"' : ''}>
+      <td class="n">${q.n}</td>
+      <td class="clip"><b>${q.clip[0]}</b>${q.clip[1] || ''}</td>
+      <td class="ask">${q.tag ? `<span class="sec">${q.tag}</span><br>` : ''}${parts(q.ask)}${q.time ? `<small>${q.time}</small>` : ''}</td>
+      <td class="ans">${q.ans.length > 1 ? `<p>${q.ans.map((x, i) => `<span class="pn">${i + 1}</span>${x}`).join(' &nbsp;')}</p>` : `<p>${q.ans[0]}</p>`}${q.acc ? `<small>${q.acc}</small>` : ''}</td>
+      <td class="pts">${q.pts}</td>
+    </tr>`).join('');
+</script>
+</body>
+</html>
