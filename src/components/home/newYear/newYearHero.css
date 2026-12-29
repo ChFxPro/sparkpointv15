@@ -15,10 +15,10 @@
   overflow: hidden;
   /* The painting starts under the fixed 5rem header, and the giving notes peek below. */
   height: calc(100svh - 3rem);
-  min-height: 47rem;
+  min-height: 36rem;
   max-height: 90rem;
   /* What the words need is set aside first, so the bank's crest always clears them. */
-  --ny-stage: calc((100% - 21.5rem) / 0.8);
+  --ny-stage: calc((100% - 21.5rem) / 0.765);
   background: var(--ny-plum);
 }
 
@@ -62,23 +62,22 @@
   position: absolute;
   left: var(--ny-gutter);
   right: var(--ny-gutter);
-  bottom: 5.5rem;
+  bottom: 4.75rem;
   display: grid;
-  grid-template: 'big clock' auto 'words cta' auto / minmax(0, 1.05fr) minmax(0, 1fr);
-  gap: 1.25rem clamp(1.5rem, 3vw, 4rem);
+  grid-template: 'big give' 1fr 'words give' auto 'tag give' auto / minmax(0, 1fr) minmax(20rem, 28rem);
+  gap: 0.625rem clamp(2rem, 5vw, 5rem);
   align-items: end;
   pointer-events: none;
 }
 .ny-big { grid-area: big; }
-.ny-clock { grid-area: clock; }
-.ny-words { grid-area: words; align-self: start; }
-.ny-cta { grid-area: cta; align-self: start; }
-.ny:not([data-phase='give']) .ny-cta { grid-row: 1 / 3; align-self: center; }
+.ny-give { grid-area: give; display: grid; gap: 1rem; }
+.ny-words { grid-area: words; }
+.ny-tag { grid-area: tag; }
 .ny-copy a { pointer-events: auto; }
 
 .ny-big {
   margin: 0;
-  font: 800 clamp(1.75rem, 3.4vw, 3.3rem) / 1.04 'Manrope', system-ui, sans-serif;
+  font: 800 clamp(1.625rem, 3.4vw, 3.3rem) / 1.04 'Manrope', system-ui, sans-serif;
   letter-spacing: -0.035em;
   text-wrap: balance;
   animation: ny-rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -98,24 +97,54 @@
 @keyframes ny-rise { from { opacity: 0; transform: translateY(16px); } }
 @keyframes ny-tick { from { transform: scale(1.16); opacity: 0.4; } }
 
-.ny-clock { display: flex; gap: clamp(1rem, 1.9vw, 2rem); }
-.ny-clock div { display: grid; gap: 7px; font-size: 15px; line-height: 1; color: var(--ny-soft); }
+/* The clock is one of the building's own windows: dark panes, a warm light inside, snow on the ledge. */
+.ny-clock {
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 4px;
+  padding: 6px;
+  background: #140b14;
+  box-shadow: 0 0 0 1px #5b2f2a, 0 10px 44px #ff8a3c33;
+}
+.ny-clock::before {
+  content: '';
+  position: absolute;
+  left: -5px;
+  right: -5px;
+  top: -9px;
+  height: 15px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 15' preserveAspectRatio='none'%3E%3Cpath fill='%239d8bc4' d='M0 9C4 3 30 2 62 3c40 1 60-3 104-2 50 1 70 3 118 1 44-2 80 0 104 2 8 1 12 3 12 6 0 5-14 5-24 3-18-3-30 2-52 1-26-1-34-4-66-3-30 1-38 4-70 3-34-1-44-4-76-2-26 2-40 3-66 1-20-2-46 3-46-4z'/%3E%3Cpath fill='%23cfc0e6' d='M4 7C10 3 34 3 62 4c40 1 62-3 104-2 50 1 72 3 118 1 40-2 78 0 102 2-40 2-70 0-104 1-50 2-76-1-118 0-44 1-66 2-104 1C36 6 16 5 4 7z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+.ny-clock div {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 15px 2px 10px;
+  font-size: 14px;
+  line-height: 1;
+  color: #f1dccb;
+  background:
+    linear-gradient(118deg, #9a94e600 26%, #9a94e61c 26.5% 44%, #9a94e600 44.5% 51%, #9a94e612 51.5% 57%, #9a94e600 57.5%),
+    radial-gradient(130% 105% at 50% 108%, #a3500f 0, #5c2a14 38%, #24131d 82%);
+}
 .ny-clock b {
-  font: 800 clamp(2.875rem, 4.6vw, 4.5rem) / 0.95 'Manrope', system-ui, sans-serif;
+  font: 800 clamp(2.375rem, 3.7vw, 3.25rem) / 0.95 'Manrope', system-ui, sans-serif;
   letter-spacing: -0.03em;
-  color: var(--ny-gold);
+  color: #ffd07a;
+  text-shadow: 0 0 22px #ff9a3caa;
   font-variant-numeric: tabular-nums;
 }
-.ny[data-hot] .ny-clock b { color: #ff7a4d; text-shadow: 0 0 30px #ff4d2d88; }
+.ny[data-hot] .ny-clock b { color: #ffb08a; text-shadow: 0 0 26px #ff4d2dcc; }
 
-.ny-words { margin: 0; max-width: 29em; font-size: clamp(1.0625rem, 1.4vw, 1.25rem); line-height: 1.6; color: var(--ny-soft); }
+.ny-words { margin: 0; max-width: 44em; font-size: clamp(1rem, 1.35vw, 1.1875rem); line-height: 1.5; color: var(--ny-soft); }
 
-.ny-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 20px; }
 .ny-gift {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 64px;
+  min-height: 60px;
   padding: 0 32px;
   border-radius: 999px;
   font-size: 20px;
@@ -134,7 +163,7 @@
 }
 @keyframes ny-breathe { 50% { box-shadow: 0 0 0 1px #ffffff22 inset, 0 0 44px #ff4f8ecc, 0 22px 90px 14px #d92b8aa0; } }
 
-.ny-tag { margin: 0; display: grid; gap: 2px; font-size: 16px; line-height: 1.45; color: var(--ny-soft); }
+.ny-tag { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 20px; font-size: 16px; line-height: 1.45; color: var(--ny-soft); }
 .ny-tag strong { color: #fff; font-weight: 600; }
 .ny-tag span { display: flex; flex-wrap: wrap; gap: 0 20px; }
 .ny-tag a { padding: 4px 0; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #ffffff66; }
@@ -142,7 +171,7 @@
 
 .ny a:focus-visible, .ny button:focus-visible { outline: 3px solid var(--ny-gold); outline-offset: 3px; }
 
-.ny-ctl { position: absolute; z-index: 1; right: var(--ny-gutter); bottom: 24px; display: flex; gap: 8px; }
+.ny-ctl { position: absolute; z-index: 1; right: var(--ny-gutter); bottom: 16px; display: flex; gap: 8px; }
 .ny-ctl button {
   min-height: 44px;
   padding: 0 18px;
@@ -154,7 +183,7 @@
   cursor: pointer;
 }
 .ny-ctl button:hover { background: #1a1220; }
-.ny-note { position: absolute; z-index: 1; left: var(--ny-gutter); bottom: 26px; margin: 0; font-size: 14px; line-height: 1.4; color: #cbbfd2; }
+.ny-note { position: absolute; z-index: 1; left: var(--ny-gutter); bottom: 28px; margin: 0; font-size: 14px; line-height: 1.4; color: #cbbfd2; }
 
 /* ── How giving counts ── */
 .ny-ways { position: relative; background: var(--ny-deep); padding: clamp(2.25rem, 5vw, 4.5rem) var(--ny-gutter); scroll-margin-top: 5rem; font-size: 17px; line-height: 1.6; }
@@ -167,9 +196,25 @@
 /* The baked page holds the words' place but shows none: their day, clock and year would be stale. */
 [data-baked] :is(.ny-copy, h2, dl) { visibility: hidden; }
 
-/* ── Phones and tablets: the same picture, with the words in one column ── */
-@media (max-width: 1260px) {
-  .ny.home-hero { height: auto; min-height: 0; max-height: none; padding-top: 4rem; --ny-stage: clamp(20rem, max(50svh, 40vw), 38rem); --ny-gutter: 20px; }
+/* ── Short, wide screens such as a phone on its side: only what has to be seen first ── */
+@media (min-width: 760px) and (max-height: 560px) {
+  .ny.home-hero { min-height: 22rem; --ny-stage: calc((100% - 14rem) / 0.765); }
+  .ny-copy { bottom: 4.25rem; }
+  .ny-words { display: none; }
+  .ny-give { gap: 12px; }
+  .ny-clock div { padding: 12px 2px 7px; gap: 3px; }
+  .ny-clock b { font-size: 1.875rem; }
+  .ny-gift { min-height: 48px; }
+  .ny-big { font-size: 1.375rem; }
+  .ny-ctl { bottom: 8px; gap: 6px; }
+  .ny-ctl button { padding: 0 11px; font-size: 13px; }
+  .ny-note { bottom: 12px; max-width: 13em; font-size: 12px; line-height: 1.3; }
+}
+
+/* ── Phones and upright tablets: the same picture, with the words in one column ── */
+@media (max-width: 759px), (max-width: 1023px) and (orientation: portrait) {
+  .ny.home-hero { height: auto; min-height: 0; max-height: none; padding-top: 4rem; --ny-stage: clamp(18rem, 48svh, 32rem); }
+  .ny, .ny-ways { --ny-gutter: 20px; }
   .ny-drift { position: relative; inset: auto; transform: none; }
   .ny-paint, .ny-shade, .ny-sky { top: 0; }
   .ny-paint { position: absolute; }
@@ -179,30 +224,18 @@
     display: flex;
     flex-direction: column;
     align-items: stretch;
-    gap: 18px;
-    padding: calc(var(--ny-stage) * 0.87) var(--ny-gutter) 18px;
+    gap: 14px;
+    padding: calc(var(--ny-stage) * 0.86) var(--ny-gutter) 14px;
   }
   .ny-big { font-size: clamp(1.625rem, 7.7vw, 3.25rem); line-height: 1.08; }
-  .ny-clock { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); grid-auto-flow: column; gap: 0; }
-  .ny-clock div { gap: 5px; font-size: 14px; }
-  .ny-clock b { font-size: clamp(2.5rem, 12vw, 4.5rem); }
-  .ny-words { order: 3; font-size: 17px; line-height: 1.5; }
-  .ny:not([data-phase='give']) .ny-cta, .ny-cta { align-self: stretch; gap: 14px; }
-  .ny-gift { flex: 1 1 100%; min-height: 58px; padding: 0 14px; font-size: 19px; }
-  .ny-tag { flex: 1 1 100%; }
+  .ny-give { gap: 16px; margin-top: 10px; }
+  .ny-clock b { font-size: clamp(2.25rem, 10.4vw, 3.5rem); }
+  .ny-words { order: 3; font-size: 17px; }
   .ny-tag a { padding: 8px 0; }
   .ny-ctl { position: static; flex-wrap: wrap; padding: 4px var(--ny-gutter) 14px; }
   .ny-ctl button { padding: 0 15px; font-size: 14px; }
   .ny-note { position: static; padding: 0 var(--ny-gutter) 24px; }
-  .ny-ways { padding-inline: 20px; }
   .ny-ways dl { grid-template-columns: minmax(0, 1fr); }
-}
-
-@media (min-width: 600px) and (max-width: 1260px) {
-  .ny { --ny-gutter: 24px; }
-  .ny-clock { display: flex; gap: 2.25rem; }
-  .ny-gift { flex: none; padding: 0 32px; }
-  .ny-tag { flex: 1; }
 }
 
 .ny[data-calm] :is(.ny-big, .ny-num, .ny-gift) { animation: none; }

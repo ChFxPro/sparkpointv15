@@ -146,7 +146,7 @@ function Hero({ calm }: { calm: boolean }) {
       >
         <div className="home-hero-drift ny-drift">
           <picture>
-            <source media="(max-width: 820px)" srcSet={`${BASE}${poster}-s.jpg`} />
+            <source media="(max-width: 759px)" srcSet={`${BASE}${poster}-s.jpg`} />
             <img className="ny-paint" src={`${BASE}${poster}.jpg`} alt={ALT} width={1440} height={620} fetchPriority="high" />
           </picture>
           <canvas className="ny-paint ny-canvas" data-ny="c" aria-hidden="true" />
@@ -176,14 +176,26 @@ function Hero({ calm }: { calm: boolean }) {
               )}
             </h1>
 
-            {phase === 'give' && (
-              <div className="ny-clock" role="timer" aria-label="Time left in 2026">
-                {d > 0 && <div><b>{d}</b><span>{d === 1 ? 'day' : 'days'}</span></div>}
-                <div><b>{two(Math.floor((seconds % 86400) / 3600))}</b><span>hours</span></div>
-                <div><b>{two(Math.floor((seconds % 3600) / 60))}</b><span>minutes</span></div>
-                <div><b>{two(seconds % 60)}</b><span>seconds</span></div>
-              </div>
-            )}
+
+            <div className="ny-give">
+              {phase === 'give' && (
+                <div className="ny-clock" role="timer" aria-label="Time left in 2026">
+                  {d > 0 && <div><b>{d}</b><span>{d === 1 ? 'day' : 'days'}</span></div>}
+                  <div><b>{two(Math.floor((seconds % 86400) / 3600))}</b><span>hours</span></div>
+                  <div><b>{two(Math.floor((seconds % 3600) / 60))}</b><span>minutes</span></div>
+                  <div><b>{two(seconds % 60)}</b><span>seconds</span></div>
+                </div>
+              )}
+              <a className="ny-gift" data-ny="gift" href={HUB_GIFT}>{open ? 'Make my 2026 gift' : 'Make my 2027 gift'}</a>
+            </div>
+
+            <p className="ny-tag">
+              <strong>{open ? 'Online gifts count through December 31.' : 'Give online any time.'}</strong>
+              <span>
+                <a href="#new-year-giving">Give by check</a>
+                <a href="/donations">Give to another fund</a>
+              </span>
+            </p>
 
             <p className="ny-words">
               {phase === 'give' && 'Help us turn the lights on at 94 S. Caldwell Street, SparkPoint’s Resilience Hub.'}
@@ -191,17 +203,6 @@ function Hero({ calm }: { calm: boolean }) {
               {phase === 'year' && open && 'We spent 2026 in rooms full of neighbors. There’s a chair for you in 2027.'}
               {phase === 'year' && !open && 'There’s a chair for you in 2027. Help us build the place to put it: the Resilience Hub at 94 S. Caldwell Street.'}
             </p>
-
-            <div className="ny-cta">
-              <a className="ny-gift" data-ny="gift" href={HUB_GIFT}>{open ? 'Make my 2026 gift' : 'Make my 2027 gift'}</a>
-              <p className="ny-tag">
-                <strong>{open ? 'Online gifts count through December 31.' : 'Give online any time.'}</strong>
-                <span>
-                  <a href="#new-year-giving">Give by check</a>
-                  <a href="/donations">Give to another fund</a>
-                </span>
-              </p>
-            </div>
           </div>
         </div>
 
