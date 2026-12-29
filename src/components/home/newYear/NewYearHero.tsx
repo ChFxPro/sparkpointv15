@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useReducedMotion } from 'motion/react';
 import { useAccessibility } from '../../../context/AccessibilityContext';
 import { now, onClockJump, secondsLeft } from './clock';
-import type { SceneApi } from './scene';
+import type { SceneApi, SceneState } from './scene';
 import './newYearHero.css';
 
 // Temporary homepage hero, Dec 29, 2026 to Jan 4, 2027. The switch and dates are in
@@ -16,6 +16,9 @@ const BASE = `${import.meta.env.BASE_URL}new-year-2027/`;
 const LOGO = `${import.meta.env.BASE_URL}brand-kit/assets/logo/SparkPoint-Logo-FullColor.png`;
 const ALT =
   'A painting of SparkPoint’s Resilience Hub at 94 S. Caldwell Street on a snowy New Year’s Eve, a one-story brick building with the SparkPoint sign on its gable. A white squirrel in a red scarf holds a sparkler and looks toward the door.';
+
+// Squarespace page whose form credits the Transylvania County Resilience Hub fund.
+const HUB_GIFT = 'https://secure.yoursparkpoint.org/hub-donations';
 
 type Phase = 'give' | 'count' | 'year';
 const two = (n: number) => String(n).padStart(2, '0');
@@ -44,7 +47,7 @@ function Hero({ calm }: { calm: boolean }) {
   const [look, setLook] = useState<'poster' | 'live' | 'still'>('poster');
   const [scenePhase, setScenePhase] = useState<Phase>('give');
   const [sceneNum, setSceneNum] = useState(10);
-  const [state, setState] = useState({ playing: !calm, scene: false, sound: false });
+  const [state, setState] = useState<SceneState>({ playing: !calm, scene: false, sound: false, tilt: 'none' });
 
   // The static HTML is baked hours before it's read, so it carries no day, clock or year.
   const baked = typeof window !== 'undefined' && Boolean(window.__PRERENDER__);
@@ -144,7 +147,7 @@ function Hero({ calm }: { calm: boolean }) {
         <div className="home-hero-drift ny-drift">
           <picture>
             <source media="(max-width: 820px)" srcSet={`${BASE}${poster}-s.jpg`} />
-            <img className="ny-paint" src={`${BASE}${poster}.jpg`} alt={ALT} width={1440} height={772} fetchPriority="high" />
+            <img className="ny-paint" src={`${BASE}${poster}.jpg`} alt={ALT} width={1440} height={620} fetchPriority="high" />
           </picture>
           <canvas className="ny-paint ny-canvas" data-ny="c" aria-hidden="true" />
           <div className="ny-shade" />
@@ -155,8 +158,7 @@ function Hero({ calm }: { calm: boolean }) {
             <h1 key={phase} className="ny-big">
               {phase === 'give' && (
                 <>
-                  <span>{dayWords()}</span>
-                  <span>the last day</span>
+                  <span>{dayWords()} the last day</span>
                   <b>for 2026 gifts.</b>
                 </>
               )}
@@ -169,8 +171,7 @@ function Hero({ calm }: { calm: boolean }) {
               {phase === 'year' && (
                 <>
                   <span>Happy New Year</span>
-                  <span>from all of us</span>
-                  <b>at SparkPoint.</b>
+                  <b>from all of us at SparkPoint.</b>
                 </>
               )}
             </h1>
@@ -185,18 +186,21 @@ function Hero({ calm }: { calm: boolean }) {
             )}
 
             <p className="ny-words">
-              {phase === 'give' && 'Help us turn the lights on at 94 S. Caldwell Street, SparkPoint’s Resilience Hub. Choose “Transylvania County Resilience Hub” on the form.'}
+              {phase === 'give' && 'Help us turn the lights on at 94 S. Caldwell Street, SparkPoint’s Resilience Hub.'}
               {phase === 'count' && 'The lights come on at zero. Until then, you’re carrying one.'}
               {phase === 'year' && open && 'We spent 2026 in rooms full of neighbors. There’s a chair for you in 2027.'}
-              {phase === 'year' && !open && 'There’s a chair for you in 2027. Help us build the place to put it: the Resilience Hub at 94 S. Caldwell Street. Choose “Transylvania County Resilience Hub” on the form.'}
+              {phase === 'year' && !open && 'There’s a chair for you in 2027. Help us build the place to put it: the Resilience Hub at 94 S. Caldwell Street.'}
             </p>
 
             <div className="ny-cta">
-              <a className="ny-gift" data-ny="gift" href="/donations">{open ? 'Make my 2026 gift' : 'Make my 2027 gift'}</a>
-              <a className="ny-tag" href="#new-year-giving">
-                <strong>{open ? 'Online gifts count until midnight December 31.' : 'Give online any time.'}</strong>
-                <u>How to give by check&nbsp;↓</u>
-              </a>
+              <a className="ny-gift" data-ny="gift" href={HUB_GIFT}>{open ? 'Make my 2026 gift' : 'Make my 2027 gift'}</a>
+              <p className="ny-tag">
+                <strong>{open ? 'Online gifts count through December 31.' : 'Give online any time.'}</strong>
+                <span>
+                  <a href="#new-year-giving">Give by check</a>
+                  <a href="/donations">Give to another fund</a>
+                </span>
+              </p>
             </div>
           </div>
         </div>
@@ -205,6 +209,9 @@ function Hero({ calm }: { calm: boolean }) {
           <div className="ny-ctl">
             {!calm && phase !== 'count' && (
               <button type="button" onClick={peek}>{open ? 'Peek at midnight' : 'Ring it in again'}</button>
+            )}
+            {state.tilt === 'ask' && (
+              <button type="button" onClick={() => api.current?.tilt()}>Tilt to move the light</button>
             )}
             <button type="button" aria-pressed={state.sound} onClick={() => api.current?.toggleSound()}>
               {state.sound ? 'Sound off' : 'Sound on'}

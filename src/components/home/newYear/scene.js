@@ -3,21 +3,21 @@
    switch them on live. Words, clock and buttons are React's (NewYearHero.tsx) and never wait for it.
 
    mountScene(root, opts) draws into root's [data-ny] elements and returns { sync, replay, toggle,
-   toggleSound, destroy }. destroy() stops the frame loop, timers, listeners, sound and WebGL.
+   toggleSound, tilt, destroy }. destroy() stops the frame loop, timers, listeners, sound and WebGL.
    opts: base (asset folder), calm (reduced motion), left() (seconds to midnight Eastern),
-   onPhase, onNum, onState({ playing, scene, sound }), onReady, onFail. */
+   onPhase, onNum, onState({ playing, scene, sound, tilt }), onReady, onFail. */
 /* eslint-disable */
 export function mountScene(root, opts) {
 const $=i=>root.querySelector(`[data-ny="${i}"]`), cvs=$('c');
 const ac=new AbortController(), {signal}=ac, timers=new Set(), later=(f,ms)=>{const t=setTimeout(()=>{timers.delete(t);f()},ms);timers.add(t)};
-let dead=false, raf=0, AC=null, seen=null;
+let tiltIs='none', dead=false, raf=0, AC=null, seen=null;
 const NY={scene:false,left:opts.left,num:opts.onNum,phase:opts.onPhase};
-const tell=()=>opts.onState({playing:S.play,scene:NY.scene,sound:!!on});
+const tell=()=>opts.onState({playing:S.play,scene:NY.scene,sound:!!on,tilt:tiltIs});
 const gl=cvs.getContext('webgl2',{antialias:false,alpha:false,powerPreference:'high-performance'});
 const calm=opts.calm;
 const mixf=(a,b,t)=>a+(b-a)*t, clamp=(x,a,b)=>x<a?a:x>b?b:x, ss=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)};
 const ASP=16/9, F=29.5/36, SHX=-.03, SHY=.052, EYE=1.55;            // the Blender camera
-if(!gl){opts.onFail();return{sync(){},replay(){},toggle(){},toggleSound(){},destroy(){}}}
+if(!gl){opts.onFail();return{sync(){},replay(){},toggle(){},toggleSound(){},tilt(){},destroy(){}}}
 const half=gl.getExtension('EXT_color_buffer_float')||gl.getExtension('EXT_color_buffer_half_float'); gl.getExtension('OES_texture_float_linear');
 
 /* ---- shaders ---- */
@@ -214,14 +214,17 @@ const SHELL=[[8.6,-21,46,13,0,2.8,PINK],[9.2,25,45,13,2,3.6,GOLD],[10.0,4,53,12,
 const real=()=>-NY.left();   // seconds past midnight Eastern, negative until then
 const env=t=>t<0?0:Math.min(1,t*14)*Math.exp(-t*1.25);
 const S={dol:0,scr:0,glow:0,sign:0,cta:0,hov:0,demo:0,nd:1.1,T:0,mode:'real',age:0,t:0,play:!calm,mx:0,my:0,cx:0,cy:0,intro:1,gm:0,gv:0,gust:0,from:0,to:0,pm:1,blink:0,nb:2,px:.1,py:.1,ps:0,hand:0,extra:[],nx:18.5,done:0,seen:1};
-const hourOf=T=>((24+T/3600)%12+12)%12, HUBX=.5615,wuv=(u,v,z)=>[(u-.5+SHX)/F*z,z,((.5-v)/ASP+SHY)/F*z],SIGN=[.5617,.414,.1022],SKYAT=[.5615,.235],MS=wuv(...SKYAT,170),DOOR=[.5615,.63];
+const hourOf=T=>((24+T/3600)%12+12)%12, HUBX=.5615,wuv=(u,v,z)=>[(u-.5+SHX)/F*z,z,((.5-v)/ASP+SHY)/F*z],SIGN=[.5617,.414,.1022],SKYAT=[.5615,.235],DOOR=[.5615,.63];
 const proj=(w,c)=>{const z=Math.max(w[1]-c.uCam[1],.05),q=i=>(w[i?2:0]-c.uCam[i?2:0])*F/z+c.uCam[i?2:0]*F/c.uPin;return[(q(0)-SHX-c.uPan[0])*c.uZoom*2*c.uFit[0],(q(1)-SHY-c.uPan[1])*c.uZoom*2*ASP*c.uFit[1]]};
-let paint={};
+let paint={},MS=wuv(...SKYAT,170);
+const SNOW=[.775,.765];   // the bank's crest: how far down the painting, and how far down the canvas
 function draw(){
   size();const R=S.T,T=S.view=R<-8?Math.min(-8,-10+S.age):R,as=vw/vh,tall=ss(1.5,.95,as),slow=S.t,lit=ss(0,1,T);
-  // framing: courthouse beside the headline on a wide screen, centred on a phone
-  const zoom=mixf(1.17,1.07,tall),fit=as>ASP?[1,as/ASP]:[ASP/as,1],want=mixf(.605,.47,tall),half=.5/(zoom*fit[0]),c0=clamp(HUBX-(want-.5)*2*half,half-.045,1.02-half);
-  const vh2=.5/(zoom*fit[1]),cy0=clamp(.505,vh2-.02,1-vh2),pan=[c0-.5,(.5-cy0)/ASP];
+  // framing: the building stands behind the snowbank at every size, its doors just clear of the snow,
+  // and the bank runs down into the dark where the words sit
+  const zoom=mixf(1.10,1.07,tall),fit=as>ASP?[1,as/ASP]:[ASP/as,1],want=mixf(.5,.47,tall),half=.5/(zoom*fit[0]),c0=clamp(HUBX-(want-.5)*2*half,half-.045,mixf(.93,1.02,tall)-half);
+  const vh2=.5/(zoom*fit[1]),cy0=SNOW[0]-(SNOW[1]-.5)*2*vh2,pan=[c0-.5,(.5-cy0)/ASP];
+  MS=wuv(SKYAT[0],Math.max(SKYAT[1],cy0-vh2+.17*vh2*2),170);
   const sx=S.cx+(calm?0:(S.hand>0?.10:.42)*Math.sin(slow*.17)),sy=S.cy,dol=S.dol,scr=S.scr;
   const shells=calm?[]:SHELL.concat(S.extra).map(s=>({s:[s[0],s[1]*.85+6,...s.slice(2)],t:T-s[0]})).filter(o=>o.t>-1.1&&o.t<o.s[5]*1.35);if(!calm&&T>-.2&&T<4)shells.push({s:[0,MS[0],(MS[2]+EYE)/mixf(1,.86,tall),13,1,2.6,GOLD],t:T});
   const zs=mixf(1,.86,tall),fc=[],fp=[],fl=[0,0,0];shells.map(o=>({o,e:env(o.t)})).sort((a,b)=>b.e-a.e).slice(0,5).forEach(({o,e})=>{const s=o.s;fc.push(...s[6].map(v=>v*e*.9));fp.push(.5-SHX+F*s[1]/170,.5-(F*(s[2]*zs-EYE)/170-SHY)*ASP,.13+.004*s[3]);s[6].forEach((v,i)=>fl[i]+=v*e*s[3]/15)});while(fc.length<15){fc.push(0,0,0);fp.push(0,0,1)}
@@ -245,7 +248,7 @@ function draw(){
   gl.blendFunc(gl.ONE,gl.ONE);use(P.glo,{...street,uStr:.05+.95*on});gl.bindVertexArray(bulbs.v);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,bulbs.n);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
   hub('tree');snow(SN[2],[2.6,11,1,.95],.017,.6,street);
   // the wall, and him: turned to face the street from the right-hand side
-  const sc=mixf(.66,.56,tall),sW=mixf(.868,.80,tall),tx=c0+(sW-.5)*2*half,base=cy0+vh2-mixf(.050,.040,tall);paint={sc,tx,base};
+  const sc=mixf(.52,.56,tall),sW=mixf(.84,.80,tall),tx=c0+(sW-.5)*2*half,base=SNOW[0]+.075*sc;paint={sc,tx,base};
   layer(L.ledge,{...front,uLamp:.75*on+.1},{uRel:1.1,uFr:[.5,c0,1.36,sc],uBase:base});
   const spk=ss(-9.8,-9.2,T)*(1-ss(6,8,T));front.uLamp=.34*on+1.0*spk*(1+.10*Math.sin(slow*29)*Math.sin(slow*17))+.12;
   const hi=Math.min(3,Math.floor(K.hp)),hf=K.hp-hi,hb=SQ.heads[hf>.5?hi+1:hi],ey=[0,1].flatMap(i=>hb.e[i]||[0,0,0]),part=(l,x)=>layer(l,{...front,uMir:-1,uWv:[999,999]},{uRel:1.05,uFr:[.245,tx,-sc,sc],uBase:base,uHop:[K.hop,K.sq],uTl:[0,0,0],uEar:[0,0,0,0,0,0,0,0],uEarA:[0,0],uEye:[0,0,0,0,0,0],...x});
@@ -351,9 +354,21 @@ const toggle=()=>{S.play=!S.play;NY.scene=S.play||S.mode==='play';tell()};
 function frame(n){if(dead)return;const dt=Math.min(.05,(n-last)/1000||.016);
   if(!document.hidden&&S.seen){if(n-last>40&&last)slowF++;else slowF=Math.max(0,slowF-.5);if(slowF>20&&scale>.45){scale*=.8;slowF=0}if(S.play||S.force){S.force=0;step(dt);draw()}}last=n;raf=requestAnimationFrame(frame)}
 /* ---- hands ---- */
-const zone=root;zone.addEventListener('pointermove',e=>{const b=cvs.getBoundingClientRect();S.mx=clamp((e.clientX-b.left)/b.width*2-1,-1,1);S.my=clamp(1-(e.clientY-b.top)/b.height*2,-1,1);S.hand=2.5},{signal});
+const zone=root;zone.addEventListener('pointermove',e=>{S.touch=performance.now();const b=cvs.getBoundingClientRect();S.mx=clamp((e.clientX-b.left)/b.width*2-1,-1,1);S.my=clamp(1-(e.clientY-b.top)/b.height*2,-1,1);S.hand=2.5},{signal});
 cvs.addEventListener('pointerdown',e=>{S.hand=2.5;const px=e.offsetX/cvs.clientWidth*2-1,py=1-e.offsetY/cvs.clientHeight*2;if(Math.hypot(px-K.at[0]-.04,(py-K.at[1]+.25)*.55)<.28){K.call=2.2;hopTo(2);flick(1.3);perk()}   // say hello
   S.gv+=e.offsetX<cvs.clientWidth/2?1.3:-1.3;if(S.T>4)S.extra.push([S.T+.05,((e.offsetX/cvs.clientWidth)-.6)*70,46,12,1,3,GOLD])},{signal});
+/* ---- tilt ---- on a phone the light rolls the way you tip it. It works from gravity, so it holds
+   steady with the phone upright, and "level" drifts to however you're holding it. */
+let rest=null;
+const onTilt=e=>{if(e.beta==null||e.gamma==null)return;if(tiltIs!=='on'){tiltIs='on';tell()}if(!S.play||performance.now()-(S.touch||-9e9)<1500)return;
+  const r=Math.PI/180,b=e.beta*r,g=e.gamma*r,x=Math.cos(b)*Math.sin(g),y=-Math.sin(b),z=Math.cos(b)*Math.cos(g),a=(screen.orientation?.angle??window.orientation??0)*r;
+  const X=x*Math.cos(a)-y*Math.sin(a),Y=x*Math.sin(a)+y*Math.cos(a),roll=Math.asin(clamp(X,-1,1))/r,pitch=Math.atan2(-Y,Math.hypot(z,X)*(Math.sign(z)||1))/r;
+  if(!rest)rest=[roll,pitch];let dx=roll-rest[0],dy=(pitch-rest[1]+540)%360-180;rest[0]+=dx*.002;rest[1]+=dy*.002;
+  S.mx=clamp(dx/20,-1,1)*.92;S.my=clamp(.12-dy/20,-.45,.9);if(Math.hypot(dx,dy)>2.5){S.hand=2.5;S.demo=0;S.nd=Math.max(S.nd,6)}};
+const listen=()=>addEventListener('deviceorientation',onTilt,{signal});
+const DO=window.DeviceOrientationEvent,touch=matchMedia('(pointer:coarse)').matches;
+if(!calm&&touch&&DO){if(DO.requestPermission)tiltIs='ask';listen()}   // an iPhone sends nothing until its owner says yes
+async function tilt(){let ok='denied';try{ok=await DO.requestPermission()}catch(e){}if(dead)return;if(tiltIs!=='on')tiltIs=ok==='granted'?'on':'none';tell()}
 seen=new IntersectionObserver(e=>S.seen=e[e.length-1].isIntersecting,{threshold:.05});seen.observe(zone);
 /* ---- sound, off until asked ---- */
 let on=0;const tone=(f,a,d,t=0,type='sine')=>{const s=AC.createOscillator(),g=AC.createGain(),n=AC.currentTime+t;s.type=type;s.frequency.value=f;g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(a,n+.008);g.gain.exponentialRampToValueAtTime(.0004,n+d);s.connect(g).connect(AC.destination);s.start(n);s.stop(n+d)};
@@ -366,5 +381,5 @@ load().then(()=>{if(dead)return;sync();S.dt=.016;step(0);draw();NY.scene=S.play;
 // the browser took the graphics away (a sleeping phone, a driver reset): fall back to the still painting
 cvs.addEventListener('webglcontextlost',()=>{if(dead)return;destroy();opts.onFail()},{signal});
 function destroy(){if(dead)return;dead=true;ac.abort();cancelAnimationFrame(raf);timers.forEach(clearTimeout);seen&&seen.disconnect();if(AC)AC.close().catch(()=>{});gl.getExtension('WEBGL_lose_context')?.loseContext()}
-return{sync,replay,toggle,toggleSound,destroy};
+return{sync,replay,toggle,toggleSound,tilt,destroy};
 }
