@@ -11,19 +11,20 @@ import { useAccessibility } from '../../context/AccessibilityContext';
 const HERO_LAG = 0.12; // share of the scroll the hero's contents give back: depth, not movement
 const VIEW_TRAVEL = 44; // px the porch view travels across its frame
 
-export function useHeroHandoff(root: RefObject<HTMLElement | null>) {
+// `hero` changes when the page swaps one hero for another, so the new one is picked up.
+export function useHeroHandoff(root: RefObject<HTMLElement | null>, hero?: unknown) {
   const systemReducedMotion = useReducedMotion();
   const { motionPreference } = useAccessibility();
   const reducedMotion = Boolean(systemReducedMotion) || motionPreference === 'reduce';
 
   useEffect(() => {
     const el = root.current;
-    const hero = el?.querySelector<HTMLElement>('.home-hero');
-    if (!el || !hero) return;
+    const heroEl = el?.querySelector<HTMLElement>('.home-hero');
+    if (!el || !heroEl) return;
     // Looked up each time: the band only renders once there are posts.
     const findBand = () => el.querySelector<HTMLElement>('.porch-band-wrap');
     const reset = () => {
-      hero.style.removeProperty('--hero-drift');
+      heroEl.style.removeProperty('--hero-drift');
       findBand()?.style.removeProperty('--porch-drift');
     };
     if (reducedMotion) {
@@ -35,9 +36,9 @@ export function useHeroHandoff(root: RefObject<HTMLElement | null>) {
     const update = () => {
       frame = 0;
       const vh = window.innerHeight;
-      const h = hero.getBoundingClientRect();
+      const h = heroEl.getBoundingClientRect();
       // Only while the hero is on screen: 0 at the top of the page, then lagging.
-      if (h.bottom > 0) hero.style.setProperty('--hero-drift', `${Math.max(0, -h.top) * HERO_LAG}px`);
+      if (h.bottom > 0) heroEl.style.setProperty('--hero-drift', `${Math.max(0, -h.top) * HERO_LAG}px`);
       const band = findBand();
       if (band) {
         const b = band.getBoundingClientRect();
@@ -60,5 +61,5 @@ export function useHeroHandoff(root: RefObject<HTMLElement | null>) {
       window.removeEventListener('resize', onScroll);
       reset();
     };
-  }, [root, reducedMotion]);
+  }, [root, reducedMotion, hero]);
 }
