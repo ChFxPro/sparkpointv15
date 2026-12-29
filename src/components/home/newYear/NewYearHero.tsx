@@ -5,7 +5,7 @@ import { now, onClockJump, secondsLeft } from './clock';
 import type { SceneApi } from './scene';
 import './newYearHero.css';
 
-// Temporary homepage hero, Dec 30, 2026 to Jan 4, 2027. The switch and dates are in
+// Temporary homepage hero, Dec 29, 2026 to Jan 4, 2027. The switch and dates are in
 // src/data/newYearHero.ts; the rules are in docs/rules/homepage.md. A countdown to the last
 // moment for 2026 gifts, then a New Year greeting, beside a painting of the Resilience Hub.
 //

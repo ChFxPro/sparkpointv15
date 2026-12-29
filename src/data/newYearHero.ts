@@ -5,7 +5,7 @@
 // even in a tab that was left open. Times are Eastern (-05:00 is winter time).
 export const NEW_YEAR_HERO = {
   enabled: true,
-  start: '2026-12-30T00:00:00-05:00',
+  start: '2026-12-29T00:00:00-05:00',
   end: '2027-01-04T00:00:00-05:00',
 };
 
