@@ -136,6 +136,310 @@ window.SHOW = {
       "notes": "NEW, PROPOSED: the why, before the trips. Wording from the Gala page. A rendering or photo of the Hub could go here instead."
     },
     {
+      "id": "trv-01",
+      "type": "divider",
+      "number": "",
+      "title": "Holiday Movie Trivia",
+      "subtitle": "Ten questions · one card per table\nEvery answer at the end",
+      "notes": "Say: \"Time for Holiday Movie Trivia! Ten questions in three rounds and a finale. Every scene is a famous holiday movie, recast with our Western North Carolina neighbors. One card per table: work it out together, and we give every answer at the end. Seventeen points are up for grabs.\" About 20 minutes in all. Cards and pens are on the tables."
+    },
+    {
+      "id": "trv-02",
+      "type": "video",
+      "title": "How to play",
+      "video": "trivia/card_rules.mp4",
+      "autoAdvance": false,
+      "notes": "On screen: Two-part questions take two answers on the card · 17 points in all. Say: \"Work it out together and write it on your table's card. Some questions have two parts: that's two answers, a point each. We'll give every answer at the end.\""
+    },
+    {
+      "id": "trv-03",
+      "type": "video",
+      "title": "Question 1: the opener",
+      "video": "trivia/quiz_q01_home_alone.mp4",
+      "autoAdvance": false,
+      "notes": "Holds on the aftershave bottle until you click. Click to play: 10 s with sound. When it ends, go on to the question."
+    },
+    {
+      "id": "trv-04",
+      "type": "video",
+      "title": "Question 1",
+      "video": "trivia/question_q01.mp4",
+      "autoAdvance": false,
+      "notes": "Question 1 · The opener. Part 1: \"What's this character's full name?\" Part 2: \"Name the black-and-white gangster movie he watches.\" 1 point each. Read both parts as written. Don't name the film. About 45 seconds."
+    },
+    {
+      "id": "trv-05",
+      "type": "divider",
+      "number": "",
+      "title": "Pun Intended",
+      "subtitle": "Three holiday films, recast with new stars.\nEach title changes one letter.",
+      "notes": "Round one. Say: \"Three films, new stars, new titles. Each new title changes just one letter to fit its new star. Name the film, then give me its new title.\" A point each."
+    },
+    {
+      "id": "trv-06",
+      "type": "video",
+      "title": "Question 2",
+      "video": "trivia/quiz_q02_elk.mp4",
+      "autoAdvance": false,
+      "notes": "Plays with sound, 12 s. When it ends, go on to the question."
+    },
+    {
+      "id": "trv-07",
+      "type": "video",
+      "title": "Question 2",
+      "video": "trivia/question_q02.mp4",
+      "autoAdvance": false,
+      "notes": "Two parts, a point each: \"Which holiday film is this scene from? And retitled for its new star, what's it called now? Remember, one letter changes.\" About 40 seconds."
+    },
+    {
+      "id": "trv-08",
+      "type": "video",
+      "title": "Question 3",
+      "video": "trivia/quiz_q03_dove.mp4",
+      "autoAdvance": false,
+      "notes": "Plays with sound, 14 s. When it ends, go on to the question."
+    },
+    {
+      "id": "trv-09",
+      "type": "video",
+      "title": "Question 3",
+      "video": "trivia/question_q03.mp4",
+      "autoAdvance": false,
+      "notes": "Two parts, a point each: \"Which holiday film is this scene from? And retitled for its new star, what's it called now? Remember, one letter changes.\" About 40 seconds."
+    },
+    {
+      "id": "trv-10",
+      "type": "video",
+      "title": "Question 4",
+      "video": "trivia/quiz_q04_doe.mp4",
+      "autoAdvance": false,
+      "notes": "Plays with sound, 22 s. When it ends, go on to the question."
+    },
+    {
+      "id": "trv-11",
+      "type": "video",
+      "title": "Question 4",
+      "video": "trivia/question_q04.mp4",
+      "autoAdvance": false,
+      "notes": "Two parts, a point each: \"Which holiday film is this scene from? And retitled for its new star, what's it called now? Remember, one letter changes.\" About 40 seconds."
+    },
+    {
+      "id": "trv-12",
+      "type": "divider",
+      "number": "",
+      "title": "Holiday Classics",
+      "subtitle": "Four scenes, four questions, one point each",
+      "notes": "Round two. Say: \"Round two: four classics, one question each.\" Each question follows its scene. Read it aloud; about 20 seconds each, then move on."
+    },
+    {
+      "id": "trv-13",
+      "type": "video",
+      "title": "Question 5",
+      "video": "trivia/question_q05.mp4",
+      "autoAdvance": false,
+      "notes": "\"In A Christmas Story, what does Ralphie want for Christmas?\" 1 point. About 20 seconds."
+    },
+    {
+      "id": "trv-14",
+      "type": "video",
+      "title": "Question 6",
+      "video": "trivia/question_q06.mp4",
+      "autoAdvance": false,
+      "notes": "\"In It's a Wonderful Life, what's the name of George Bailey's town?\" 1 point. About 20 seconds."
+    },
+    {
+      "id": "trv-15",
+      "type": "video",
+      "title": "Question 7",
+      "video": "trivia/question_q07.mp4",
+      "autoAdvance": false,
+      "notes": "\"How many sizes did the Grinch's heart grow that day?\" 1 point. About 20 seconds."
+    },
+    {
+      "id": "trv-16",
+      "type": "video",
+      "title": "Question 8",
+      "video": "trivia/question_q08.mp4",
+      "autoAdvance": false,
+      "notes": "\"In The Polar Express, what's the first gift of Christmas?\" 1 point. About 20 seconds."
+    },
+    {
+      "id": "trv-17",
+      "type": "divider",
+      "number": "",
+      "title": "The Showstopper",
+      "subtitle": "Watch closely, listen closer",
+      "notes": "Round three. Say: \"Round three, the Showstopper. Watch closely, and listen even closer.\""
+    },
+    {
+      "id": "trv-18",
+      "type": "video",
+      "title": "Question 9",
+      "video": "trivia/quiz_q09_christmas_vacation.mp4",
+      "autoAdvance": false,
+      "notes": "Plays with sound, 28 s. Let it run: the dub is the laugh. When it ends, go on to the question."
+    },
+    {
+      "id": "trv-19",
+      "type": "video",
+      "title": "Question 9",
+      "video": "trivia/question_q09.mp4",
+      "autoAdvance": false,
+      "notes": "Two parts, a point each. Part 1: \"Name the movie.\" Part 2: \"What does the dad get instead of his Christmas bonus?\" About 40 seconds."
+    },
+    {
+      "id": "trv-20",
+      "type": "divider",
+      "number": "",
+      "title": "The Finale",
+      "subtitle": "Part 1 counts double",
+      "notes": "Say: \"Last one. Name it right and it's worth two.\""
+    },
+    {
+      "id": "trv-21",
+      "type": "video",
+      "title": "Question 10",
+      "video": "trivia/quiz_q10_charlie_brown.mp4",
+      "autoAdvance": false,
+      "notes": "Plays with sound, 20 s. When it ends, go on to the question."
+    },
+    {
+      "id": "trv-22",
+      "type": "video",
+      "title": "Question 10",
+      "video": "trivia/question_q10.mp4",
+      "autoAdvance": false,
+      "notes": "Two parts. Part 1, worth double: \"Name the special.\" Part 2: \"Finish the line about the tree: Maybe it just needs a little…\" About 40 seconds."
+    },
+    {
+      "id": "trv-36",
+      "type": "video",
+      "title": "Pens down on 1 to 10 · Tiebreak",
+      "video": "trivia/card_tiebreak.mp4",
+      "autoAdvance": false,
+      "notes": "Say: \"Pens down on questions one to ten. One last number, on the tiebreak line only: how many lights did Clark Griswold hang on his house? Closest wins a tie.\" About 20 seconds, then go to the answers."
+    },
+    {
+      "id": "trv-23",
+      "type": "divider",
+      "number": "",
+      "title": "The Answers",
+      "subtitle": "Mark your own card: a point a line · the finale's first part counts two",
+      "notes": "Say: \"Pens down for good. Mark your own card: a point for each line right, and the finale's first part counts two.\""
+    },
+    {
+      "id": "trv-24",
+      "type": "video",
+      "title": "Pens down",
+      "video": "trivia/card_pens_down.mp4",
+      "autoAdvance": false,
+      "notes": "Pens down. Tables mark their own card: a point a line, the finale's first part counts two."
+    },
+    {
+      "id": "trv-25",
+      "type": "video",
+      "title": "Answer 1",
+      "video": "trivia/answer_q01.mp4",
+      "autoAdvance": false,
+      "notes": "Kevin McCallister · Angels with Filthy Souls. Home Alone (1990); the gangster film is made up for it. A point each. Accept small misspellings, and Angels with Even Filthier Souls (the sequel's version). Not Angels with Dirty Faces, the real 1938 film."
+    },
+    {
+      "id": "trv-26",
+      "type": "video",
+      "title": "Answer 2",
+      "video": "trivia/answer_q02_elk.mp4",
+      "autoAdvance": false,
+      "notes": "Elf, and the new title is Elk. A point each. Small spelling slips are fine."
+    },
+    {
+      "id": "trv-27",
+      "type": "video",
+      "title": "Answer 3",
+      "video": "trivia/answer_q03_dove.mp4",
+      "autoAdvance": false,
+      "notes": "Love Actually, and the new title is Dove Actually. A point each. Small spelling slips are fine. Coo Actually doesn't score: it isn't one letter."
+    },
+    {
+      "id": "trv-28",
+      "type": "video",
+      "title": "Answer 4",
+      "video": "trivia/answer_q04_doe.mp4",
+      "autoAdvance": false,
+      "notes": "Die Hard, and the new title is Doe Hard. A point each. Small spelling slips are fine. Die Hart also changes one letter and is a deer: accept it."
+    },
+    {
+      "id": "trv-29",
+      "type": "video",
+      "title": "Answer 5",
+      "video": "trivia/answer_q05.mp4",
+      "autoAdvance": false,
+      "notes": "A Red Ryder BB gun. 1 point. Accept \"BB gun\", \"air rifle\" or \"Red Ryder\"."
+    },
+    {
+      "id": "trv-30",
+      "type": "video",
+      "title": "Answer 6",
+      "video": "trivia/answer_q06.mp4",
+      "autoAdvance": false,
+      "notes": "Bedford Falls. 1 point. Not Pottersville."
+    },
+    {
+      "id": "trv-31",
+      "type": "video",
+      "title": "Answer 7",
+      "video": "trivia/answer_q07.mp4",
+      "autoAdvance": false,
+      "notes": "Three sizes. 1 point."
+    },
+    {
+      "id": "trv-32",
+      "type": "video",
+      "title": "Answer 8",
+      "video": "trivia/answer_q08.mp4",
+      "autoAdvance": false,
+      "notes": "A bell from Santa's sleigh. 1 point. Accept any bell from the sleigh or a reindeer's harness."
+    },
+    {
+      "id": "trv-33",
+      "type": "video",
+      "title": "Answer 9",
+      "video": "trivia/answer_q09.mp4",
+      "autoAdvance": false,
+      "notes": "National Lampoon's Christmas Vacation (1989) · a year in the Jelly of the Month Club. A point each. Accept \"Christmas Vacation\" without National Lampoon's, and the Jelly of the Month Club without \"a year\"."
+    },
+    {
+      "id": "trv-34",
+      "type": "video",
+      "title": "Answer 10",
+      "video": "trivia/answer_q10.mp4",
+      "autoAdvance": false,
+      "notes": "A Charlie Brown Christmas, 2 points; accept it without the \"A\". Part 2: love, 1 point. Seventeen points in all."
+    },
+    {
+      "id": "trv-37",
+      "type": "video",
+      "title": "Tiebreak answer",
+      "video": "trivia/card_tiebreak_answer.mp4",
+      "autoAdvance": false,
+      "notes": "25,000 lights. Closest wins. Use it only if tables tie."
+    },
+    {
+      "id": "trv-35",
+      "type": "video",
+      "title": "And the winner is…",
+      "video": "trivia/card_stand_up.mp4",
+      "autoAdvance": false,
+      "notes": "\"Stand up if your table has 8 or more… 10… 12… 14… 16… 17.\" Count up until one table is left standing. The count goes up in twos, so when the last tables sit at once, ask each for its exact score: highest wins. Only if they’re level, read their tiebreak numbers, and closest to 25,000 wins."
+    },
+    {
+      "id": "trv-38",
+      "type": "divider",
+      "number": "",
+      "title": "Thank you, tables",
+      "subtitle": "Holiday Movie Trivia\nEvery journey connects back home.",
+      "notes": "Thank the tables, hand over the prize, and move on to the travel experience. (Before the show: confirm what the prize is and who holds it.)"
+    },
+    {
       "id": "whi3ui6",
       "type": "auction",
       "title": "The travel experience",
