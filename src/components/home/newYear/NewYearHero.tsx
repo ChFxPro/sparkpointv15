@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useReducedMotion } from 'motion/react';
 import { useAccessibility } from '../../../context/AccessibilityContext';
+import { ClockSnow } from './ClockSnow';
 import { now, onClockJump, secondsLeft } from './clock';
 import type { SceneApi, SceneState } from './scene';
 import './newYearHero.css';
@@ -176,7 +177,6 @@ function Hero({ calm }: { calm: boolean }) {
               )}
             </h1>
 
-
             <div className="ny-give">
               {phase === 'give' && (
                 <div className="ny-clock" role="timer" aria-label="Time left in 2026">
@@ -184,6 +184,7 @@ function Hero({ calm }: { calm: boolean }) {
                   <div><b>{two(Math.floor((seconds % 86400) / 3600))}</b><span>hours</span></div>
                   <div><b>{two(Math.floor((seconds % 3600) / 60))}</b><span>minutes</span></div>
                   <div><b>{two(seconds % 60)}</b><span>seconds</span></div>
+                  {!calm && !baked && <ClockSnow playing={state.playing} />}
                 </div>
               )}
               <a className="ny-gift" data-ny="gift" href={HUB_GIFT}>{open ? 'Make my 2026 gift' : 'Make my 2027 gift'}</a>

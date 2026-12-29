@@ -22,13 +22,23 @@
   background: var(--ny-plum);
 }
 
-.ny-drift { position: absolute; inset: 0; }
+/* No scroll drift here: it pushed the button into the controls and its glow off the edge. */
+.ny-drift { position: absolute; inset: 0; transform: none; }
 
 .ny-paint,
 .ny-fx { position: absolute; left: 0; width: 100%; display: block; }
 /* Tucked 1rem under the header, which hides the painting's top edge as the camera moves. */
 .ny-paint { top: 4rem; height: var(--ny-stage); object-fit: cover; object-position: 50% 100%; }
 .ny-fx { top: 0; height: 100%; pointer-events: none; }
+/* The hero melts into the section below, so the button's glow has no edge to stop at. */
+.ny.home-hero::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 5rem;
+  pointer-events: none;
+  background: linear-gradient(0deg, var(--ny-deep) 0, #1d1826e6 18%, #1d182680 50%, #1d182600);
+}
 .ny-canvas { opacity: 0; transition: opacity 0.5s; touch-action: pan-y; }
 .ny[data-look='live'] .ny-canvas { opacity: 1; }
 
@@ -73,7 +83,7 @@
 .ny-give { grid-area: give; display: grid; gap: 1rem; }
 .ny-words { grid-area: words; }
 .ny-tag { grid-area: tag; }
-.ny-copy a { pointer-events: auto; }
+.ny-copy :is(a, .ny-clock) { pointer-events: auto; }
 
 .ny-big {
   margin: 0;
@@ -117,6 +127,9 @@
   height: 15px;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 15' preserveAspectRatio='none'%3E%3Cpath fill='%239d8bc4' d='M0 9C4 3 30 2 62 3c40 1 60-3 104-2 50 1 70 3 118 1 44-2 80 0 104 2 8 1 12 3 12 6 0 5-14 5-24 3-18-3-30 2-52 1-26-1-34-4-66-3-30 1-38 4-70 3-34-1-44-4-76-2-26 2-40 3-66 1-20-2-46 3-46-4z'/%3E%3Cpath fill='%23cfc0e6' d='M4 7C10 3 34 3 62 4c40 1 62-3 104-2 50 1 72 3 118 1 40-2 78 0 102 2-40 2-70 0-104 1-50 2-76-1-118 0-44 1-66 2-104 1C36 6 16 5 4 7z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
 }
+.ny-clock[data-snow]::before { content: none; }
+/* ClockSnow.tsx: over the panes and a little past them, for what falls off. */
+.ny-clock-snow { position: absolute; z-index: 1; left: -48px; top: -64px; max-width: none; pointer-events: none; }
 .ny-clock div {
   display: grid;
   justify-items: center;
@@ -152,16 +165,16 @@
   color: #fff;
   white-space: nowrap;
   background: linear-gradient(100deg, #d3227f, #d42c8a 60%, #d8375f);
-  box-shadow: 0 0 0 1px #ffffff22 inset, 0 0 26px #e0368fa8, 0 22px 70px 6px #d92b8a80;
+  box-shadow: 0 0 0 1px #ffffff22 inset, 0 0 24px #e0368fa8, 0 6px 56px #d92b8a8c;
   animation: ny-breathe 3.6s ease-in-out infinite;
   transition: transform 0.25s, box-shadow 0.25s;
 }
 .ny-gift:hover, .ny-gift:focus-visible {
   transform: scale(1.035);
-  box-shadow: 0 0 0 1px #ffffff44 inset, 0 0 44px #ff5a7acc, 0 24px 90px 14px #ff6a4d99;
+  box-shadow: 0 0 0 1px #ffffff44 inset, 0 0 38px #ff5a7acc, 0 6px 68px 4px #ff6a4d99;
   animation: none;
 }
-@keyframes ny-breathe { 50% { box-shadow: 0 0 0 1px #ffffff22 inset, 0 0 44px #ff4f8ecc, 0 22px 90px 14px #d92b8aa0; } }
+@keyframes ny-breathe { 50% { box-shadow: 0 0 0 1px #ffffff22 inset, 0 0 36px #ff4f8ecc, 0 6px 68px 4px #d92b8aa0; } }
 
 .ny-tag { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 20px; font-size: 16px; line-height: 1.45; color: var(--ny-soft); }
 .ny-tag strong { color: #fff; font-weight: 600; }
@@ -215,7 +228,7 @@
 @media (max-width: 759px), (max-width: 1023px) and (orientation: portrait) {
   .ny.home-hero { height: auto; min-height: 0; max-height: none; padding-top: 4rem; --ny-stage: clamp(18rem, 48svh, 32rem); }
   .ny, .ny-ways { --ny-gutter: 20px; }
-  .ny-drift { position: relative; inset: auto; transform: none; }
+  .ny-drift { position: relative; inset: auto; }
   .ny-paint, .ny-shade, .ny-sky { top: 0; }
   .ny-paint { position: absolute; }
   .ny-copy {
