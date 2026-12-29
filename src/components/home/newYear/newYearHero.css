@@ -149,17 +149,13 @@
 /* ── How giving counts ── */
 .ny-ways { position: relative; background: var(--ny-deep); padding: clamp(2.25rem, 5vw, 4.5rem) var(--ny-gutter); scroll-margin-top: 5rem; font-size: 17px; line-height: 1.6; }
 .ny-ways h2 { margin: 0 0 1.6rem; font: 800 clamp(1.75rem, 2.6vw, 2.375rem) / 1.1 'Manrope', system-ui, sans-serif; letter-spacing: -0.03em; }
-.ny-ways dl { margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px clamp(28px, 4vw, 64px); }
+.ny-ways dl { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px clamp(28px, 4vw, 64px); }
 .ny-ways dt { margin-bottom: 6px; font-size: 19px; font-weight: 600; color: var(--ny-gold); }
 .ny-ways dd { margin: 0; max-width: 34em; color: var(--ny-soft); }
 .ny-legal { margin: 30px 0 0; max-width: 62em; font-size: 15px; color: var(--ny-soft); }
 
 /* The baked page holds the words' place but shows none: their day, clock and year would be stale. */
 [data-baked] :is(.ny-copy, h2, dl) { visibility: hidden; }
-
-@media (max-width: 1100px) and (min-width: 821px) {
-  .ny-ways dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
 
 /* ── Phones and small tablets: painting on top, words below ── */
 @media (max-width: 820px) {

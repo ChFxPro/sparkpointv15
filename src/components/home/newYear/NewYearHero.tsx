@@ -185,17 +185,17 @@ function Hero({ calm }: { calm: boolean }) {
             )}
 
             <p className="ny-words">
-              {phase === 'give' && 'Help us turn the lights on at 94 S. Caldwell Street, SparkPoint’s Resilience Hub. Choose “Resilience Hub” on the form.'}
+              {phase === 'give' && 'Help us turn the lights on at 94 S. Caldwell Street, SparkPoint’s Resilience Hub. Choose “Transylvania County Resilience Hub” on the form.'}
               {phase === 'count' && 'The lights come on at zero. Until then, you’re carrying one.'}
               {phase === 'year' && open && 'We spent 2026 in rooms full of neighbors. There’s a chair for you in 2027.'}
-              {phase === 'year' && !open && 'There’s a chair for you in 2027. Help us build the place to put it: the Resilience Hub at 94 S. Caldwell Street. Choose “Resilience Hub” on the form.'}
+              {phase === 'year' && !open && 'There’s a chair for you in 2027. Help us build the place to put it: the Resilience Hub at 94 S. Caldwell Street. Choose “Transylvania County Resilience Hub” on the form.'}
             </p>
 
             <div className="ny-cta">
               <a className="ny-gift" data-ny="gift" href="/donations">{open ? 'Make my 2026 gift' : 'Make my 2027 gift'}</a>
               <a className="ny-tag" href="#new-year-giving">
-                <strong>{open ? 'Deductible even if you don’t itemize.' : 'Counts toward your 2027 taxes.'}</strong>
-                <u>{open ? 'Limits, and how to give by check' : 'How it counts, and giving by check'}&nbsp;↓</u>
+                <strong>{open ? 'Online gifts count until midnight December 31.' : 'Give online any time.'}</strong>
+                <u>How to give by check&nbsp;↓</u>
               </a>
             </div>
           </div>
@@ -218,10 +218,6 @@ function Hero({ calm }: { calm: boolean }) {
       <section id="new-year-giving" className="ny-ways" data-baked={baked || undefined} aria-labelledby="new-year-giving-title">
         <h2 id="new-year-giving-title">Making it count for {open ? 2026 : 2027}</h2>
         <dl>
-          <div>
-            <dt>If you don’t itemize</dt>
-            <dd>{open ? 'New for 2026: gifts' : 'Gifts'} by card, check, or cash are deductible up to $1,000, or $2,000 for married couples filing jointly.</dd>
-          </div>
           <div>
             <dt>Online</dt>
             <dd>A card gift counts on the day your card is charged. {open ? 'Give yourself a few minutes before midnight on December 31.' : 'Give any day in 2027 and it counts for 2027 taxes.'}</dd>
