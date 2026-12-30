@@ -28,7 +28,7 @@ const WALL: WallPhoto[][] = [
     { id: '18', ratio: '1 / 1', caption: 'Between sessions, by the SparkPoint banner.', alt: 'An attendee in glasses laughs mid-conversation in front of a SparkPoint banner' },
     { id: 'g-helene-music', ratio: '4 / 5', caption: 'Music on the One Year of Healing stage.', alt: 'A musician plays keyboard on stage in front of the Helene: One Year of Healing banner', ...GATHERINGS.heleneMusic },
     { id: '03', ratio: '1 / 1', caption: 'Across the table, listening.', alt: 'Two attendees deep in conversation across a round table' },
-    { id: 'g-mural', ratio: '4 / 5', caption: 'Recording a story by the mural.', alt: 'A storyteller is interviewed on camera outdoors in front of a painted mural', ...GATHERINGS.mural },
+    { id: '80', ratio: '4 / 5', caption: 'A happy surprise between sessions.', alt: 'An attendee looks up laughing, hand on heart, as another leans in to talk' },
     { id: '135', ratio: '1 / 1', caption: 'Talking it through across the table.', alt: 'Two attendees talk across a table, one in a bright green jacket' },
     { id: 'g-sparkpurpose', ratio: '4 / 5', caption: 'Next steps in hand after a SparkPurpose workshop.', alt: 'A group holds up their written next steps after a SparkPurpose workshop', ...GATHERINGS.sparkpurpose },
   ],
@@ -127,16 +127,17 @@ export function HomeHero() {
           </h1>
 
           <p className="home-fade-up mt-6 max-w-xl text-lg leading-relaxed text-white/90 md:text-xl lg:mt-8" style={{ ['--d' as string]: '450ms' }}>
-            SparkPoint is rooted in Transylvania County and works across Western North Carolina,
-            bringing neighbors, organizations, schools, and local government together.
+            SparkPoint is a community nonprofit in Transylvania County, working with partners across
+            Western North Carolina. We listen, connect people with help, and get ready for hard
+            times together.
           </p>
 
-          <div className="home-fade-up mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4 lg:mt-10" style={{ ['--d' as string]: '600ms' }}>
+          <div className="home-fade-up home-hero-actions mt-7 flex flex-wrap items-center gap-3 sm:gap-4 lg:mt-10" style={{ ['--d' as string]: '600ms' }}>
             <a href="#doors" className="home-btn home-btn-pink">
               Get involved <ArrowDown size={18} aria-hidden="true" />
             </a>
-            <a href="/donations" className="home-btn home-btn-ghost">
-              Donate
+            <a href="/directory" className="home-btn home-btn-ghost">
+              Find local help
             </a>
           </div>
         </div>

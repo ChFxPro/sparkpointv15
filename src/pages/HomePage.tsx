@@ -3,9 +3,9 @@ import '../components/home/home.css';
 import { HomeHero } from '../components/home/HomeHero';
 import { NewYearHero } from '../components/home/newYear/NewYearHero';
 import { useNewYearHeroOn } from '../components/home/newYear/clock';
-import { HomeRoomStory } from '../components/home/HomeRoomStory';
+import { HomeRoom } from '../components/home/HomeRoom';
 import { HomeBackdrop } from '../components/home/HomeBackdrop';
-import { HomeRegion } from '../components/home/HomeRegion';
+import { HomeMentions } from '../components/home/HomeMentions';
 import { HomePartners } from '../components/home/HomePartners';
 import { HomeDoors } from '../components/HomeDoors';
 import { ConnectionSection } from '../components/ConnectionSection';
@@ -20,11 +20,10 @@ const NewYearPreview = import.meta.env.VITE_NEW_YEAR_PREVIEW === '1'
   ? lazy(() => import('../components/home/newYear/NewYearPreview'))
   : null;
 
-// "In the same room": arrive among real faces, see what's happening on the
-// BackPorch, choose a door, zoom from home out to the region, see the programs,
-// walk through a gathering, trust it (the number, then the partners), then pull
-// up a chair. The county photo is pinned behind it all. What's featured is
-// whatever is pinned on the BackPorch; styles live in components/home/home.css.
+// "In the same room": who we are, what's coming up, the four ways in, what
+// one day in one room led to, the Hub, the programs, the 2025 number, the partners, who's talking about it, then pull up a chair. Each section fits
+// about one laptop screen and none of them pins the page. The county photo sits
+// still behind the hero and the mentions. Styles live in components/home/home.css.
 export function HomePage() {
   const root = useRef<HTMLDivElement>(null);
   // Temporary: the New Year hero, by date. The switch is in src/data/newYearHero.ts.
@@ -47,15 +46,15 @@ export function HomePage() {
 
       <HomeBackdrop />
       {newYear ? <NewYearHero /> : <HomeHero />}
-      {/* The BackPorch: SparkPoint's own feed and what the homepage features (its pinned
-          posts). Full width, it is the hero's bottom edge, rising over it as the page scrolls. */}
+      {/* Right after the hero, always: the band's porch view is the hero's bottom edge,
+          rising over it as the page scrolls (useHeroHandoff). Nothing goes between them. */}
       <BackPorchBand edge />
       <HomeDoors />
-      <HomeRegion />
+      <HomeRoom />
       <ConnectionSection />
-      <HomeRoomStory />
       <ImpactSection />
       <HomePartners />
+      <HomeMentions />
       <CTAFinal />
       {NewYearPreview && <Suspense fallback={null}><NewYearPreview /></Suspense>}
     </div>

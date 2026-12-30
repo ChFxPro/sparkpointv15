@@ -498,7 +498,9 @@
 }
 
 .porch-band-wrap[data-edge] .porch-band-inner {
-  max-width: 72rem;
+  max-width: 83rem; /* 80rem of content: the same left edge as the sections below */
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
   margin-left: auto;
   margin-right: auto;
 }
@@ -560,12 +562,52 @@
   }
 }
 
-.porch-band-leads[data-count='3'] .porch-lead h3 {
-  font-size: clamp(1.3rem, 1.8vw, 1.55rem);
+/* Phones: the first post leads, the others are compact rows. */
+@media (max-width: 719px) {
+  .porch-band-leads {
+    gap: 1.5rem;
+  }
+
+  .porch-band-leads > li + li .porch-lead {
+    display: grid;
+    grid-template-columns: 6rem minmax(0, 1fr);
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .porch-band-leads > li + li .porch-lead .porch-img {
+    aspect-ratio: 1 / 1;
+  }
+
+  .porch-band-leads > li + li .porch-lead-cap {
+    padding: 0;
+    margin: 0;
+  }
+
+  .porch-band-leads > li + li .porch-chip,
+  .porch-band-leads > li + li .porch-lead-summary {
+    display: none;
+  }
 }
 
-.porch-band-leads[data-count='3'] .porch-lead .porch-img {
-  aspect-ratio: 4 / 3;
+.porch-band-actions:has(.porch-band-more) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 1.25rem;
+}
+
+.porch-band-more {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.porch-band-leads[data-count='3'] .porch-lead h3 {
+  font-size: clamp(1.3rem, 1.8vw, 1.55rem);
 }
 
 /* The next three posts, each under its blaze. */

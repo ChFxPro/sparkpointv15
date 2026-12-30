@@ -142,7 +142,7 @@ const SECTORS_DATA: Sector[] = [
     color: '#4F46E5', // Indigo
     icon: Handshake,
     partners: [
-      'Alulua (formally TVS)',
+      'Alula (formerly TVS)',
       'Schenck Jobs Corps Civilian Conservation Center'
     ],
     examples: ['Workforce and opportunity partnerships', 'Industry collaboration']

@@ -188,6 +188,24 @@ export function sortPosts(posts: PorchPost[]): PorchPost[] {
   });
 }
 
+/** A gathering still ahead (or under way). With no end time it counts for six hours. */
+export function isUpcoming(post: PorchPost, now = Date.now()): boolean {
+  if (post.kind !== 'gathering' || !post.event_start) return false;
+  const end = post.event_end ? Date.parse(post.event_end) : Date.parse(post.event_start) + 6 * 3600_000;
+  return end > now;
+}
+
+/**
+ * What the homepage shows, at most `max`: gatherings still ahead, soonest first,
+ * then the pinned posts, then the newest. Gatherings that are over drop off,
+ * pinned or not; they stay on the BackPorch itself.
+ */
+export function homepagePosts(posts: PorchPost[], max = 3, now = Date.now()): PorchPost[] {
+  const upcoming = posts.filter((p) => isUpcoming(p, now)).sort((a, b) => Date.parse(a.event_start!) - Date.parse(b.event_start!));
+  const rest = sortPosts(posts.filter((p) => !(p.kind === 'gathering' && p.event_start)));
+  return [...upcoming, ...rest].slice(0, max);
+}
+
 const TZ = 'America/New_York';
 
 /** "Thursday, October 1" (adds the year when it isn't this year). */

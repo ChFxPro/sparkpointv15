@@ -136,7 +136,7 @@ export const PARTNER_SECTORS: PartnerSector[] = [
     examples: ['Workforce and opportunity partnerships', 'Industry collaboration'],
     homePosition: { x: 25, y: 88 },
     partners: [
-      { name: 'Alulua (formally TVS)' },
+      { name: 'Alula (formerly TVS)' },
       { name: 'Schenck Job Corps Civilian Conservation Center', url: 'https://schenck.jobcorps.gov/' },
       { name: 'Comporium', url: 'https://www.comporium.com' },
       { name: 'Self-Help Credit Union', url: 'https://www.self-help.org' },
