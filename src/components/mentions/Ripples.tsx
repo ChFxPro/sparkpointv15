@@ -6,6 +6,8 @@ import { SPARKMARK_URL } from '../Sparkmark';
 // Rings spreading out from Brevard, to scale and in the true direction: one ring
 // for each place that has mentioned us. A wave (`miles`, how far the word has
 // got) lights each place as it arrives. Without `miles` it's the finished still.
+// The rings are whole circles drawn past the box; the band around them clips
+// them at its own edges (`overflow: clip`). Never fade or crop the drawing itself.
 
 const FARTHEST = Math.max(...MENTION_STOPS.map((s) => s.place.miles));
 // Faint rings behind the crest, in px.
@@ -17,12 +19,14 @@ export interface RipplePoint {
   y: number;
 }
 
-/** Where Brevard sits in the box (0-1), and the room kept clear at the right and top (px). */
+/** Where Brevard sits in the box (0-1), and the room kept clear at the right and top of the places (px).
+    `left` keeps the outermost ring that far inside the box's left edge, so it stays off the words beside it. */
 export interface RippleLayout {
   originX: number;
   originY: number;
   right: number;
   top: number;
+  left?: number;
 }
 
 function offset(place: MentionPlace) {
@@ -58,7 +62,9 @@ export function Ripples({ miles, reached = MENTION_STOPS.length - 1, active = ME
 
   const ox = size.w * layout.originX;
   const oy = size.h * layout.originY;
-  const scale = Math.max(0.2, Math.min((size.w - layout.right - ox) / MAX_EAST, (oy - layout.top) / MAX_NORTH));
+  const fits = [(size.w - layout.right - ox) / MAX_EAST, (oy - layout.top) / MAX_NORTH];
+  if (layout.left !== undefined) fits.push((ox - layout.left) / FARTHEST);
+  const scale = Math.max(0.2, Math.min(...fits));
   const points: RipplePoint[] = MENTION_STOPS.map(({ place }) => {
     const { east, north } = offset(place);
     return { place, x: ox + east * scale, y: oy - north * scale };
@@ -66,12 +72,12 @@ export function Ripples({ miles, reached = MENTION_STOPS.length - 1, active = ME
 
   return (
     <div ref={box} className={className}>
-      <svg width="100%" height="100%" className="absolute inset-0 overflow-hidden" aria-hidden="true">
+      <svg width="100%" height="100%" className="pointer-events-none absolute inset-0 overflow-visible" aria-hidden="true">
         <defs>
           <radialGradient id="mention-glow">
             <stop offset="0" stopColor="#FDB515" stopOpacity="0.34" />
             <stop offset="0.45" stopColor="#E03694" stopOpacity="0.16" />
-            <stop offset="1" stopColor="#9E509F" stopOpacity="0.2" />
+            <stop offset="1" stopColor="#9E509F" stopOpacity="0.06" />
           </radialGradient>
         </defs>
         <Wave miles={miles} cx={ox} cy={oy} scale={scale} />

@@ -13,8 +13,7 @@ export function InTheNews() {
       <div className="mx-auto max-w-6xl">
         {/* The homepage's ripple, finished and still. */}
         <div className="relative overflow-hidden rounded-[2rem] bg-[#2A1430]">
-          <Ripples layout={{ originX: 0.6, originY: 0.86, right: 70, top: 50 }} className="absolute inset-0 opacity-40 sm:opacity-100" />
-          <div aria-hidden="true" className="absolute inset-y-0 left-0 w-2/3" style={{ background: 'linear-gradient(90deg, #2A1430 45%, rgba(42,20,48,0))' }} />
+          <Ripples layout={{ originX: 0.72, originY: 0.86, right: 40, top: 50 }} className="absolute inset-x-0 top-0 h-32 sm:h-full" />
           <div className="relative flex min-h-[20rem] flex-col justify-end p-8 md:p-12">
             <h2 id="in-the-news-heading" className="text-4xl font-extrabold tracking-tight text-white md:text-6xl">
               In the news

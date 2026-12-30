@@ -15,18 +15,21 @@ import { Ripples, type RippleLayout } from '../mentions/Ripples';
 
 const FARTHEST = Math.max(...MENTION_STOPS.map((s) => s.place.miles));
 
-const WIDE: RippleLayout = { originX: 0.16, originY: 0.7, right: 90, top: 90 };
-const NARROW: RippleLayout = { originX: 0.16, originY: 0.64, right: 44, top: 56 };
+// Sized so the rings stay whole and never cross the words: beside them on a
+// laptop, above them on a tablet or phone.
+const WIDE: RippleLayout = { originX: 0.5, originY: 0.68, right: 0, top: 60, left: -40 };
+const MEDIUM: RippleLayout = { originX: 0.4, originY: 0.5, right: 60, top: 124 };
+const NARROW: RippleLayout = { originX: 0.2, originY: 0.52, right: 140, top: 92 };
 
-function useIsWide() {
-  const query = '(min-width: 768px)';
+function useMinWidth(px: number) {
+  const query = `(min-width: ${px}px)`;
   const [wide, setWide] = useState(() => typeof window !== 'undefined' && window.matchMedia(query).matches);
   useEffect(() => {
     const mq = window.matchMedia(query);
     const onChange = () => setWide(mq.matches);
     mq.addEventListener('change', onChange);
     return () => mq.removeEventListener('change', onChange);
-  }, []);
+  }, [query]);
   return wide;
 }
 
@@ -63,7 +66,8 @@ export function HomeMentions() {
   const systemReducedMotion = useReducedMotion();
   const { motionPreference } = useAccessibility();
   const still = Boolean(systemReducedMotion) || motionPreference === 'reduce';
-  const wide = useIsWide();
+  const wide = useMinWidth(1024);
+  const medium = useMinWidth(640);
   const figure = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: figure, offset: ['start 0.85', 'end 0.95'] });
   const miles = useTransform(scrollYProgress, [0, 1], [6, FARTHEST]);
@@ -74,15 +78,15 @@ export function HomeMentions() {
   return (
     <section aria-labelledby="home-mentions-heading" className="home-mentions relative px-6 py-16 md:py-20">
       <div className="mx-auto max-w-7xl">
-        <h2 id="home-mentions-heading" className="home-h2 text-white">Word gets around.</h2>
+        <h2 id="home-mentions-heading" className="home-h2 relative z-10 text-white">Word gets around.</h2>
         <div className="mt-6 grid gap-8 lg:grid-cols-[1fr_1.15fr] lg:items-center lg:gap-12">
           <div ref={figure} className="-mx-6 lg:order-2 lg:mx-0">
             <Ripples
               miles={still ? undefined : miles}
               reached={still ? undefined : reached}
               active={active}
-              layout={wide ? WIDE : NARROW}
-              className="mention-fade relative h-[19rem] md:h-[26rem] lg:h-[min(62vh,32rem)]"
+              layout={wide ? WIDE : medium ? MEDIUM : NARROW}
+              className="relative h-[23rem] sm:h-[31rem] lg:h-[min(62vh,32rem)]"
             >
               {(points) =>
                 points.map((p, i) => (
@@ -95,7 +99,9 @@ export function HomeMentions() {
                     style={{
                       ...(i === 0
                         ? { left: p.x, top: p.y + 34, transform: 'translateX(-30%)' }
-                        : { left: p.x - 24, top: p.y - 22, transform: 'translateX(-100%)' }),
+                        : medium
+                          ? { left: p.x - 24, top: p.y - 22, transform: 'translateX(-100%)' }
+                          : { left: p.x + 18, top: p.y - 22 }),
                       color: i === active ? '#2a1430' : '#fff',
                       backgroundColor: i === active ? p.place.color : 'rgba(42,20,48,0.85)',
                       boxShadow: `inset 0 0 0 1.5px ${p.place.color}`,
@@ -107,7 +113,7 @@ export function HomeMentions() {
               }
             </Ripples>
           </div>
-          <div>
+          <div className="relative z-10">
             <div className="grid" aria-live="polite">
               {MENTION_STOPS.map(({ place, mention }, i) => (
                 <div key={place.id} className="mention-panel" data-active={i === active ? 'true' : 'false'}>
