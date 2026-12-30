@@ -125,7 +125,7 @@ function Hero({ calm }: { calm: boolean }) {
     };
   }, [calm]);
 
-  const peek = () => {
+  const replay = () => {
     if ((root.current?.getBoundingClientRect().top ?? 0) < 0) window.scrollTo({ top: 0, behavior: 'smooth' });
     api.current?.replay();
   };
@@ -209,8 +209,9 @@ function Hero({ calm }: { calm: boolean }) {
 
         {look === 'live' && (
           <div className="ny-ctl">
-            {!calm && phase !== 'count' && (
-              <button type="button" onClick={peek}>{open ? 'Peek at midnight' : 'Ring it in again'}</button>
+            {/* Only once midnight has passed: nobody sees it early (Jeff, 2026-12-29). */}
+            {!calm && !open && phase === 'year' && (
+              <button type="button" onClick={replay}>Replay midnight</button>
             )}
             {state.tilt === 'ask' && (
               <button type="button" onClick={() => api.current?.tilt()}>Tilt to move the light</button>

@@ -345,7 +345,7 @@ function embers(dt){if(!S.play&&!S.force)return;const h=fx.clientWidth,v=fx.clie
   g2.globalCompositeOperation='lighter';g2.lineCap='round';EM=EM.filter(e=>(e.l+=dt)<e.m);if(EM.length>260)EM.splice(0,EM.length-260);
   for(const e of EM){e.x+=e.vx*dt;e.y+=e.vy*dt;e.vy+=16*dt;const k=1-e.l/e.m;g2.strokeStyle=`rgba(255,${120+110*k|0},${50+90*k|0},${k*.9})`;g2.lineWidth=e.s*(.5+.5*k);g2.beginPath();g2.moveTo(e.x,e.y);g2.lineTo(e.x-e.vx*.09,e.y-e.vy*.09);g2.stroke()}}
 for(const[n,v]of[['pointerenter',1],['pointerleave',0],['focus',1],['blur',0]])$('gift').addEventListener(n,()=>{S.hov=v;if(v&&S.T>9&&!calm&&S.T-(S.lf||-9)>1.6){S.lf=S.T;S.extra=S.extra.filter(s=>S.T-s[0]<6);S.extra.push([S.T+.5,Math.random()*30-15,48,13,1,3.2,Math.random()<.5?GOLD:PINK])}},{signal});   // in the new year, reaching for the button sends one up
-/* a peek plays midnight early, then fades back to the real countdown */
+/* plays midnight again; started before the real one, it would fade back to the countdown */
 function leave(){S.leaving=1;cvs.style.opacity=0;later(()=>{sync();cvs.style.opacity=''},600)}
 function replay(from=-6){Object.assign(S,clean(),{mode:'play',T:from,age:3});lastN=99;if(!S.play)toggle()}
 /* match the real clock; anyone arriving after midnight walks in as the lights come on */
