@@ -94,8 +94,8 @@ function HubCard() {
         </h3>
         <p className="mt-3 max-w-xl text-lg leading-relaxed">
           A shared front door at 94 S. Caldwell Street in Brevard, where neighbors, nonprofits, and
-          partners will meet, learn, and find help. We&rsquo;re raising the last of the funds to
-          build it out. Help us turn the lights on.
+          partners will meet, learn, and find help. Construction will cost about $415,000, and
+          we&rsquo;re raising the last of the funds now. Help us turn the lights on.
         </p>
         <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-1">
           <Link
