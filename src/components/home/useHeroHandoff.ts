@@ -2,9 +2,8 @@ import { useEffect, type RefObject } from 'react';
 import { useReducedMotion } from 'motion/react';
 import { useAccessibility } from '../../context/AccessibilityContext';
 
-// The hand-off from the hero to the BackPorch band, which forms the hero's bottom
-// edge. Two layers move at different speeds as the page scrolls:
-//   - the hero's contents lag slightly behind the page (--hero-drift), so the band rises over them;
+// Depth as the page scrolls. Two layers move at their own speeds:
+//   - the hero's contents lag slightly behind the page (--hero-drift), so the next section rises over them;
 //   - the porch view lags behind its frame (--porch-drift), like scenery seen through a window.
 // Both are CSS variables written on scroll, one frame at a time. With reduced motion
 // (the OS setting or the site's own toggle) nothing moves.

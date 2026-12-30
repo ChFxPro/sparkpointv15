@@ -127,8 +127,9 @@ export function HomeHero() {
           </h1>
 
           <p className="home-fade-up mt-6 max-w-xl text-lg leading-relaxed text-white/90 md:text-xl lg:mt-8" style={{ ['--d' as string]: '450ms' }}>
-            SparkPoint is rooted in Transylvania County and works across Western North Carolina,
-            bringing neighbors, organizations, schools, and local government together.
+            SparkPoint is a community nonprofit in Transylvania County, working with partners across
+            Western North Carolina. We listen to neighbors, connect people with help, and get
+            communities ready for hard times.
           </p>
 
           <div className="home-fade-up mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4 lg:mt-10" style={{ ['--d' as string]: '600ms' }}>
@@ -137,6 +138,9 @@ export function HomeHero() {
             </a>
             <a href="/donations" className="home-btn home-btn-ghost">
               Donate
+            </a>
+            <a href="/directory" className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded px-2 text-base font-bold text-white underline decoration-2 underline-offset-4 hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
+              Find local help
             </a>
           </div>
         </div>

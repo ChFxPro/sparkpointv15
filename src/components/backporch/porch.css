@@ -483,7 +483,7 @@
   text-decoration-color: var(--bp-light);
 }
 
-/* Homepage: full width, the hero's bottom edge. The porch view drifts against its
+/* Homepage: full width. The porch view drifts against its
    frame as the page scrolls (--porch-drift, set by useHeroHandoff); it is scaled a
    little so the drift never shows an edge. */
 .porch-band-wrap[data-edge] {
@@ -494,7 +494,7 @@
 .porch-band-wrap[data-edge] .porch-band {
   max-width: none;
   border-radius: 0;
-  box-shadow: 0 -28px 60px -20px rgba(10, 6, 14, 0.55);
+  box-shadow: none;
 }
 
 .porch-band-wrap[data-edge] .porch-band-inner {
@@ -510,7 +510,7 @@
 
 @media (min-width: 900px) {
   .porch-band-wrap[data-edge] .porch-band-view {
-    aspect-ratio: 3.2 / 1;
+    aspect-ratio: 5 / 1;
   }
 }
 
@@ -558,6 +558,50 @@
   .porch-band-leads[data-count='3'] {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+}
+
+/* Phones: the first post leads, the others are compact rows. */
+@media (max-width: 719px) {
+  .porch-band-leads {
+    gap: 1.5rem;
+  }
+
+  .porch-band-leads > li + li .porch-lead {
+    display: grid;
+    grid-template-columns: 6rem minmax(0, 1fr);
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .porch-band-leads > li + li .porch-lead .porch-img {
+    aspect-ratio: 1 / 1;
+  }
+
+  .porch-band-leads > li + li .porch-lead-cap {
+    padding: 0;
+    margin: 0;
+  }
+
+  .porch-band-leads > li + li .porch-chip,
+  .porch-band-leads > li + li .porch-lead-summary {
+    display: none;
+  }
+}
+
+.porch-band-actions:has(.porch-band-more) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 1.25rem;
+}
+
+.porch-band-more {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .porch-band-leads[data-count='3'] .porch-lead h3 {

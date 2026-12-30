@@ -53,8 +53,8 @@
   background: linear-gradient(90deg, rgba(42, 20, 48, 0.9) 0%, rgba(42, 20, 48, 0.78) 55%, rgba(42, 20, 48, 0.72) 100%);
 }
 
-/* The hero's contents lag behind the scroll (useHeroHandoff), so the BackPorch band,
-   which is the hero's bottom edge, rises over them. */
+/* The hero's contents lag behind the scroll (useHeroHandoff), so the next section
+   rises over them. */
 .home-hero-drift {
   transform: translate3d(0, var(--hero-drift, 0px), 0);
 }
@@ -285,59 +285,6 @@
   outline-color: var(--home-pink);
 }
 
-/* Participant voices: quotes share one grid cell and crossfade. */
-.home-voice {
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(8px);
-  transition: opacity 0.7s var(--home-ease), transform 0.8s var(--home-ease), visibility 0s linear 0.7s;
-}
-
-.home-voice[data-active='true'] {
-  opacity: 1;
-  visibility: visible;
-  transform: none;
-  transition: opacity 0.7s var(--home-ease) 0.15s, transform 0.8s var(--home-ease) 0.15s, visibility 0s;
-}
-
-.home-voice-name {
-  opacity: 0.55;
-  transition: opacity 0.3s var(--home-ease), background-color 0.3s var(--home-ease);
-}
-
-.home-voice-name:hover,
-.home-voice-name[data-active='true'] {
-  opacity: 1;
-}
-
-.home-voice-name[data-active='true'] {
-  background: rgba(255, 255, 255, 0.1);
-}
-
-@media (min-width: 1024px) {
-  .home-voice-name[data-active='true'] {
-    background: transparent;
-  }
-}
-
-.home-voice-name:focus-visible {
-  outline: 2px solid #fff;
-  outline-offset: 2px;
-}
-
-.home-voice-timer {
-  animation: home-voice-timer linear both;
-}
-
-@keyframes home-voice-timer {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-
 /* Partner logos: one slot at a time, a slow, still crossfade. */
 .home-logo-in {
   animation: home-logo-in 2.2s ease-in-out both;
@@ -384,76 +331,19 @@
   outline-offset: 3px;
 }
 
-/* ── Doors: expanding photo panels ── */
+/* ── Doors: photo panels ── */
 .home-panel-img {
   transition: transform 1s var(--home-ease);
 }
 
-.home-panel[data-active='true'] .home-panel-img {
+.home-panel:hover .home-panel-img {
   transform: scale(1.04);
 }
 
-@media (min-width: 1024px) {
-  .home-panel {
-    flex: 1 1 0;
-    min-width: 0;
-    transition: flex-grow 0.7s var(--home-ease);
-  }
-
-  .home-panel[data-active='true'] {
-    flex-grow: 3.2;
-  }
-
-  .home-panel-copy,
-  .home-panel-arrow {
-    opacity: 0;
-    transform: translateY(8px);
-    transition: opacity 0.4s var(--home-ease), transform 0.5s var(--home-ease);
-  }
-
-  .home-panel-copy {
-    max-height: 0;
-    margin-top: 0;
-  }
-
-  .home-panel[data-active='true'] .home-panel-copy,
-  .home-panel[data-active='true'] .home-panel-arrow {
-    opacity: 1;
-    transform: none;
-    transition-delay: 0.15s;
-  }
-
-  .home-panel[data-active='true'] .home-panel-copy {
-    max-height: 8rem;
-    margin-top: 0.75rem;
-  }
-}
-
-.home-room-frame img {
-  transition: transform 1.2s var(--home-ease);
-}
-
-.home-room-frame:hover img {
-  transform: scale(1.04);
-}
-
-/* ── Room story (pinned horizontal filmstrip) ── */
+/* ── October 1 ── */
 .home-room {
   background: var(--home-pink);
   overflow-x: clip;
-}
-
-.home-room-scroller {
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-}
-
-.home-room-scroller::-webkit-scrollbar {
-  display: none;
-}
-
-.home-room-scroller > * {
-  scroll-snap-align: start;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -464,29 +354,18 @@
 
   .home-rise > span,
   .home-fade-up,
-  .home-voice-timer,
   .home-logo-in,
   .home-logo-out {
     animation: none;
   }
 
-  .home-voice,
-  .home-voice-name,
-  .home-panel,
-  .home-panel-img,
-  .home-panel-copy,
-  .home-panel-arrow,
-  .home-room-frame img {
+  .home-panel-img {
     transition: none;
   }
-}
 
-/* Programs list beside the stacking cards: the entry for the card in view lights in its pathway colour. */
-.home-path-step {
-  transition: background-color 0.4s var(--home-ease), border-color 0.4s var(--home-ease);
-}
-@media (prefers-reduced-motion: reduce) {
-  .home-path-step { transition: none; }
+  .home-panel:hover .home-panel-img {
+    transform: none;
+  }
 }
 
 /* Program cards: the photo eases in a touch on hover. */
@@ -501,28 +380,7 @@
   .home-program:hover .home-program-photo { transform: none; }
 }
 
-/* Program cards: a wash of the card's pathway colour (--tone) behind the
-   words, solid where the text sits and clear over the rest of the photo. */
-.home-program-scrim {
-  background: linear-gradient(to top, var(--tone) 0%, var(--tone) 52%, color-mix(in srgb, var(--tone) 55%, transparent) 70%, transparent 88%);
-}
-@media (min-width: 640px) {
-  .home-program[data-side='right'] .home-program-scrim {
-    background: linear-gradient(to left, var(--tone) 0%, var(--tone) 48%, color-mix(in srgb, var(--tone) 55%, transparent) 57%, transparent 70%);
-  }
-  .home-program[data-side='left'] .home-program-scrim {
-    background: linear-gradient(to right, var(--tone) 0%, var(--tone) 48%, color-mix(in srgb, var(--tone) 55%, transparent) 57%, transparent 70%);
-  }
-}
-
-/* Spotlight cards under the hero: the same card as the programs, with the
-   wash always rising from the bottom, since the cards are half width. */
-.home-program[data-side='bottom'] .home-program-scrim {
-  background: linear-gradient(to top, var(--tone) 0%, var(--tone) 40%, color-mix(in srgb, var(--tone) 60%, transparent) 62%, transparent 85%);
-}
-
-
-/* ── Word gets around: rings out from Brevard, one per place that mentioned us ── */
+/* ── Word gets around: rings out from Brevard, one per place that spoke up ── */
 .home-mentions {
   background: linear-gradient(100deg, rgba(30, 12, 36, 0.95) 0%, rgba(34, 14, 40, 0.86) 45%, rgba(42, 20, 48, 0.72) 100%);
 }
@@ -547,26 +405,13 @@
   grid-area: 1 / 1;
   visibility: hidden;
   opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s 0.25s;
+  transition: opacity 0.25s ease, visibility 0s 0.25s;
 }
 
 .mention-panel[data-active='true'] {
   visibility: visible;
   opacity: 1;
-  transform: none;
-  transition: opacity 0.5s 0.12s var(--home-ease), transform 0.6s 0.12s var(--home-ease), visibility 0s;
-}
-
-.mention-stop {
-  opacity: 0.6;
-  transition: opacity 0.4s ease;
-}
-
-.mention-stop[data-lit='true'],
-.mention-stop:hover,
-.mention-stop:focus-visible {
-  opacity: 1;
+  transition: opacity 0.5s 0.12s var(--home-ease), visibility 0s;
 }
 
 .mention-ring,
@@ -574,15 +419,16 @@
   transition: opacity 0.6s ease, r 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* The stacked drawing has no edges: its rings fade out above and below. */
+/* The drawing has no edges: its rings fade out on every side. */
 .mention-fade {
-  mask-image: linear-gradient(#0000, #000 12%, #000 91%, #0000);
+  mask-image: linear-gradient(#0000, #000 10%, #000 90%, #0000), linear-gradient(90deg, #0000, #000 8%, #000 94%, #0000);
+  mask-composite: intersect;
 }
 
-/* On wide screens it no longer reaches the window's sides, so they fade too. */
-@media (min-width: 1280px) {
-  .mention-fade {
-    mask-image: linear-gradient(#0000, #000 12%, #000 91%, #0000), linear-gradient(90deg, #0000, #000 10%, #000 92%, #0000);
-    mask-composite: intersect;
+@media (prefers-reduced-motion: reduce) {
+  .mention-panel,
+  .mention-ring,
+  .mention-dot {
+    transition: none !important;
   }
 }

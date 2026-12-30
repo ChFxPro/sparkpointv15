@@ -1,13 +1,19 @@
-import { useState } from 'react';
 import { Link } from 'react-router';
 import { ArrowRight } from 'lucide-react';
 import { conveningPhotoUrl } from '../lib/conveningPhotos';
 import { GATHERINGS } from './home/gatherings';
 
-// The four ways in, directly under the hero. On large screens they're tall
-// photo panels in a row; the one you point at (or tab to) widens and shows its
-// line of copy. On smaller screens they stack with the copy always shown.
+// The four ways in, directly under the hero: photo panels in a row on large
+// screens, stacked on phones. Every panel always shows its line of copy.
 const DOORS = [
+  {
+    title: 'Find local help',
+    copy: 'Food, housing, health care, rides, and recovery: who to call in Transylvania County.',
+    to: '/directory',
+    photo: '139',
+    alt: 'Attendees study a big map of North Carolina pinned with where everyone works',
+    position: '62% 50%',
+  },
   {
     title: 'Come to a gathering',
     copy: 'Talks, convenings, and community nights across the county and the region.',
@@ -26,50 +32,37 @@ const DOORS = [
     position: '50% 30%',
   },
   {
-    title: 'Partner with us',
-    copy: 'For organizations, schools, and sponsors across Western NC working toward the same goals.',
+    title: 'Partner or sponsor',
+    copy: 'For organizations, schools, funders, and business sponsors across Western NC.',
     to: '/intake?intent=partner',
     photo: '55',
     alt: 'Attendees gather at a partner organization’s table under the pavilion',
     position: '55% 50%',
   },
-  {
-    title: 'Find local help',
-    copy: 'Our directory of local resources and the partners who run them.',
-    to: '/directory',
-    photo: '139',
-    alt: 'Attendees study a big map of North Carolina pinned with where everyone works',
-    position: '62% 50%',
-  },
 ] as const;
 
 export function HomeDoors() {
-  const [active, setActive] = useState(0);
-
   return (
-    <section id="doors" aria-labelledby="home-doors-heading" className="relative scroll-mt-20 bg-white px-6 pb-20 pt-16 md:pb-28 md:pt-20">
+    <section id="doors" aria-labelledby="home-doors-heading" className="relative scroll-mt-20 bg-white px-6 py-16 md:py-20">
       <div className="mx-auto max-w-7xl">
         <h2 id="home-doors-heading" className="home-h2 mb-10 text-[var(--home-ink)] md:mb-12">
-          Four ways to get involved
+          Four ways in
         </h2>
 
-        <ul className="home-panels flex flex-col gap-3 lg:h-[34rem] lg:flex-row">
-          {DOORS.map((door, i) => (
+        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {DOORS.map((door) => (
             <li
               key={door.title}
-              className="home-panel relative min-h-[15rem] lg:min-h-0"
-              data-active={active === i ? 'true' : 'false'}
-              onMouseEnter={() => setActive(i)}
+              className="home-panel relative min-h-[14rem] sm:min-h-[19rem] lg:min-h-[min(56vh,27rem)]"
             >
               <Link
                 to={door.to}
-                onFocus={() => setActive(i)}
                 className="group absolute inset-0 block overflow-hidden rounded-2xl bg-[var(--home-plum)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--home-pink)] focus-visible:ring-offset-2"
               >
                 <img
                   src={typeof door.photo === 'string' ? conveningPhotoUrl(door.photo) : door.photo.src}
                   srcSet={typeof door.photo === 'string' ? undefined : door.photo.srcSet}
-                  sizes="(min-width: 1024px) 40vw, 100vw"
+                  sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
                   alt={door.alt}
                   width={960}
                   height={640}
@@ -80,12 +73,12 @@ export function HomeDoors() {
                 />
                 <span
                   className="absolute inset-0"
-                  style={{ background: 'linear-gradient(0deg, rgba(42,20,48,0.92) 0%, rgba(42,20,48,0.45) 45%, rgba(42,20,48,0.05) 75%)' }}
+                  style={{ background: 'linear-gradient(0deg, rgba(42,20,48,0.95) 0%, rgba(42,20,48,0.8) 38%, rgba(42,20,48,0.05) 80%)' }}
                   aria-hidden="true"
                 />
-                <span className="absolute inset-x-0 bottom-0 flex flex-col p-6 lg:p-7">
+                <span className="absolute inset-x-0 bottom-0 flex flex-col p-5 lg:p-6">
                   <span className="flex items-end justify-between gap-3">
-                    <span className="home-display text-white" style={{ fontSize: 'clamp(1.6rem, 2.4vw, 2.25rem)', lineHeight: 1.05 }}>
+                    <span className="home-display text-white" style={{ fontSize: 'clamp(1.5rem, 1.9vw, 1.75rem)', lineHeight: 1.05 }}>
                       {door.title}
                     </span>
                     <span

@@ -11,11 +11,11 @@ export function CTAFinal() {
     <section
       id="cta"
       aria-labelledby="cta-heading"
-      className="relative overflow-hidden px-6 py-20 md:py-28"
+      className="relative overflow-hidden px-6 py-16 md:py-20"
       style={{ backgroundColor: 'var(--home-gold, #FDB515)', color: 'var(--home-plum, #2A1430)' }}
     >
       <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
-        <div className="relative mx-auto w-full max-w-md overflow-hidden rounded-[2rem] bg-[var(--home-plum)] lg:max-w-none" style={{ aspectRatio: '4 / 5' }}>
+        <div className="relative mx-auto w-full aspect-[3/2] overflow-hidden rounded-[2rem] bg-[var(--home-plum)] lg:aspect-square lg:max-h-[32rem]">
           <img
             src={conveningPhotoUrl('238')}
             srcSet={conveningPhotoSrcSet('238')}
@@ -31,13 +31,14 @@ export function CTAFinal() {
         </div>
 
         <div>
-          <Sparkmark size="3rem" variant="ink" className="mb-8 text-[var(--home-pink-deep)]" />
-          <h2 id="cta-heading" className="home-display" style={{ fontSize: 'clamp(3rem, 8vw, 6.5rem)' }}>
+          <Sparkmark size="3rem" variant="ink" className="mb-6 text-[var(--home-pink-deep)]" />
+          <h2 id="cta-heading" className="home-display" style={{ fontSize: 'clamp(3rem, 6.5vw, 5.5rem)' }}>
             Pull up a chair.
           </h2>
           <p className="mt-6 max-w-xl text-lg font-medium leading-relaxed md:text-xl">
-            There&rsquo;s a seat for you at every SparkPoint gathering. Help keep the circle going:
-            give what you can, or give your time.
+            Your gift pays for the gatherings, the listening, and the follow-through. Right now it
+            can also help us turn the lights on at the Resilience Hub, the place where neighbors
+            will connect with each other and with help.
           </p>
 
           <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-8">
@@ -56,7 +57,16 @@ export function CTAFinal() {
               Volunteer or partner with us <ArrowRight size={18} aria-hidden="true" />
             </Link>
           </div>
-          <p className="mt-5 text-sm font-medium opacity-80">Donations are handled on our secure giving page.</p>
+          <p className="mt-6 max-w-xl text-base font-medium leading-relaxed">
+            Donations are handled on our secure giving page. SparkPoint is the public name of
+            Sustainable Health for All, a 501(c)(3) nonprofit, EIN 84-4042532.
+          </p>
+          <p className="mt-2 text-base font-medium">
+            Questions? Write to{' '}
+            <a href="mailto:info@yoursparkpoint.org" className="inline-flex min-h-[44px] items-center font-bold underline decoration-2 underline-offset-4 hover:no-underline focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#2A1430]/40">
+              info@yoursparkpoint.org
+            </a>
+          </p>
         </div>
       </div>
 

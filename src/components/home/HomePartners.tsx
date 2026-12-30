@@ -4,9 +4,11 @@ import { useReducedMotion } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
 import { PARTNER_SECTORS } from '../../data/partners';
 import { useAccessibility } from '../../context/AccessibilityContext';
+import { RegionMap } from './RegionMap';
 import { partnerLogo, type PartnerLogo } from '../partnerLogos';
 
-// Partner logos in one strip, with the partners listed by sector below. Every
+// Where we are and who we work with, together: home, a small still map of the
+// region, and partner logos in one strip (the full list is on /partners). Every
 // few seconds each logo slot crossfades to the next set, so all the logos get a
 // turn; each set mixes regional/state/national organizations with local ones.
 
@@ -156,20 +158,30 @@ export function HomePartners() {
   }, [rotates, paused, hovering, tick, shown]);
 
   return (
-    <section aria-labelledby="home-partners-heading" className="bg-white px-6 py-20 md:py-28">
+    <section aria-labelledby="home-partners-heading" className="bg-white px-6 py-16 md:py-20">
       <div className="mx-auto max-w-7xl">
-        <div className="mb-12 grid gap-6 lg:grid-cols-[1fr_1.1fr] lg:items-end lg:gap-16">
-          <h2 id="home-partners-heading" className="home-h2 text-[var(--home-ink)]">
-            {ALL_PARTNERS.length} partner organizations
-          </h2>
-          <p className="text-lg leading-relaxed text-[var(--home-muted)] md:text-xl">
-            Schools, nonprofits, county and town government, health care, local business, and
-            funders from across Western North Carolina and beyond.
-          </p>
+        <div className="grid gap-8 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-16">
+          <div>
+            <h2 id="home-partners-heading" className="home-h2 text-[var(--home-ink)]">
+              Home is Transylvania County. <span className="block">We don&rsquo;t do it alone.</span>
+            </h2>
+            <p className="mt-5 max-w-xl text-lg leading-relaxed text-[var(--home-muted)]">
+              We started here and answer to our neighbors here. What we learn at home, we share
+              across Western North Carolina with {ALL_PARTNERS.length} partner organizations: schools,
+              nonprofits, local government, health care, businesses, and funders.
+            </p>
+            <Link
+              to="/partners"
+              className="home-link mt-5 inline-flex min-h-[44px] items-center gap-2 text-lg font-bold text-[var(--home-pink-deep)]"
+            >
+              Meet all {ALL_PARTNERS.length} partners <ArrowRight size={18} aria-hidden="true" />
+            </Link>
+          </div>
+          <RegionMap className="mx-auto h-auto max-h-[17rem] w-full" />
         </div>
 
         <div
-          className="mb-14 border-y border-[var(--home-ink)]/10 py-10"
+          className="mt-10 border-t border-[var(--home-ink)]/10 pt-10"
           onMouseEnter={() => setHovering(true)}
           onMouseLeave={() => setHovering(false)}
           onFocusCapture={() => setHovering(true)}
@@ -195,27 +207,6 @@ export function HomePartners() {
             </div>
           )}
         </div>
-
-        <div className="grid gap-x-12 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
-          {PARTNER_SECTORS.map((sector) => (
-            <div key={sector.id}>
-              <h3 className="mb-2 flex items-center gap-2 text-base font-extrabold text-[var(--home-ink)]">
-                <span className="inline-block h-2.5 w-2.5 rounded-full" style={{ backgroundColor: sector.color }} aria-hidden="true" />
-                {sector.title}
-              </h3>
-              <p className="text-[0.95rem] leading-relaxed text-[var(--home-muted)]">
-                {sector.partners.map((p) => p.name).join(' · ')}
-              </p>
-            </div>
-          ))}
-        </div>
-
-        <Link
-          to="/partners"
-          className="home-link mt-12 inline-flex min-h-[44px] items-center gap-2 text-lg font-bold text-[var(--home-pink-deep)]"
-        >
-          Meet our partners <ArrowRight size={18} aria-hidden="true" />
-        </Link>
       </div>
     </section>
   );

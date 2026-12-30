@@ -1,43 +1,45 @@
 import { Link } from 'react-router';
 import { usePorchPosts } from '../../hooks/usePorchPosts';
-import { MAX_PINS, PORCH_PATH } from '../../lib/backporch';
-import { PorchLead, PorchRow } from './PorchParts';
-import { ContourRule, ContourTerrain, Waymark } from './fieldKit';
+import { PORCH_PATH, homepagePosts, isUpcoming } from '../../lib/backporch';
+import { PorchLead } from './PorchParts';
+import { ContourTerrain, Waymark } from './fieldKit';
 import { PorchView } from './PorchView';
 
-const ROWS = 3;
-
 /**
- * Homepage band, directly under the hero. It is also what the homepage features:
- * the pinned posts (up to three, most recently pinned first) lead, or the newest
- * post when nothing is pinned, then the next three, each under its trail blaze.
- * One lead sits beside the title; two or three sit side by side under it.
- * Still by design: no rotation, no badges, and no empty state; with no posts the
- * band is simply not there. `edge` (the homepage) makes it full width, the hero's
- * bottom edge; the only movement is the scroll parallax set by useHeroHandoff.
+ * Homepage band: what's coming up, from the BackPorch. Up to three posts:
+ * gatherings still ahead (soonest first), then the pinned posts, then the newest.
+ * Gatherings that are over drop off by themselves (see homepagePosts). With no
+ * date ahead it points to the newsletter. Still by design: no
+ * rotation, no badges; with no posts the band is simply not there. `edge` (the
+ * homepage) makes it full width; the only movement is the scroll parallax set by
+ * useHeroHandoff.
  */
 export function BackPorchBand({ edge = false }: { edge?: boolean } = {}) {
-  const posts = usePorchPosts();
-  if (posts.length === 0) return null;
-
-  const pinned = posts.filter((p) => p.pinned).slice(0, MAX_PINS);
-  const leads = pinned.length > 0 ? pinned : posts.slice(0, 1);
-  const rows = posts.filter((p) => !leads.includes(p)).slice(0, ROWS);
+  const leads = homepagePosts(usePorchPosts());
+  if (leads.length === 0) return null;
   const single = leads.length === 1;
+  const datesAhead = leads.some((p) => isUpcoming(p));
 
   const intro = (
     <div className="porch-scene">
       <h2 id="porch-band-title" className="porch-wordmark porch-band-title">
-        <span className="porch-wordmark-the">On the</span>
+        <span className="porch-wordmark-the">{datesAhead ? 'Coming up on the' : 'On the'}</span>
         <span>BackPorch</span>
       </h2>
       <p className="porch-band-sub">
-        SparkPoint's news, gatherings, and stories, posted here first and in our own words. Pull up a chair.
+        {datesAhead
+          ? 'What’s next, and what’s new, in our own words. Everyone is welcome.'
+          : 'What’s new, in our own words. Want to know what’s next? Join the newsletter and you’ll hear first.'}
       </p>
       <div className="porch-band-actions">
-        <Link className="porch-sign" to={PORCH_PATH}>
-          Everything on the BackPorch <Waymark size={18} />
+        <Link className="porch-sign" to={datesAhead ? PORCH_PATH : '/newsletter'}>
+          {datesAhead ? 'Everything on the BackPorch' : 'Join the newsletter'} <Waymark size={18} />
         </Link>
+        {!datesAhead && (
+          <Link className="porch-band-more" to={PORCH_PATH}>
+            Everything on the BackPorch
+          </Link>
+        )}
       </div>
     </div>
   );
@@ -66,22 +68,6 @@ export function BackPorchBand({ edge = false }: { edge?: boolean } = {}) {
                 ))}
               </ul>
             </>
-          )}
-
-          {rows.length > 0 && (
-            <div className="porch-log">
-              <div className="porch-log-head">
-                <h3>Also on the porch</h3>
-                <ContourRule variant={2} />
-              </div>
-              <ul className="porch-log-list">
-                {rows.map((post) => (
-                  <li key={post.id}>
-                    <PorchRow post={post} />
-                  </li>
-                ))}
-              </ul>
-            </div>
           )}
         </div>
       </div>

@@ -32,10 +32,12 @@ function offset(place: MentionPlace) {
 const MAX_EAST = Math.max(...MENTION_STOPS.map((s) => offset(s.place).east));
 const MAX_NORTH = Math.max(...MENTION_STOPS.map((s) => offset(s.place).north));
 
-export function Ripples({ miles, reached = MENTION_STOPS.length - 1, layout, className, children }: {
+export function Ripples({ miles, reached = MENTION_STOPS.length - 1, active = MENTION_STOPS.length - 1, layout, className, children }: {
   miles?: MotionValue<number>;
   /** Index of the last place lit. */
   reached?: number;
+  /** Index of the place picked. */
+  active?: number;
   layout: RippleLayout;
   className?: string;
   /** Labels laid over the drawing. */
@@ -75,13 +77,13 @@ export function Ripples({ miles, reached = MENTION_STOPS.length - 1, layout, cla
         <Wave miles={miles} cx={ox} cy={oy} scale={scale} />
         {points.map((p, i) => {
           const lit = i <= reached;
-          const now = i === reached;
+          const now = lit && i === active;
           return (
             <g key={p.place.id}>
               {p.place.miles > 0 && (
                 <>
                   <circle className="mention-ring" cx={ox} cy={oy} r={p.place.miles * scale} fill="none" stroke={p.place.color} strokeWidth={now ? 2.5 : 1.5} opacity={lit ? 0.9 : 0.16} />
-                  <line className="mention-ring" x1={ox} y1={oy} x2={p.x} y2={p.y} stroke={p.place.color} strokeWidth={1.5} strokeDasharray="1 8" strokeLinecap="round" opacity={lit ? 0.9 : 0} />
+                  <line x1={ox} y1={oy} x2={p.x} y2={p.y} stroke={p.place.color} strokeWidth={1.5} strokeDasharray="1 8" strokeLinecap="round" strokeOpacity={lit ? 0.9 : 0} />
                   <circle className="mention-dot" cx={p.x} cy={p.y} r={now ? 20 : 10} fill={p.place.color} opacity={lit ? 0.28 : 0} />
                   <circle className="mention-dot" cx={p.x} cy={p.y} r={now ? 8 : 5} fill={p.place.color} opacity={lit ? 1 : 0.5} />
                 </>

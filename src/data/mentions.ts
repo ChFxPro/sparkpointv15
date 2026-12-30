@@ -27,7 +27,7 @@ export interface Mention {
 
 // Where the word has got to. Bearings and straight-line miles are measured from
 // Brevard to each city's centre, so the homepage rings are drawn to scale.
-export type MentionPlaceId = 'brevard' | 'asheville' | 'raleigh' | 'richmond';
+export type MentionPlaceId = 'brevard' | 'raleigh' | 'richmond';
 export interface MentionPlace {
   id: MentionPlaceId;
   name: string;
@@ -38,7 +38,6 @@ export interface MentionPlace {
 }
 export const MENTION_PLACES: MentionPlace[] = [
   { id: 'brevard', name: 'Brevard', miles: 0, bearing: 0, color: '#FDB515' },
-  { id: 'asheville', name: 'Asheville', miles: 27, bearing: 22.3, color: '#FF8A72' },
   { id: 'raleigh', name: 'Raleigh', miles: 233, bearing: 79.5, color: '#FF7CC4' },
   { id: 'richmond', name: 'Richmond, Virginia', miles: 335, bearing: 60, color: '#D9A0DA' },
 ];
@@ -56,15 +55,15 @@ export const MENTIONS: Mention[] = [
   },
   {
     id: 'mission-health-partnerships',
-    source: 'Mission Health',
+    source: 'Transylvania Regional Hospital',
     headline: 'Transylvania Regional Hospital Gives Thanks for the Partnerships That Strengthen Our Community',
     url: 'https://www.missionhealth.org/healthy-living/blog/transylvania-regional-hospital-gives-thanks-for-the-partnerships-that-strengthen-our-community',
     date: '2026-11-02',
     dateLabel: 'November 2026',
     quote:
       'I spoke at the event but also learned much as a participant about the realities and unique challenges of rural healthcare.',
-    speaker: 'Michele Pilon, CEO of Transylvania Regional Hospital, on our Rural Health Convening',
-    home: 'asheville',
+    speaker: 'Michele Pilon, the hospital’s CEO, on our Rural Health Convening',
+    home: 'brevard',
   },
   {
     id: 'ednc-civic-muscle',
@@ -103,7 +102,6 @@ export const MENTIONS: Mention[] = [
     dateLabel: 'September 2025',
     quote: 'The event is being put on by SparkPoint, an organization that builds community and provides aid after Helene.',
     speaker: 'Brevard College’s student newspaper',
-    home: 'brevard',
   },
   {
     id: 'transylvania-times-project-camp',

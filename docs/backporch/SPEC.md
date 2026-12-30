@@ -145,9 +145,8 @@ sketched so phase 1's choices don't block them.
   static page that link-preview crawlers and QR scanners handle cleanly.
 
 **Homepage band**
-- "On the BackPorch", directly under the hero, and the homepage's only featured slot (the spotlight was folded into it on 2026-10-19): the pinned posts
-  large, plus the three or four latest as compact items, and a link to the
-  BackPorch.
+- "On the BackPorch" ("Coming up on the" when a date is ahead), under the four ways in: up to three posts, gatherings
+  still ahead first, then pinned, then newest, and a link to the BackPorch (shortened 2026-12-30).
 - Phase 2 adds a slim "From the neighbors" row beneath it: the latest partner
   posts, each with its organization's logo (from `src/assets/partner-logos/`).
 - **Design bar: it must feel like part of the page, not a widget bolted on.**
@@ -325,7 +324,7 @@ A modern webring, built on the phase 1 feeds:
 | Table, editor allowlist, RLS, image bucket | `supabase/migrations/20261015_backporch.sql` (**not applied yet**, see below) |
 | Shared types, dates, image URLs, live fetch | `src/lib/backporch.ts`, `src/hooks/usePorchPosts.ts` |
 | Build-time bake + RSS/JSON feeds | `scripts/backporch/bake.mjs` (`npm run backporch:bake`, runs in predev/prebuild) |
-| Homepage band "On the BackPorch" | `src/components/backporch/BackPorchBand.tsx`, directly under the hero |
+| Homepage band "On the BackPorch" | `src/components/backporch/BackPorchBand.tsx`, under the four ways in |
 | `/backporch`, `/backporch/<slug>` | `src/pages/backporch/BackPorchPage.tsx`, `BackPorchPostPage.tsx` |
 | `/p/<slug>`, `/back-porch` | client redirects in `src/App.tsx`; static stubs with preview tags in `scripts/prerender.mjs` |
 | Editor + Facebook kit | `src/pages/backporch/InternalBackPorchPage.tsx`, `FacebookKit.tsx`, `porchImages.ts` |
