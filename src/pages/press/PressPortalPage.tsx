@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import { ArrowRight, Download, FileText, Image, Mail } from 'lucide-react';
 import { Link } from 'react-router';
+import { InTheNews } from '../../components/press/InTheNews';
 import { MediaAssetCard } from '../../components/press/MediaAssetCard';
 import { PressReleaseCard } from '../../components/press/PressReleaseCard';
 import { Button } from '../../components/ui/button';
@@ -108,6 +109,12 @@ export function PressPortalPage() {
             </a>
           ) : null}
           <a
+            href="#in-the-news"
+            className="shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold text-gray-600 transition-colors hover:bg-gray-100 hover:text-[#1A1A1A]"
+          >
+            In the news
+          </a>
+          <a
             href="#press-archive"
             className="shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold text-gray-600 transition-colors hover:bg-gray-100 hover:text-[#1A1A1A]"
           >
@@ -165,6 +172,8 @@ export function PressPortalPage() {
           </div>
         </section>
       ) : null}
+
+      <InTheNews />
 
       {/* Press release archive — transparent window; heading sits in a dark glass card, release cards float as their own opaque cards */}
       <section id="press-archive" className="relative z-10 scroll-mt-[132px] px-6 py-20" aria-labelledby="press-archive-heading">

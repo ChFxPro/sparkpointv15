@@ -6,6 +6,7 @@ import { useNewYearHeroOn } from '../components/home/newYear/clock';
 import { HomeRoomStory } from '../components/home/HomeRoomStory';
 import { HomeBackdrop } from '../components/home/HomeBackdrop';
 import { HomeRegion } from '../components/home/HomeRegion';
+import { HomeMentions } from '../components/home/HomeMentions';
 import { HomePartners } from '../components/home/HomePartners';
 import { HomeDoors } from '../components/HomeDoors';
 import { ConnectionSection } from '../components/ConnectionSection';
@@ -22,7 +23,8 @@ const NewYearPreview = import.meta.env.VITE_NEW_YEAR_PREVIEW === '1'
 
 // "In the same room": arrive among real faces, see what's happening on the
 // BackPorch, choose a door, zoom from home out to the region, see the programs,
-// walk through a gathering, trust it (the number, then the partners), then pull
+// walk through a gathering, trust it (the number, then the partners),
+// watch the word travel outward from Brevard, then pull
 // up a chair. The county photo is pinned behind it all. What's featured is
 // whatever is pinned on the BackPorch; styles live in components/home/home.css.
 export function HomePage() {
@@ -56,6 +58,7 @@ export function HomePage() {
       <HomeRoomStory />
       <ImpactSection />
       <HomePartners />
+      <HomeMentions />
       <CTAFinal />
       {NewYearPreview && <Suspense fallback={null}><NewYearPreview /></Suspense>}
     </div>

@@ -521,3 +521,68 @@
   background: linear-gradient(to top, var(--tone) 0%, var(--tone) 40%, color-mix(in srgb, var(--tone) 60%, transparent) 62%, transparent 85%);
 }
 
+
+/* ── Word gets around: rings out from Brevard, one per place that mentioned us ── */
+.home-mentions {
+  background: linear-gradient(100deg, rgba(30, 12, 36, 0.95) 0%, rgba(34, 14, 40, 0.86) 45%, rgba(42, 20, 48, 0.72) 100%);
+}
+
+.mention-source {
+  font-family: var(--home-display, 'Manrope', system-ui, sans-serif);
+  font-weight: 800;
+  font-size: clamp(2.4rem, min(4.6vw, 8vh), 4.25rem);
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+
+.mention-line {
+  max-width: 30ch;
+  font-size: clamp(1.25rem, min(1.9vw, 3.1vh), 1.75rem);
+  font-weight: 600;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.mention-panel {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s 0.25s;
+}
+
+.mention-panel[data-active='true'] {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.5s 0.12s var(--home-ease), transform 0.6s 0.12s var(--home-ease), visibility 0s;
+}
+
+.mention-stop {
+  opacity: 0.6;
+  transition: opacity 0.4s ease;
+}
+
+.mention-stop[data-lit='true'],
+.mention-stop:hover,
+.mention-stop:focus-visible {
+  opacity: 1;
+}
+
+.mention-ring,
+.mention-dot {
+  transition: opacity 0.6s ease, r 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* The stacked drawing has no edges: its rings fade out above and below. */
+.mention-fade {
+  mask-image: linear-gradient(#0000, #000 12%, #000 91%, #0000);
+}
+
+/* On wide screens it no longer reaches the window's sides, so they fade too. */
+@media (min-width: 1280px) {
+  .mention-fade {
+    mask-image: linear-gradient(#0000, #000 12%, #000 91%, #0000), linear-gradient(90deg, #0000, #000 10%, #000 92%, #0000);
+    mask-composite: intersect;
+  }
+}
