@@ -3,7 +3,7 @@ import { ArrowRight } from 'lucide-react';
 import { conveningPhotoUrl } from '../lib/conveningPhotos';
 import { GATHERINGS } from './home/gatherings';
 
-// The four ways in, directly under the hero: photo panels in a row on large
+// The four ways in, under the BackPorch band: photo panels in a row on large
 // screens, stacked on phones. Every panel always shows its line of copy.
 const DOORS = [
   {

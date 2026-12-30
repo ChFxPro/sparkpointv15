@@ -20,7 +20,7 @@ const NewYearPreview = import.meta.env.VITE_NEW_YEAR_PREVIEW === '1'
   ? lazy(() => import('../components/home/newYear/NewYearPreview'))
   : null;
 
-// "In the same room": who we are, the four ways in, what's coming up, the
+// "In the same room": who we are, what's coming up, the four ways in, the
 // programs (the Hub first), whether it works, one day in one room, home and the
 // partners, who's talking about it, then pull up a chair. Each section fits
 // about one laptop screen and none of them pins the page. The county photo sits
@@ -47,8 +47,10 @@ export function HomePage() {
 
       <HomeBackdrop />
       {newYear ? <NewYearHero /> : <HomeHero />}
-      <HomeDoors />
+      {/* Right after the hero, always: the band's porch view is the hero's bottom edge,
+          rising over it as the page scrolls (useHeroHandoff). Nothing goes between them. */}
       <BackPorchBand edge />
+      <HomeDoors />
       <ConnectionSection />
       <ImpactSection />
       <HomeRoom />
