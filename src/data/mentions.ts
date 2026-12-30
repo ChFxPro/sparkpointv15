@@ -82,7 +82,7 @@ export const MENTIONS: Mention[] = [
     url: 'https://www.ednc.org/after-helene-transylvania-nonprofit-sparkpoint-fosters-connection-and-well-being/',
     date: '2026-08-05',
     dateLabel: 'August 2026',
-    quote: 'a Transylvania nonprofit fostering community well-being rooted in connection',
+    quote: 'So they called SparkPoint, a Transylvania nonprofit fostering community well-being rooted in connection.',
     home: 'raleigh',
   },
   {
@@ -101,7 +101,7 @@ export const MENTIONS: Mention[] = [
     url: 'https://my.brevard.edu/ICS/icsfs/clarion_91_05_20250926w.pdf?target=9282e1db-5752-4d77-a96a-e6f72cc67fd7',
     date: '2025-09-26',
     dateLabel: 'September 2025',
-    quote: 'an organization that builds community and provides aid after Helene',
+    quote: 'The event is being put on by SparkPoint, an organization that builds community and provides aid after Helene.',
     speaker: 'Brevard College’s student newspaper',
     home: 'brevard',
   },

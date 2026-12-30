@@ -9,21 +9,23 @@ import { Ripples, type RippleLayout } from '../mentions/Ripples';
 // "Word gets around.": who has been talking about SparkPoint, as a ripple
 // leaving Brevard. On large screens the section pins and scrolling sends the
 // wave out to Asheville, Raleigh and Richmond, to scale; each place lights as it
-// arrives and what was said there takes the left column. Any place can be picked
-// directly. On phones the wave follows the scroll above a plain list, and under
+// arrives and what was said there takes the left column, then the wave runs on
+// and the section closes at home. Any place can be picked directly. On phones the wave follows the scroll above a plain list, and under
 // reduced motion the finished drawing holds still. It moves only with the
 // scroll, never on its own. Names are type, not logos. Data: src/data/mentions.ts.
 
 const [, ASHEVILLE, RALEIGH, RICHMOND] = MENTION_STOPS.map((s) => s.place.miles);
-// Scroll position → how far the word has got, resting at each place.
-const TRAVEL_AT = [0, 0.18, 0.28, 0.44, 0.56, 0.68, 0.82, 1];
-const TRAVEL_MILES = [6, 14, ASHEVILLE, ASHEVILLE + 12, RALEIGH, RALEIGH + 10, RICHMOND, RICHMOND + 70];
-const ARRIVES = [0, 0.27, 0.54, 0.8];
+// Scroll position → how far the word has got, slowing at each place, then on past the last one.
+const TRAVEL_AT = [0, 0.14, 0.22, 0.34, 0.45, 0.56, 0.67, 0.8, 1];
+const TRAVEL_MILES = [6, 14, ASHEVILLE, ASHEVILLE + 12, RALEIGH, RALEIGH + 10, RICHMOND, RICHMOND + 12, RICHMOND + 150];
+// When each beat takes over: the four places, then the closing line.
+const ARRIVES = [0, 0.21, 0.43, 0.65, 0.84];
+const CLOSING = MENTION_STOPS.length;
 // Where picking a place scrolls to: just after the wave gets there.
-const REST = [0.08, 0.34, 0.6, 0.86];
+const REST = [0.05, 0.28, 0.5, 0.73];
 
 const PINNED: RippleLayout = { originX: 0.5, originY: 0.82, right: 110, top: 190 };
-const STACKED: RippleLayout = { originX: 0.12, originY: 0.84, right: 40, top: 50 };
+const STACKED: RippleLayout = { originX: 0.13, originY: 0.74, right: 40, top: 72 };
 
 function useIsDesktop() {
   const query = '(min-width: 1024px) and (min-height: 620px)';
@@ -65,14 +67,15 @@ function Said({ mention: m, place, where }: { mention: Mention; place: MentionPl
   );
 }
 
-function NewsroomLink() {
+// The last beat: the wave runs on, every place stays lit, and it comes back home.
+function Closing() {
   return (
-    <Link
-      to="/press#in-the-news"
-      className="inline-flex min-h-[44px] items-center gap-2 rounded text-base font-bold text-white underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-    >
-      More in the Newsroom <ArrowRight size={18} aria-hidden="true" />
-    </Link>
+    <>
+      <p className="mention-source max-w-[11ch] text-white">It all starts at home.</p>
+      <Link to="/press#in-the-news" className="home-btn home-btn-white mt-8">
+        See every mention <ArrowRight size={18} aria-hidden="true" />
+      </Link>
+    </>
   );
 }
 
@@ -93,7 +96,7 @@ function PinnedMentions() {
   };
 
   return (
-    <div ref={track} style={{ height: '340vh' }}>
+    <div ref={track} style={{ height: '420vh' }}>
       <div className="sticky top-0 h-screen overflow-hidden">
         <Ripples miles={miles} reached={active} layout={PINNED} className="absolute inset-0">
           {(points) =>
@@ -115,14 +118,19 @@ function PinnedMentions() {
                 }
               >
                 <span className="block whitespace-nowrap text-lg font-bold">{p.place.name}</span>
-                <span className="block whitespace-nowrap text-sm text-white/85">{distance(p.place)}</span>
+                {/* Once the wave has moved on, the place keeps the name of who spoke up there. */}
+                {i < active ? (
+                  <span className="block whitespace-nowrap text-base font-bold" style={{ color: p.place.color }}>{MENTION_STOPS[i].mention.source}</span>
+                ) : (
+                  <span className="block whitespace-nowrap text-sm text-white/85">{distance(p.place)}</span>
+                )}
               </button>
             ))
           }
         </Ripples>
         {/* Keeps the words clear of the rings that pass behind them. */}
         <div aria-hidden="true" className="absolute inset-y-0 left-0 w-1/2" style={{ background: 'linear-gradient(90deg, rgba(30,12,36,0.94) 55%, rgba(30,12,36,0))' }} />
-        <div className="pointer-events-none relative z-10 mx-auto flex h-full max-w-7xl flex-col px-6 pb-10 pt-32">
+        <div className="pointer-events-none relative z-10 mx-auto flex h-full max-w-7xl flex-col px-6 pb-10 pt-[max(6.5rem,14vh)]">
           <h2 id="home-mentions-heading" className="home-h2 text-white">Word gets around.</h2>
           <div className="pointer-events-auto my-auto grid w-[44%] items-center">
             {MENTION_STOPS.map(({ place, mention }, i) => (
@@ -130,8 +138,8 @@ function PinnedMentions() {
                 <Said mention={mention} place={place} />
               </div>
             ))}
+            <div className="mention-panel" data-active={active === CLOSING ? 'true' : 'false'}><Closing /></div>
           </div>
-          <div className="pointer-events-auto self-start"><NewsroomLink /></div>
         </div>
       </div>
     </div>
@@ -158,7 +166,7 @@ function StackedMentions({ still }: { still: boolean }) {
                 className="absolute whitespace-nowrap text-sm font-bold text-white"
                 style={
                   p.place.id === 'brevard'
-                    ? { left: p.x + 34, top: p.y + 8 }
+                    ? { left: p.x, top: p.y + Math.hypot(points[1].x - p.x, points[1].y - p.y) + 6, transform: 'translateX(-32%)' } // just outside Asheville's ring
                     : p.place.id === 'asheville'
                       ? { left: p.x - 8, top: p.y - 36 }
                       : { left: p.x - 20, top: p.y - (p.place.id === 'raleigh' ? 32 : 14), transform: 'translateX(-100%)' }
@@ -170,7 +178,7 @@ function StackedMentions({ still }: { still: boolean }) {
           }
         </Ripples>
       </div>
-      <ol className="mt-10 grid gap-14 lg:grid-cols-2 lg:gap-x-16">
+      <ol className="mt-10 grid gap-14 md:grid-cols-2 md:gap-x-12">
         {MENTION_STOPS.map(({ place, mention }) => (
           <li key={place.id}>
             <Said
@@ -181,7 +189,7 @@ function StackedMentions({ still }: { still: boolean }) {
           </li>
         ))}
       </ol>
-      <div className="mt-12"><NewsroomLink /></div>
+      <div className="mt-20"><Closing /></div>
     </div>
   );
 }
