@@ -498,7 +498,9 @@
 }
 
 .porch-band-wrap[data-edge] .porch-band-inner {
-  max-width: 72rem;
+  max-width: 83rem; /* 80rem of content: the same left edge as the sections below */
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
   margin-left: auto;
   margin-right: auto;
 }

@@ -28,8 +28,8 @@ export function BackPorchBand({ edge = false }: { edge?: boolean } = {}) {
       </h2>
       <p className="porch-band-sub">
         {datesAhead
-          ? 'What’s next, and what’s new, in our own words. Everyone is welcome.'
-          : 'What’s new, in our own words. Want to know what’s next? Join the newsletter and you’ll hear first.'}
+          ? 'Come sit a while. Here’s what’s next, and what’s been happening. Everyone is welcome.'
+          : 'Come sit a while. Here’s what’s been happening. Want to know what’s next? Join the newsletter and you’ll hear first.'}
       </p>
       <div className="porch-band-actions">
         <Link className="porch-sign" to={datesAhead ? PORCH_PATH : '/newsletter'}>

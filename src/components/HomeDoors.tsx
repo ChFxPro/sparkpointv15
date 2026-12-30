@@ -10,23 +10,23 @@ const DOORS = [
     title: 'Find local help',
     copy: 'Food, housing, health care, rides, and recovery: who to call in Transylvania County.',
     to: '/directory',
-    photo: '139',
-    alt: 'Attendees study a big map of North Carolina pinned with where everyone works',
-    position: '62% 50%',
+    photo: '199',
+    alt: 'Three neighbors look over a page together outdoors, one pointing something out',
+    position: '85% 40%',
   },
   {
     title: 'Come to a gathering',
     copy: 'Talks, convenings, and community nights across the county and the region.',
     to: '/events',
-    // A photo is a convening photo id, or a { src } from another gathering.
-    photo: GATHERINGS.heleneFullHouse,
-    alt: 'A full auditorium facing the stage at Helene: One Year of Healing',
-    position: '50% 55%',
+    photo: '78',
+    alt: 'Two friends share a big laugh at a table during a SparkPoint gathering',
+    position: '50% 40%',
   },
   {
     title: 'Volunteer',
     copy: 'Give a few hours at an event, a school, or a story session.',
     to: '/intake?intent=volunteer',
+    // A photo is a convening photo id, or a { src } from another gathering.
     photo: GATHERINGS.heleneCrew,
     alt: 'SparkPoint volunteers in matching yellow shirts smile outside the event tent, one holding a camera rig',
     position: '50% 30%',
@@ -46,7 +46,7 @@ export function HomeDoors() {
     <section id="doors" aria-labelledby="home-doors-heading" className="relative scroll-mt-20 bg-white px-6 py-16 md:py-20">
       <div className="mx-auto max-w-7xl">
         <h2 id="home-doors-heading" className="home-h2 mb-10 text-[var(--home-ink)] md:mb-12">
-          Four ways in
+          Come on in.
         </h2>
 
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -68,12 +68,11 @@ export function HomeDoors() {
                   height={640}
                   loading="lazy"
                   decoding="async"
-                  className="home-panel-img absolute inset-0 h-full w-full object-cover"
+                  className="home-panel-img absolute inset-x-0 top-0 h-[78%] w-full object-cover lg:h-[70%]"
                   style={{ objectPosition: door.position }}
                 />
                 <span
-                  className="absolute inset-0"
-                  style={{ background: 'linear-gradient(0deg, rgba(42,20,48,0.95) 0%, rgba(42,20,48,0.8) 38%, rgba(42,20,48,0.05) 80%)' }}
+                  className="home-panel-shade absolute inset-0"
                   aria-hidden="true"
                 />
                 <span className="absolute inset-x-0 bottom-0 flex flex-col p-5 lg:p-6">
@@ -89,7 +88,7 @@ export function HomeDoors() {
                       <ArrowRight size={20} />
                     </span>
                   </span>
-                  <span className="home-panel-copy mt-3 max-w-sm text-base leading-relaxed text-white">{door.copy}</span>
+                  <span className="home-panel-copy mt-3 max-w-sm text-base lg:min-h-[6.5rem] xl:min-h-[5rem] leading-relaxed text-white">{door.copy}</span>
                 </span>
               </Link>
             </li>

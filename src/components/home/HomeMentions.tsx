@@ -36,14 +36,14 @@ function useMinWidth(px: number) {
 function Said({ mention: m, place }: { mention: Mention; place: MentionPlace }) {
   return (
     <>
-      <h3 className="mention-source" style={{ color: place.color }}>{m.source}</h3>
       {m.quote ? (
-        <blockquote className="mention-line mt-5 text-white">&ldquo;{m.quote}&rdquo;</blockquote>
+        <blockquote className="mention-line text-white">&ldquo;{m.quote}&rdquo;</blockquote>
       ) : (
-        <p className="mention-line mt-5 text-white">{m.line}</p>
+        <p className="mention-line text-white">{m.line}</p>
       )}
-      {m.speaker && <p className="mt-4 max-w-md text-base leading-relaxed text-white/80">{m.speaker}</p>}
-      <p className="mt-3 text-base text-white/80">
+      <h3 className="mention-source mt-6" style={{ color: place.color }}>{m.source}</h3>
+      {m.speaker && <p className="mt-1 max-w-md text-base leading-relaxed text-white/80">{m.speaker}</p>}
+      <p className="mt-1 text-base text-white/80">
         {place.name}
         <span aria-hidden="true"> · </span>
         <time dateTime={m.date}>{m.dateLabel}</time>
@@ -79,7 +79,7 @@ export function HomeMentions() {
     <section aria-labelledby="home-mentions-heading" className="home-mentions relative px-6 py-16 md:py-20">
       <div className="mx-auto max-w-7xl">
         <h2 id="home-mentions-heading" className="home-h2 relative z-10 text-white">Word gets around.</h2>
-        <div className="mt-6 grid gap-8 lg:grid-cols-[1fr_1.15fr] lg:items-center lg:gap-12">
+        <div className="mt-6 grid gap-8 lg:mt-10 lg:grid-cols-[1fr_1.15fr] lg:items-center lg:gap-12">
           <div ref={figure} className="-mx-6 lg:order-2 lg:mx-0">
             <Ripples
               miles={still ? undefined : miles}

@@ -163,10 +163,10 @@ export function HomePartners() {
         <div className="grid gap-8 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-16">
           <div>
             <h2 id="home-partners-heading" className="home-h2 text-[var(--home-ink)]">
-              Home is Transylvania County. <span className="block">We don&rsquo;t do it alone.</span>
+              We don&rsquo;t do it alone.
             </h2>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-[var(--home-muted)]">
-              We started here and answer to our neighbors here. What we learn at home, we share
+              Home is Transylvania County. We started here, and we answer to our neighbors here. What we learn at home, we share
               across Western North Carolina with {ALL_PARTNERS.length} partner organizations: schools,
               nonprofits, local government, health care, businesses, and funders.
             </p>

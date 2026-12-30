@@ -527,6 +527,22 @@ export function ImpactPage() {
           </div>
           <div className="my-12 md:my-16 border-t border-slate-100" />
 
+          {/* After Helene: the StoryLab figures, same as /resilience-hub (StoryLabSections.tsx). Change both. */}
+          <div>
+            <h3 className="mb-6 text-2xl font-bold text-slate-900 md:text-3xl">After Helene, we listened first.</h3>
+            <dl className="grid gap-8 sm:grid-cols-2">
+              <div className="flex flex-col-reverse justify-end">
+                <dt className="mt-2 text-base text-slate-600 md:text-lg">recovery stories, gathered at 10 sites</dt>
+                <dd className="text-4xl font-bold text-[#9E509F] md:text-6xl">120+</dd>
+              </div>
+              <div className="flex flex-col-reverse justify-end">
+                <dt className="mt-2 text-base text-slate-600 md:text-lg">residents connected to recovery support</dt>
+                <dd className="text-4xl font-bold text-[#9E509F] md:text-6xl">42</dd>
+              </div>
+            </dl>
+          </div>
+          <div className="my-12 md:my-16 border-t border-slate-100" />
+
           {/* 3. Youth Presence (Pillar) */}
           <div className="bg-white rounded-3xl">
             <motion.div 

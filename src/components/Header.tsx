@@ -85,8 +85,7 @@ export function Header() {
         transition={{ duration: 0.3, ease: [0.45, 0, 0.55, 1] }}
         className="fixed top-0 left-0 right-0 z-50 hidden lg:block"
         style={{
-          background: 'rgba(255, 255, 255, 0.65)',
-          backdropFilter: 'blur(24px)',
+          background: '#fff', // solid: a see-through bar turned gray over dark sections
           boxShadow: isScrolled ? '0px 4px 8px rgba(0, 0, 0, 0.08)' : '0px 1px 2px rgba(0, 0, 0, 0.05)',
           borderBottom: isScrolled ? '1px solid rgba(224, 54, 148, 0.15)' : '1px solid rgba(255, 255, 255, 0.1)',
           transition: 'all 250ms ease-in-out',
@@ -243,8 +242,7 @@ export function Header() {
         transition={{ duration: 0.3, ease: [0.45, 0, 0.55, 1] }}
         className="fixed top-0 left-0 right-0 z-50 lg:hidden"
         style={{
-          background: 'rgba(255, 255, 255, 0.90)', // Increased opacity for better contrast
-          backdropFilter: 'blur(20px)',
+          background: '#fff',
           boxShadow: isScrolled ? '0px 4px 8px rgba(0, 0, 0, 0.12), 0px 2px 0px rgba(224, 54, 148, 0.3)' : '0px 4px 8px rgba(0, 0, 0, 0.12)',
           borderBottom: isScrolled ? '2px solid rgba(224, 54, 148, 0.2)' : 'none',
           transition: 'all 250ms ease-in-out',

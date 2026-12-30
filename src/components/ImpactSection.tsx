@@ -3,17 +3,10 @@ import { ArrowRight } from 'lucide-react';
 import { IMPACT_2025 } from '../data/impact2025';
 import { DotField } from './home/DotField';
 
-// What came of it: SparkPoint's 2025 story-collection work, the same figures as
-// the StoryLab section of /resilience-hub (StoryLabSections.tsx). Change both.
-const RESULTS = [
-  { value: '42', label: 'residents connected to recovery support after Helene' },
-  { value: '120+', label: 'Helene recovery stories, gathered at 10 sites' },
-];
-
 const numberFormat = new Intl.NumberFormat('en-US');
 
-// The homepage proof band: one honest number in context, what came of it, and
-// one still quote from a partner. The full 2025 breakdown lives on /impact.
+// The homepage proof band: one honest number in context and one still
+// quote from a partner. The full 2025 breakdown lives on /impact.
 export function ImpactSection() {
   return (
     <section
@@ -26,7 +19,7 @@ export function ImpactSection() {
         <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-16">
           <div>
             <h2 id="impact-heading" className="home-h2 mb-6 text-white">
-              Does it work? Here’s 2025.
+              People keep showing up.
             </h2>
             <p
               className="text-white"
@@ -35,11 +28,11 @@ export function ImpactSection() {
               {numberFormat.format(IMPACT_2025.attendanceTotalRecordedMinimum)}
             </p>
             <p className="mt-4 max-w-md text-2xl font-semibold leading-snug text-white">
-              times neighbors showed up to a SparkPoint gathering.
+              times neighbors came to a SparkPoint gathering in 2025.
             </p>
             <p className="mt-5 max-w-md text-base leading-relaxed text-white/75">
-              Across {IMPACT_2025.eventsLogged} events in 2025, in a county of about 33,000 people.
-              That count is a floor: {IMPACT_2025.eventsMissingAttendance} events had no headcount.
+              {IMPACT_2025.eventsLogged} events, in a county of about 33,000 people.{' '}
+              {IMPACT_2025.eventsMissingAttendance} of them had no headcount, so the real number is higher.
             </p>
             <Link
               to="/impact"
@@ -58,25 +51,15 @@ export function ImpactSection() {
           </figure>
         </div>
 
-        <div className="mt-12 grid gap-10 border-t border-white/15 pt-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
-          <dl className="grid grid-cols-2 gap-6">
-            {RESULTS.map((r) => (
-              <div key={r.value} className="flex flex-col-reverse justify-end">
-                <dt className="mt-2 text-base leading-snug text-white">{r.label}</dt>
-                <dd className="home-display text-[#FDB515]" style={{ fontSize: 'clamp(2.75rem, 5vw, 4rem)' }}>{r.value}</dd>
-              </div>
-            ))}
-          </dl>
-          <figure>
-            <blockquote className="text-xl font-semibold leading-snug text-white md:text-2xl" style={{ textWrap: 'pretty' }}>
-              &ldquo;This group is one of our favorites. They put feet in motion to back up their
-              words, all with the hope of building our community up.&rdquo;
-            </blockquote>
-            <figcaption className="mt-4 text-base text-white/80">
-              <span className="font-bold text-white">Dan Courtine</span>, founder of Jameson&rsquo;s Joy
-            </figcaption>
-          </figure>
-        </div>
+        <figure className="mt-12 border-t border-white/15 pt-10 lg:flex lg:items-end lg:justify-between lg:gap-16">
+          <blockquote className="max-w-4xl text-xl font-semibold leading-snug text-white md:text-3xl" style={{ textWrap: 'pretty' }}>
+            &ldquo;This group is one of our favorites. They put feet in motion to back up their
+            words, all with the hope of building our community up.&rdquo;
+          </blockquote>
+          <figcaption className="mt-4 flex-none text-base text-white/80 lg:mt-0">
+            <span className="font-bold text-white">Dan Courtine</span>, founder of Jameson&rsquo;s Joy
+          </figcaption>
+        </figure>
       </div>
     </section>
   );

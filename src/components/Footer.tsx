@@ -125,7 +125,7 @@ export function Footer() {
           background: 'linear-gradient(135deg, #1A1A1A 0%, #2D2D2D 100%)',
         }}
       >
-        <div className="max-w-[1440px] mx-auto px-6 lg:px-28 py-20">
+        <div className="max-w-[83rem] mx-auto px-6 py-14 lg:py-20">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -150,17 +150,6 @@ export function Footer() {
                   className="h-14 w-auto mb-6"
                 />
               </div>
-              <p
-                className="mb-2"
-                style={{
-                  color: '#E03694',
-                  fontSize: '1.125rem',
-                  fontWeight: '500',
-                  lineHeight: '1.5'
-                }}
-              >
-                Wellness Rooted in Connection.
-              </p>
               <p
                 className="mb-8"
                 style={{
@@ -219,12 +208,12 @@ export function Footer() {
                   letterSpacing: '-0.5px'
                 }}
               >
-                Stay Connected
+                Explore
               </h3>
 
               {/* Quick Links */}
               <nav aria-label="Footer quick links" className="mb-8">
-                <ul className="space-y-3">
+                <ul className="grid grid-cols-2 gap-x-6 gap-y-1">
                   {quickLinks.map((link, index) => (
                     <motion.li
                       key={link.label}
@@ -235,7 +224,7 @@ export function Footer() {
                     >
                       <Link
                         to={link.href}
-                        className="relative inline-block group"
+                        className="group relative inline-flex min-h-[44px] items-center"
                         style={{
                           color: link.highlighted ? '#FDB515' : 'rgba(255, 255, 255, 0.8)',
                           fontSize: '1rem',
@@ -244,7 +233,7 @@ export function Footer() {
                       >
                         {link.label}
                         <span
-                          className="absolute left-0 -bottom-0.5 w-0 h-0.5 group-hover:w-full transition-all duration-250 ease-in-out"
+                          className="absolute left-0 bottom-2 w-0 h-0.5 group-hover:w-full transition-all duration-250 ease-in-out"
                           style={{
                             background: link.highlighted
                               ? '#E03694'
@@ -307,7 +296,7 @@ export function Footer() {
               transition={{ duration: 0.3, delay: 0.3, ease: 'easeOut' }}
             >
               <div 
-                className="rounded-2xl p-8 h-full flex flex-col justify-center"
+                className="rounded-2xl p-8"
                 style={{
                   backgroundColor: 'rgba(255, 255, 255, 0.03)',
                   border: '1px solid rgba(255, 255, 255, 0.08)',
@@ -324,7 +313,7 @@ export function Footer() {
                   Get in Touch
                 </h3>
                 <p 
-                  className="mb-8"
+                  className="mb-6"
                   style={{
                     color: 'rgba(255, 255, 255, 0.7)',
                     fontSize: '1rem',
@@ -334,7 +323,7 @@ export function Footer() {
                   Have a question, idea, or partnership in mind? We’d love to hear from you.
                 </p>
                 
-                <div className="space-y-3">
+                <div className="grid gap-4">
                   <Link to="/intake?intent=contact">
                     <Button
                       className="w-full py-6 transition-all duration-250 font-semibold"
@@ -361,12 +350,6 @@ export function Footer() {
                       Get involved
                     </Button>
                   </Link>
-                </div>
-                
-                <div className="mt-6 text-center">
-                    <a href={`mailto:${CONTACT_INFO.email}`} className="text-sm text-white/50 hover:text-white/80 transition-colors">
-                        Or email us at {CONTACT_INFO.email}
-                    </a>
                 </div>
               </div>
             </motion.div>
@@ -483,7 +466,7 @@ export function Footer() {
           background: 'linear-gradient(90deg, rgba(224, 54, 148, 0.9) 0%, rgba(158, 80, 159, 0.95) 100%)',
         }}
       >
-        <div className="max-w-[1440px] mx-auto px-6 lg:px-28 py-5">
+        <div className="max-w-[83rem] mx-auto px-6 py-5">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             <p
               style={{

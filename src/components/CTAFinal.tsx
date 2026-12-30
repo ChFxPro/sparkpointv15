@@ -20,7 +20,7 @@ export function CTAFinal() {
             src={conveningPhotoUrl('238')}
             srcSet={conveningPhotoSrcSet('238')}
             sizes="(min-width: 1024px) 40vw, 28rem"
-            alt="Attendees talk in Adirondack chairs around a fire pit outside the barn"
+            alt="Attendees talk in Adirondack chairs around a fire pit at a SparkPoint gathering"
             width={960}
             height={640}
             loading="lazy"
@@ -36,9 +36,9 @@ export function CTAFinal() {
             Pull up a chair.
           </h2>
           <p className="mt-6 max-w-xl text-lg font-medium leading-relaxed md:text-xl">
-            Your gift pays for the gatherings, the listening, and the follow-through. Right now it
-            can also help us turn the lights on at the Resilience Hub, the place where neighbors
-            will connect with each other and with help.
+            Your gift sets the table: the gatherings, the listening, the follow-through. Right now,
+            it also helps us turn the lights on at the Resilience Hub, where neighbors will connect
+            with each other and with help.
           </p>
 
           <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-8">
