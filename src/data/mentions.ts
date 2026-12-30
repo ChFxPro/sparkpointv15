@@ -1,6 +1,6 @@
 // Outside coverage of SparkPoint: who mentioned us, and what they said.
 // One list feeds two places: the homepage band ("Word gets around.", the entries
-// with `home: true`) and the full list in the Newsroom (/press#in-the-news).
+// with a `home` place, one per place) and the full list in the Newsroom (/press#in-the-news).
 //
 // To add one: put it at the top. Quotes are word for word from the page linked,
 // and never a quote from SparkPoint's own staff. `line` is our own plain summary.
@@ -21,8 +21,27 @@ export interface Mention {
   /** Who said the quote, when it isn't the publication itself. */
   speaker?: string;
   line?: string;
-  home?: boolean;
+  /** Homepage stop: where the source is based. Exactly one mention per place. */
+  home?: MentionPlaceId;
 }
+
+// Where the word has got to. Bearings and straight-line miles are measured from
+// Brevard to each city's centre, so the homepage rings are drawn to scale.
+export type MentionPlaceId = 'brevard' | 'asheville' | 'raleigh' | 'richmond';
+export interface MentionPlace {
+  id: MentionPlaceId;
+  name: string;
+  miles: number;
+  /** Degrees clockwise from north. */
+  bearing: number;
+  color: string;
+}
+export const MENTION_PLACES: MentionPlace[] = [
+  { id: 'brevard', name: 'Brevard', miles: 0, bearing: 0, color: '#FDB515' },
+  { id: 'asheville', name: 'Asheville', miles: 27, bearing: 22.3, color: '#FF8A72' },
+  { id: 'raleigh', name: 'Raleigh', miles: 233, bearing: 79.5, color: '#FF7CC4' },
+  { id: 'richmond', name: 'Richmond, Virginia', miles: 335, bearing: 60, color: '#D9A0DA' },
+];
 
 export const MENTIONS: Mention[] = [
   {
@@ -33,7 +52,7 @@ export const MENTIONS: Mention[] = [
     date: '2026-12-21',
     dateLabel: 'December 2026',
     line: 'Our executive director, Sarah Hankey, is in the Rural Investment Collaborative’s 2027 Community Investment Cohort.',
-    home: true,
+    home: 'richmond',
   },
   {
     id: 'mission-health-partnerships',
@@ -45,7 +64,7 @@ export const MENTIONS: Mention[] = [
     quote:
       'I spoke at the event but also learned much as a participant about the realities and unique challenges of rural healthcare.',
     speaker: 'Michele Pilon, CEO of Transylvania Regional Hospital, on our Rural Health Convening',
-    home: true,
+    home: 'asheville',
   },
   {
     id: 'ednc-civic-muscle',
@@ -64,7 +83,7 @@ export const MENTIONS: Mention[] = [
     date: '2026-08-05',
     dateLabel: 'August 2026',
     quote: 'a Transylvania nonprofit fostering community well-being rooted in connection',
-    home: true,
+    home: 'raleigh',
   },
   {
     id: 'brevard-beagle-brain-habits',
@@ -77,12 +96,14 @@ export const MENTIONS: Mention[] = [
   },
   {
     id: 'clarion-one-year-after-helene',
-    source: 'The Clarion, Brevard College',
+    source: 'The Clarion',
     headline: 'One year after Helene',
     url: 'https://my.brevard.edu/ICS/icsfs/clarion_91_05_20250926w.pdf?target=9282e1db-5752-4d77-a96a-e6f72cc67fd7',
     date: '2025-09-26',
     dateLabel: 'September 2025',
     quote: 'an organization that builds community and provides aid after Helene',
+    speaker: 'Brevard College’s student newspaper',
+    home: 'brevard',
   },
   {
     id: 'transylvania-times-project-camp',
@@ -113,4 +134,8 @@ export const MENTIONS: Mention[] = [
   },
 ];
 
-export const HOME_MENTIONS = MENTIONS.filter((m) => m.home);
+/** The homepage's stops, nearest first. */
+export const MENTION_STOPS = MENTION_PLACES.flatMap((place) => {
+  const mention = MENTIONS.find((m) => m.home === place.id);
+  return mention ? [{ place, mention }] : [];
+});

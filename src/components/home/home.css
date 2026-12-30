@@ -522,25 +522,59 @@
 }
 
 
-/* ── Outside mentions: the names are the picture ── */
-.home-mention-source {
-  font-family: var(--home-display);
-  font-weight: 800;
-  font-size: clamp(1.8rem, 3.4vw, 2.9rem);
-  letter-spacing: -0.03em;
-  line-height: 1.05;
+/* ── Word gets around: rings out from Brevard, one per place that mentioned us ── */
+.home-mentions {
+  background: linear-gradient(100deg, rgba(30, 12, 36, 0.95) 0%, rgba(34, 14, 40, 0.86) 45%, rgba(42, 20, 48, 0.72) 100%);
 }
 
-.home-mention-line {
-  max-width: 40ch;
-  font-size: clamp(1.2rem, 1.7vw, 1.5rem);
-  font-weight: 500;
-  line-height: 1.45;
+.mention-source {
+  font-family: var(--home-display, 'Manrope', system-ui, sans-serif);
+  font-weight: 800;
+  font-size: clamp(2.4rem, 4.6vw, 4.25rem);
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+
+.mention-line {
+  max-width: 30ch;
+  font-size: clamp(1.3rem, 1.9vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.4;
   text-wrap: pretty;
 }
 
-@media (min-width: 768px) {
-  .home-mention {
-    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-  }
+.mention-panel {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s 0.25s;
+}
+
+.mention-panel[data-active='true'] {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.5s 0.12s var(--home-ease), transform 0.6s 0.12s var(--home-ease), visibility 0s;
+}
+
+.mention-stop {
+  opacity: 0.6;
+  transition: opacity 0.4s ease;
+}
+
+.mention-stop[data-lit='true'],
+.mention-stop:hover,
+.mention-stop:focus-visible {
+  opacity: 1;
+}
+
+.mention-ring,
+.mention-dot {
+  transition: opacity 0.6s ease, r 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* The stacked drawing has no edges: its rings fade out above and below. */
+.mention-fade {
+  mask-image: linear-gradient(#0000, #000 14%, #000 84%, #0000);
 }
